@@ -110,6 +110,10 @@ private struct InventoryFilterBar: View {
 
             Divider()
         }
+        // Horizontal scroll views extend into the safe area along their axis. With an asymmetric
+        // safe area (an iPhone Duo or a rotated iPhone, where the status bar or camera sits at the
+        // side) the chips would run under it. Clip them to the bar, which respects the safe area.
+        .clipped()
     }
 }
 
