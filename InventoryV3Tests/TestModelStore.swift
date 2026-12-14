@@ -40,4 +40,33 @@ struct TestModelStore {
     func items() throws -> [InventoryItem] {
         try context.fetch(FetchDescriptor<InventoryItem>(sortBy: [SortDescriptor(\.name)]))
     }
+
+    // MARK: - Fixtures
+
+    @discardableResult
+    func room(_ name: String) -> Room {
+        let room = Room()
+        room.name = name
+        context.insert(room)
+        return room
+    }
+
+    @discardableResult
+    func owner(_ name: String) -> Owner {
+        let owner = Owner()
+        owner.name = name
+        context.insert(owner)
+        return owner
+    }
+
+    @discardableResult
+    func item(_ name: String, price: Double = 0, room: Room? = nil, owner: Owner? = nil) -> InventoryItem {
+        let item = InventoryItem()
+        item.name = name
+        item.price = price
+        item.room = room
+        item.owner = owner
+        context.insert(item)
+        return item
+    }
 }

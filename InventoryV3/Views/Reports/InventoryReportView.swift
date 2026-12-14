@@ -32,8 +32,7 @@ struct InventoryReportView: View {
     @AppStorage("ownerName")    private var ownerName: String = ""
     @AppStorage("ownerAddress") private var ownerAddress: String = ""
 
-    private static let pageWidth: CGFloat  = 595   // A4 width in points
-    private static let pageHeight: CGFloat = 842   // A4 height in points
+    private static let pageWidth = PDFPageLayout.a4Size.width
 
     var body: some View {
         NavigationStack {
@@ -96,18 +95,18 @@ struct InventoryReportView: View {
         defer { isGenerating = false }
 
         // Measure actual header/footer heights from their rendered images
-        let headerHeight = measuredHeight(PDFPageHeader(items: items, pageIndex: 0, pageCount: 1))
-        let footerHeight = measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
-        let gap: CGFloat = 10   // whitespace between header/footer and body
-        let contentY = headerHeight + gap
-        let contentHeight = Self.pageHeight - contentY - gap - footerHeight
+        let layout = PDFPageLayout(
+            pageSize: PDFPageLayout.a4Size,
+            headerHeight: measuredHeight(PDFPageHeader(items: items, pageIndex: 0, pageCount: 1)),
+            footerHeight: measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
+        )
 
         // Render body content (item rows only, no decorations)
         let bodyView = InventoryReportContent(items: items, showPageDecorations: false,
                                               ownerName: ownerName, ownerAddress: ownerAddress)
         guard let bodyImage = renderedImage(bodyView, scale: 2) else { return }
 
-        let pageCount = max(1, Int(ceil(bodyImage.size.height / contentHeight)))
+        let pageCount = layout.pageCount(forBodyHeight: bodyImage.size.height)
 
         // Pre-render per-page headers and footers
         let headerImages: [UIImage] = (0..<pageCount).compactMap { pageIndex in
@@ -122,8 +121,7 @@ struct InventoryReportView: View {
             .replacing(" ", with: "_")
         let url = URL.temporaryDirectory.appending(path: filename)
 
-        let pageRect = CGRect(x: 0, y: 0, width: Self.pageWidth, height: Self.pageHeight)
-        let pdfRenderer = UIGraphicsPDFRenderer(bounds: pageRect)
+        let pdfRenderer = UIGraphicsPDFRenderer(bounds: layout.pageRect)
 
         let data = pdfRenderer.pdfData { ctx in
             for pageIndex in 0..<pageCount {
@@ -131,23 +129,18 @@ struct InventoryReportView: View {
 
                 // Per-page header
                 if pageIndex < headerImages.count {
-                    headerImages[pageIndex].draw(in: CGRect(x: 0, y: 0,
-                                                            width: Self.pageWidth, height: headerHeight))
+                    headerImages[pageIndex].draw(in: layout.headerRect)
                 }
 
                 // Body slice, clipped to the content band (with gap above and below)
-                let contentRect = CGRect(x: 0, y: contentY,
-                                         width: Self.pageWidth, height: contentHeight)
                 ctx.cgContext.saveGState()
-                ctx.cgContext.clip(to: contentRect)
-                bodyImage.draw(at: CGPoint(x: 0, y: contentY - CGFloat(pageIndex) * contentHeight))
+                ctx.cgContext.clip(to: layout.contentRect)
+                bodyImage.draw(at: layout.bodyOrigin(onPage: pageIndex))
                 ctx.cgContext.restoreGState()
 
                 // Per-page footer
                 if pageIndex < footerImages.count {
-                    footerImages[pageIndex].draw(in: CGRect(x: 0,
-                                                            y: Self.pageHeight - footerHeight,
-                                                            width: Self.pageWidth, height: footerHeight))
+                    footerImages[pageIndex].draw(in: layout.footerRect)
                 }
             }
         }

@@ -37,14 +37,12 @@ struct AddEditOwnerView: View {
     @Query(sort: \Owner.name) private var existingOwners: [Owner]
 
     private var isDuplicate: Bool {
-        let trimmed = name.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return false }
-        return existingOwners.contains { existing in
-            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== owner
-        }
+        NameMatching.isDuplicate(name, among: existingOwners, excluding: owner)
     }
 
-    private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isDuplicate }
+    private var canSave: Bool {
+        NameMatching.canSave(name, among: existingOwners, excluding: owner)
+    }
 
     init(owner: Owner?, onCreated: ((Owner) -> Void)? = nil) {
         self.owner = owner
@@ -114,11 +112,11 @@ struct AddEditOwnerView: View {
 
     private func save() {
         if let owner {
-            owner.name = name
+            owner.name = NameMatching.cleaned(name)
             owner.imageData = imageData
         } else {
             let newOwner = Owner()
-            newOwner.name = name
+            newOwner.name = NameMatching.cleaned(name)
             newOwner.imageData = imageData
             modelContext.insert(newOwner)
             onCreated?(newOwner)

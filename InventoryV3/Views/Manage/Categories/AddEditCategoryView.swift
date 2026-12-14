@@ -34,14 +34,12 @@ struct AddEditCategoryView: View {
     @Query(sort: \ItemCategory.name) private var existingCategories: [ItemCategory]
 
     private var isDuplicate: Bool {
-        let trimmed = name.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return false }
-        return existingCategories.contains { existing in
-            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== category
-        }
+        NameMatching.isDuplicate(name, among: existingCategories, excluding: category)
     }
 
-    private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isDuplicate }
+    private var canSave: Bool {
+        NameMatching.canSave(name, among: existingCategories, excluding: category)
+    }
 
     init(category: ItemCategory?, onCreated: ((ItemCategory) -> Void)? = nil) {
         self.category = category
@@ -88,11 +86,11 @@ struct AddEditCategoryView: View {
 
     private func save() {
         if let category {
-            category.name = name
+            category.name = NameMatching.cleaned(name)
             category.sfSymbol = sfSymbol
         } else {
             let newCategory = ItemCategory()
-            newCategory.name = name
+            newCategory.name = NameMatching.cleaned(name)
             newCategory.sfSymbol = sfSymbol
             modelContext.insert(newCategory)
             onCreated?(newCategory)

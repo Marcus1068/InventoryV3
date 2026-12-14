@@ -21,12 +21,6 @@
 import SwiftUI
 import SwiftData
 
-private struct RoomGroup: Identifiable {
-    let room: Room?
-    let items: [InventoryItem]
-    var id: String { room?.name ?? "__unassigned__" }
-}
-
 // MARK: - Filter chip
 
 private struct FilterChip: View {
@@ -147,37 +141,12 @@ struct InventoryGridView: View {
     @Query(sort: \Room.name)          private var rooms: [Room]
     @Query(sort: \Owner.name)         private var owners: [Owner]
 
-    @State private var searchText   = ""
-    @State private var selectedRoom: Room?
-    @State private var selectedOwner: Owner?
+    @State private var filter = InventoryFilter()
     @State private var showingAddItem = false
 
     private let columns = [GridItem(.adaptive(minimum: 160))]
 
-    private var isFiltered: Bool {
-        !searchText.isEmpty || selectedRoom != nil || selectedOwner != nil
-    }
-
-    private var filteredItems: [InventoryItem] {
-        items.filter { item in
-            let matchesSearch = searchText.isEmpty || item.name.localizedStandardContains(searchText)
-            let matchesRoom   = selectedRoom  == nil || item.room  == selectedRoom
-            let matchesOwner  = selectedOwner == nil || item.owner == selectedOwner
-            return matchesSearch && matchesRoom && matchesOwner
-        }
-    }
-
-    private var groupedItems: [RoomGroup] {
-        let dict = Dictionary(grouping: filteredItems) { $0.room }
-        return dict.sorted { lhs, rhs in
-            switch (lhs.key?.name, rhs.key?.name) {
-            case (let lhsName?, let rhsName?): return lhsName < rhsName
-            case (nil, _): return false
-            case (_, nil): return true
-            }
-        }
-        .map { RoomGroup(room: $0.key, items: $0.value) }
-    }
+    private var filteredItems: [InventoryItem] { filter.apply(to: items) }
 
     var body: some View {
         NavigationStack {
@@ -186,8 +155,8 @@ struct InventoryGridView: View {
                     InventoryFilterBar(
                         rooms: rooms,
                         owners: owners,
-                        selectedRoom: $selectedRoom,
-                        selectedOwner: $selectedOwner
+                        selectedRoom: $filter.room,
+                        selectedOwner: $filter.owner
                     )
                 }
 
@@ -195,9 +164,9 @@ struct InventoryGridView: View {
                     ItemCountBanner(
                         total: items.count,
                         filtered: filteredItems.count,
-                        isFiltered: isFiltered,
-                        filteredPrice: filteredItems.reduce(0) { $0 + $1.price },
-                        totalPrice: items.reduce(0) { $0 + $1.price }
+                        isFiltered: filter.isActive,
+                        filteredPrice: filteredItems.totalPrice,
+                        totalPrice: items.totalPrice
                     )
                     Divider()
                 }
@@ -205,9 +174,9 @@ struct InventoryGridView: View {
                 Group {
                     if filteredItems.isEmpty {
                         ContentUnavailableView(
-                            isFiltered ? "No Results" : "No Items",
+                            filter.isActive ? "No Results" : "No Items",
                             systemImage: "list.bullet.rectangle",
-                            description: Text(isFiltered
+                            description: Text(filter.isActive
                                 ? "No items match the current filters."
                                 : "Tap + to add your first inventory item.")
                         )
@@ -215,7 +184,7 @@ struct InventoryGridView: View {
                         ScrollView {
                             GlassEffectContainer {
                                 LazyVStack(pinnedViews: .sectionHeaders) {
-                                    ForEach(groupedItems) { group in
+                                    ForEach(RoomGroup.grouping(filteredItems)) { group in
                                         Section {
                                             LazyVGrid(columns: columns, spacing: 12) {
                                                 ForEach(group.items) { item in
@@ -242,7 +211,7 @@ struct InventoryGridView: View {
                 }
             }
             .navigationTitle("Inventory")
-            .searchable(text: $searchText, prompt: "Search items")
+            .searchable(text: $filter.searchText, prompt: "Search items")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add Item", systemImage: "plus") {

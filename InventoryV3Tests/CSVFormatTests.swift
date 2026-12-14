@@ -66,7 +66,7 @@ struct CSVFormatTests {
     @Test("Escaping and then parsing returns the original fields")
     func escapeParseRoundTrip() {
         let fields = ["plain", "with, comma", "with \"quotes\"", "", "ä ö ü — €", "two\nlines"]
-        let row = fields.map(CSVFormat.escape).joined(separator: ",")
+        let row = fields.map { CSVFormat.escape($0) }.joined(separator: ",")
         #expect(CSVFormat.records(in: row) == [fields])
     }
 

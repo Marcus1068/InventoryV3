@@ -18,8 +18,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import UIKit
 import SwiftData
+import SwiftUI
 
 /// Inserts a set of demo rooms, brands, categories, owners, and inventory items.
 /// Skips any entity whose name already exists (case-insensitive) to prevent duplicates.
@@ -27,21 +27,25 @@ enum SampleDataGenerator {
 
     @discardableResult
     static func generate(in context: ModelContext) -> SampleDataResult {
-        let rooms = resolve(SampleDataCatalog.rooms, existing: fetchAll(in: context), in: context, make: makeRoom)
-        let brands = resolve(SampleDataCatalog.brands, existing: fetchAll(in: context), in: context, make: makeBrand)
-        let categories = resolve(
-            SampleDataCatalog.categories, existing: fetchAll(in: context), in: context, make: makeCategory
-        )
-        let owners = resolve(
-            SampleDataCatalog.owners.map { ($0, "") }, existing: fetchAll(in: context), in: context, make: makeOwner
-        )
+        let rooms = resolve(SampleDataCatalog.rooms, existing: fetchAll(in: context), in: context) {
+            makeRoom($0)
+        }
+        let brands = resolve(SampleDataCatalog.brands, existing: fetchAll(in: context), in: context) {
+            makeBrand($0)
+        }
+        let categories = resolve(SampleDataCatalog.categories, existing: fetchAll(in: context), in: context) {
+            makeCategory($0)
+        }
+        let owners = resolve(SampleDataCatalog.owners.map { ($0, "") }, existing: fetchAll(in: context), in: context) {
+            makeOwner($0)
+        }
 
-        let existingItemNames = Set(fetchAll(InventoryItem.self, in: context).map { $0.name.lowercased() })
+        let existingItemNames = Set(fetchAll(InventoryItem.self, in: context).map { NameMatching.key(for: $0.name) })
         var itemsInserted = 0
         var itemsSkipped = 0
 
         for spec in SampleDataCatalog.items {
-            guard !existingItemNames.contains(spec.name.lowercased()) else {
+            guard !existingItemNames.contains(NameMatching.key(for: spec.name)) else {
                 itemsSkipped += 1
                 continue
             }
@@ -88,7 +92,8 @@ enum SampleDataGenerator {
         var byName: [String: Model] = [:]
         var inserted = 0
         for entry in entries {
-            if let match = existing.first(where: { $0.name.lowercased() == entry.name.lowercased() }) {
+            let key = NameMatching.key(for: entry.name)
+            if let match = existing.first(where: { NameMatching.key(for: $0.name) == key }) {
                 byName[entry.name] = match
             } else {
                 let model = make(entry)
@@ -135,30 +140,14 @@ enum SampleDataGenerator {
         item.warrantyMonths = spec.warrantyMonths
         item.remark = spec.remark
         item.dateAdded = Calendar.current.date(byAdding: .day, value: -spec.daysAgo, to: .now) ?? .now
-        item.imageData = renderedSymbolImage(named: spec.symbol, tintColor: spec.color)
+        item.imageData = renderedSymbolImage(named: spec.symbol, color: spec.color)
         return item
     }
 
-    /// Renders an SF Symbol centred on a coloured rounded-rectangle background and returns JPEG data.
-    private static func renderedSymbolImage(named symbolName: String, tintColor: UIColor) -> Data? {
-        let symbolConfig = UIImage.SymbolConfiguration(pointSize: 80, weight: .regular)
-        guard let symbol = UIImage(systemName: symbolName, withConfiguration: symbolConfig) else { return nil }
-
-        let canvasSize = CGSize(width: 200, height: 200)
-        let renderer = UIGraphicsImageRenderer(size: canvasSize)
-        let image = renderer.image { _ in
-            tintColor.withAlphaComponent(0.85).setFill()
-            UIBezierPath(roundedRect: CGRect(origin: .zero, size: canvasSize), cornerRadius: 28).fill()
-
-            let iconSize: CGFloat = 80
-            let iconRect = CGRect(
-                x: (canvasSize.width  - iconSize) / 2,
-                y: (canvasSize.height - iconSize) / 2,
-                width: iconSize,
-                height: iconSize
-            )
-            symbol.withTintColor(.white, renderingMode: .alwaysOriginal).draw(in: iconRect)
-        }
-        return image.jpegData(compressionQuality: 0.8)
+    /// Renders an SF Symbol tile (see `SampleSymbolTile`) at 2× scale and returns it as JPEG data.
+    private static func renderedSymbolImage(named symbolName: String, color: Color) -> Data? {
+        let renderer = ImageRenderer(content: SampleSymbolTile(symbolName: symbolName, color: color))
+        renderer.scale = 2
+        return renderer.uiImage?.jpegData(compressionQuality: 0.8)
     }
 }

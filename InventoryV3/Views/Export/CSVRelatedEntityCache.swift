@@ -18,14 +18,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import Foundation
 import SwiftData
 
 /// Looks up rooms, brands, categories and owners by name during a CSV import,
 /// creating and inserting any that don't exist yet so each name maps to a single entity.
 ///
-/// Names are matched ignoring case and surrounding whitespace, like the duplicate check in the
-/// Manage screens. A newly created entity keeps the (trimmed) spelling of its first occurrence.
+/// Names are matched with `NameMatching`, like the duplicate check in the Manage screens.
+/// A newly created entity keeps the (trimmed) spelling of its first occurrence.
 struct CSVRelatedEntityCache {
     private var rooms: [String: Room]
     private var brands: [String: Brand]
@@ -60,12 +59,7 @@ struct CSVRelatedEntityCache {
 
     private static func existing<Model: NamedModel>(in context: ModelContext) -> [String: Model] {
         let models = (try? context.fetch(FetchDescriptor<Model>())) ?? []
-        return Dictionary(models.map { (key(for: $0.name), $0) }, uniquingKeysWith: { first, _ in first })
-    }
-
-    /// The comparison key for a name: trimmed and lowercased.
-    static func key(for name: String) -> String {
-        name.trimmingCharacters(in: .whitespaces).lowercased()
+        return Dictionary(models.map { (NameMatching.key(for: $0.name), $0) }, uniquingKeysWith: { first, _ in first })
     }
 
     private static func resolve<Model: NamedModel>(
@@ -74,11 +68,11 @@ struct CSVRelatedEntityCache {
         context: ModelContext,
         make: () -> Model
     ) -> Model? {
-        let key = key(for: name)
+        let key = NameMatching.key(for: name)
         guard !key.isEmpty else { return nil }
         if let existing = map[key] { return existing }
         let model = make()
-        model.name = name.trimmingCharacters(in: .whitespaces)
+        model.name = NameMatching.cleaned(name)
         context.insert(model)
         map[key] = model
         return model

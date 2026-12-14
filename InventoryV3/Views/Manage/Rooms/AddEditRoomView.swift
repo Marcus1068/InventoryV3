@@ -38,14 +38,12 @@ struct AddEditRoomView: View {
     @Query(sort: \Room.name) private var existingRooms: [Room]
 
     private var isDuplicate: Bool {
-        let trimmed = name.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return false }
-        return existingRooms.contains { existing in
-            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== room
-        }
+        NameMatching.isDuplicate(name, among: existingRooms, excluding: room)
     }
 
-    private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isDuplicate }
+    private var canSave: Bool {
+        NameMatching.canSave(name, among: existingRooms, excluding: room)
+    }
 
     init(room: Room?, onCreated: ((Room) -> Void)? = nil) {
         self.room = room
@@ -131,12 +129,12 @@ struct AddEditRoomView: View {
 
     private func save() {
         if let room {
-            room.name = name
+            room.name = NameMatching.cleaned(name)
             room.sfSymbol = sfSymbol
             room.photoData = photoData
         } else {
             let newRoom = Room()
-            newRoom.name = name
+            newRoom.name = NameMatching.cleaned(name)
             newRoom.sfSymbol = sfSymbol
             newRoom.photoData = photoData
             modelContext.insert(newRoom)

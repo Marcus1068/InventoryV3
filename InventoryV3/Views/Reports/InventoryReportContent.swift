@@ -29,8 +29,6 @@ import SwiftData
 private struct ReportHeader: View {
     let items: [InventoryItem]
 
-    private var totalValue: Double { items.reduce(0) { $0 + $1.price } }
-
     var body: some View {
         HStack(spacing: 16) {
             AppLogoView(size: 56)
@@ -50,7 +48,7 @@ private struct ReportHeader: View {
                 Text("\(items.count) items")
                     .font(.title3).bold()
                     .foregroundStyle(.white)
-                Text(totalValue, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
+                Text(items.totalPrice, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.75))
             }
@@ -297,19 +295,6 @@ struct InventoryReportContent: View {
     var ownerName: String = ""
     var ownerAddress: String = ""
 
-    private var groupedByRoom: [(room: Room?, items: [InventoryItem])] {
-        let dict = Dictionary(grouping: items) { $0.room }
-        return dict
-            .sorted { lhs, rhs in
-                switch (lhs.key?.name, rhs.key?.name) {
-                case (let lhsName?, let rhsName?): return lhsName < rhsName
-                case (nil, _): return false
-                case (_, nil): return true
-                }
-            }
-            .map { (room: $0.key, items: $0.value.sorted { $0.name < $1.name }) }
-    }
-
     private var hasOwnerInfo: Bool { !ownerName.isEmpty || !ownerAddress.isEmpty }
 
     var body: some View {
@@ -320,7 +305,7 @@ struct InventoryReportContent: View {
             if hasOwnerInfo {
                 OwnerInfoStrip(name: ownerName, address: ownerAddress)
             }
-            ForEach(groupedByRoom, id: \.room?.name) { group in
+            ForEach(RoomGroup.grouping(items)) { group in
                 roomSection(room: group.room, items: group.items)
             }
             if showPageDecorations {

@@ -55,7 +55,7 @@ final class ExportImportViewModel {
                 item.category?.name ?? "",
                 item.owner?.name    ?? ""
             ]
-            .map(CSVFormat.escape)
+            .map { CSVFormat.escape($0) }
             .joined(separator: ",")
         }
         return ([CSVFormat.header] + rows).joined(separator: "\n")
@@ -155,10 +155,10 @@ final class ExportImportViewModel {
     /// Serial number (if present) is treated as a globally unique identifier;
     /// otherwise name + room are combined. All parts ignore case and surrounding whitespace.
     static func dedupKey(name: String, serialNumber: String, roomName: String) -> String {
-        let serial = CSVRelatedEntityCache.key(for: serialNumber)
+        let serial = NameMatching.key(for: serialNumber)
         if !serial.isEmpty {
             return "s:\(serial)"
         }
-        return "n:\(CSVRelatedEntityCache.key(for: name))|r:\(CSVRelatedEntityCache.key(for: roomName))"
+        return "n:\(NameMatching.key(for: name))|r:\(NameMatching.key(for: roomName))"
     }
 }

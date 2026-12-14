@@ -18,7 +18,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import UIKit
+import SwiftUI
 
 /// Describes one demo inventory item. Room, brand, category and owner are referenced by name
 /// and must match an entry in `SampleDataCatalog`.
@@ -30,7 +30,7 @@ struct SampleItemSpec {
     let daysAgo: Int
     let remark: String
     let symbol: String
-    let color: UIColor
+    let color: Color
     let room: String
     let brand: String
     let category: String

@@ -34,14 +34,12 @@ struct AddEditBrandView: View {
     @Query(sort: \Brand.name) private var existingBrands: [Brand]
 
     private var isDuplicate: Bool {
-        let trimmed = name.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return false }
-        return existingBrands.contains { existing in
-            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== brand
-        }
+        NameMatching.isDuplicate(name, among: existingBrands, excluding: brand)
     }
 
-    private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isDuplicate }
+    private var canSave: Bool {
+        NameMatching.canSave(name, among: existingBrands, excluding: brand)
+    }
 
     init(brand: Brand?, onCreated: ((Brand) -> Void)? = nil) {
         self.brand = brand
@@ -88,11 +86,11 @@ struct AddEditBrandView: View {
 
     private func save() {
         if let brand {
-            brand.name = name
+            brand.name = NameMatching.cleaned(name)
             brand.sfSymbol = sfSymbol
         } else {
             let newBrand = Brand()
-            newBrand.name = name
+            newBrand.name = NameMatching.cleaned(name)
             newBrand.sfSymbol = sfSymbol
             modelContext.insert(newBrand)
             onCreated?(newBrand)
