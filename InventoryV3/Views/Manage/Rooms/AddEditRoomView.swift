@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 import PhotosUI
@@ -28,7 +27,7 @@ struct AddEditRoomView: View {
     @Environment(\.dismiss) private var dismiss
 
     let room: Room?
-    var onCreated: ((Room) -> Void)? = nil
+    var onCreated: ((Room) -> Void)?
 
     @State private var name: String
     @State private var sfSymbol: String
@@ -41,8 +40,8 @@ struct AddEditRoomView: View {
     private var isDuplicate: Bool {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return false }
-        return existingRooms.contains { r in
-            r.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && r !== room
+        return existingRooms.contains { existing in
+            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== room
         }
     }
 

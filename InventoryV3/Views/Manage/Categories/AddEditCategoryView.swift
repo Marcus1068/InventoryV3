@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 
@@ -27,7 +26,7 @@ struct AddEditCategoryView: View {
     @Environment(\.dismiss) private var dismiss
 
     let category: ItemCategory?
-    var onCreated: ((ItemCategory) -> Void)? = nil
+    var onCreated: ((ItemCategory) -> Void)?
 
     @State private var name: String
     @State private var sfSymbol: String
@@ -37,8 +36,8 @@ struct AddEditCategoryView: View {
     private var isDuplicate: Bool {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return false }
-        return existingCategories.contains { c in
-            c.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && c !== category
+        return existingCategories.contains { existing in
+            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== category
         }
     }
 

@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 
@@ -27,7 +26,7 @@ struct AddEditBrandView: View {
     @Environment(\.dismiss) private var dismiss
 
     let brand: Brand?
-    var onCreated: ((Brand) -> Void)? = nil
+    var onCreated: ((Brand) -> Void)?
 
     @State private var name: String
     @State private var sfSymbol: String
@@ -37,8 +36,8 @@ struct AddEditBrandView: View {
     private var isDuplicate: Bool {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return false }
-        return existingBrands.contains { b in
-            b.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && b !== brand
+        return existingBrands.contains { existing in
+            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== brand
         }
     }
 

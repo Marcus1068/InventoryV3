@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 
@@ -90,33 +89,51 @@ private struct PrivacyCard: View {
         PrivacyPoint(
             icon: "icloud.fill",
             title: "iCloud Storage & Sync",
-            description: "All your inventory data is stored exclusively in your personal iCloud account and synced across your Apple devices. No third-party servers are involved."
+            description: """
+                All your inventory data is stored exclusively in your personal iCloud account and synced across your \
+                Apple devices. No third-party servers are involved.
+                """
         ),
         PrivacyPoint(
             icon: "lock.shield.fill",
             title: "No Data Collection",
-            description: "This app does not collect, transmit, or process any personal or inventory data outside of your iCloud account. Your data is yours alone."
+            description: """
+                This app does not collect, transmit, or process any personal or inventory data outside of your iCloud \
+                account. Your data is yours alone.
+                """
         ),
         PrivacyPoint(
             icon: "eye.slash.fill",
             title: "No Tracking",
-            description: "No analytics, advertising SDKs, or tracking frameworks are used. Your usage of this app is never monitored or profiled."
+            description: """
+                No analytics, advertising SDKs, or tracking frameworks are used. Your usage of this app is never \
+                monitored or profiled.
+                """
         ),
         PrivacyPoint(
             icon: "person.slash.fill",
             title: "No Account Required",
-            description: "No registration, login, or user account beyond your Apple ID is required. There is no backend service associated with this app."
+            description: """
+                No registration, login, or user account beyond your Apple ID is required. There is no backend service \
+                associated with this app.
+                """
         ),
         PrivacyPoint(
             icon: "photo.fill",
             title: "Photos & Documents Stay Local",
-            description: "Photos and PDF documents attached to items are stored only in your iCloud database. They are never uploaded to any external service."
+            description: """
+                Photos and PDF documents attached to items are stored only in your iCloud database. They are never \
+                uploaded to any external service.
+                """
         ),
         PrivacyPoint(
             icon: "checkmark.shield.fill",
             title: "Apple Privacy Standards",
-            description: "This app is built to comply with Apple's App Store privacy guidelines and applicable data protection regulations including GDPR."
-        ),
+            description: """
+                This app is built to comply with Apple's App Store privacy guidelines and applicable data protection \
+                regulations including GDPR.
+                """
+        )
     ]
 
     var body: some View {
@@ -188,28 +205,42 @@ struct AboutView: View {
                             WhatsNewFeature(
                                 icon: "checkmark.seal",
                                 title: "Unique Names",
-                                description: "Rooms, brands, categories, and owners now prevent duplicate names with an inline warning."
+                                description: """
+                                    Rooms, brands, categories, and owners now prevent duplicate names with an inline \
+                                    warning.
+                                    """
                             ),
                             WhatsNewFeature(
                                 icon: "doc.viewfinder",
                                 title: "PDF Preview",
-                                description: "A thumbnail of the first page is shown when a PDF document is attached. Tap to open the full document."
+                                description: """
+                                    A thumbnail of the first page is shown when a PDF document is attached. Tap to \
+                                    open the full document.
+                                    """
                             ),
                             WhatsNewFeature(
                                 icon: "dollarsign.circle",
                                 title: "Overall Price Sum",
-                                description: "The inventory banner shows the total value of all visible items, updated live when searching or filtering."
+                                description: """
+                                    The inventory banner shows the total value of all visible items, updated live when \
+                                    searching or filtering.
+                                    """
                             ),
                             WhatsNewFeature(
                                 icon: "tablecells.badge.ellipsis",
                                 title: "Improved CSV Export",
-                                description: "Exporting now produces a real .csv file on both iOS and macOS, shareable directly to Files."
+                                description: """
+                                    Exporting now produces a real .csv file on both iOS and macOS, shareable directly \
+                                    to Files.
+                                    """
                             ),
                             WhatsNewFeature(
                                 icon: "arrow.up.left.and.arrow.down.right",
                                 title: "Larger Add/Edit Sheet",
-                                description: "The inventory add and edit form now opens as a full-page sheet on iPad and Mac."
-                            ),
+                                description: """
+                                    The inventory add and edit form now opens as a full-page sheet on iPad and Mac.
+                                    """
+                            )
                         ]
                     )
                 }
@@ -251,7 +282,10 @@ struct AboutView: View {
                         }
                         Button("Cancel", role: .cancel) {}
                     } message: {
-                        Text("This will add sample rooms, brands, categories, owners, and 50 inventory items to your existing data.")
+                        Text("""
+                            This will add sample rooms, brands, categories, owners, and 50 inventory items to your \
+                            existing data.
+                            """)
                     }
 
                     Button("Delete All Data", systemImage: "trash") {
@@ -271,7 +305,10 @@ struct AboutView: View {
                         }
                         Button("Cancel", role: .cancel) {}
                     } message: {
-                        Text("This will permanently delete all inventory items, rooms, brands, categories, and owners. This cannot be undone.")
+                        Text("""
+                            This will permanently delete all inventory items, rooms, brands, categories, and owners. \
+                            This cannot be undone.
+                            """)
                     }
                 }
 
@@ -299,11 +336,18 @@ struct AboutView: View {
             .alert("Sample Data Loaded", isPresented: $showSampleDataSuccess) {
                 Button("OK") {}
             } message: {
-                if let r = sampleDataResult {
-                    if r.itemsSkipped > 0 {
-                        Text("Added ^[\(r.itemsInserted) item](inflect: true). ^[\(r.itemsSkipped) item](inflect: true) already existed and \(r.itemsSkipped == 1 ? "was" : "were") skipped.")
+                if let result = sampleDataResult {
+                    if result.itemsSkipped > 0 {
+                        Text("""
+                            Added ^[\(result.itemsInserted) item](inflect: true). \
+                            ^[\(result.itemsSkipped) item](inflect: true) already existed and \
+                            \(result.itemsSkipped == 1 ? "was" : "were") skipped.
+                            """)
                     } else {
-                        Text("Added ^[\(r.itemsInserted) item](inflect: true) with rooms, brands, categories, and owners.")
+                        Text("""
+                            Added ^[\(result.itemsInserted) item](inflect: true) with rooms, brands, categories, and \
+                            owners.
+                            """)
                     }
                 }
             }

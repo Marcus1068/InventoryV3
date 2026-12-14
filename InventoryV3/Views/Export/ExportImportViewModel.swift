@@ -18,17 +18,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import Foundation
 import SwiftData
-
-// MARK: - Import result
-
-struct ImportResult {
-    let imported: Int
-    let skipped: Int
-    let errors: [String]
-}
 
 // MARK: - View model
 
@@ -97,114 +88,86 @@ final class ExportImportViewModel {
     }
 
     private func parseAndInsert(csv: String, into context: ModelContext) -> ImportResult {
-        // Normalise line endings and drop blank lines
-        var lines = csv
-            .replacing("\r\n", with: "\n")
-            .replacing("\r",   with: "\n")
-            .components(separatedBy: "\n")
-            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-
+        var lines = normalisedLines(of: csv)
         guard !lines.isEmpty else {
             return ImportResult(imported: 0, skipped: 0, errors: ["File is empty."])
         }
 
-        // Strip optional UTF-8 BOM
-        if lines[0].hasPrefix("\u{FEFF}") {
-            lines[0] = String(lines[0].dropFirst())
-        }
-
         let header = parseCSVRow(lines.removeFirst())
             .map { $0.trimmingCharacters(in: .whitespaces) }
-
-        guard let nameIdx = header.firstIndex(of: "name") else {
+        guard let columns = CSVImportColumns(header: header) else {
             return ImportResult(imported: 0, skipped: 0, errors: ["Missing required 'name' column in header."])
         }
 
-        let priceIdx    = header.firstIndex(of: "price")
-        let remarkIdx   = header.firstIndex(of: "remark")
-        let serialIdx   = header.firstIndex(of: "serialNumber")
-        let warrantyIdx = header.firstIndex(of: "warrantyMonths")
-        let dateIdx     = header.firstIndex(of: "dateAdded")
-        let roomIdx     = header.firstIndex(of: "roomName")
-        let brandIdx    = header.firstIndex(of: "brandName")
-        let categoryIdx = header.firstIndex(of: "categoryName")
-        let ownerIdx    = header.firstIndex(of: "ownerName")
+        var relatedEntities = CSVRelatedEntityCache(context: context)
 
-        // Pre-fetch existing related entities keyed by name to avoid duplicates
-        let allRooms  = (try? context.fetch(FetchDescriptor<Room>()))         ?? []
-        let allBrands = (try? context.fetch(FetchDescriptor<Brand>()))        ?? []
-        let allCats   = (try? context.fetch(FetchDescriptor<ItemCategory>())) ?? []
-        let allOwners = (try? context.fetch(FetchDescriptor<Owner>()))        ?? []
-
-        var roomMap     = Dictionary(allRooms.map  { ($0.name, $0) }, uniquingKeysWith: { f, _ in f })
-        var brandMap    = Dictionary(allBrands.map { ($0.name, $0) }, uniquingKeysWith: { f, _ in f })
-        var categoryMap = Dictionary(allCats.map   { ($0.name, $0) }, uniquingKeysWith: { f, _ in f })
-        var ownerMap    = Dictionary(allOwners.map { ($0.name, $0) }, uniquingKeysWith: { f, _ in f })
-
-        // Build a dedup key set from all existing items.
-        // Key: serial number if non-empty (globally unique), else name+room (case-insensitive).
+        // Dedup keys of all existing items; new rows are added too, so duplicates within the file are skipped.
         let existingItems = (try? context.fetch(FetchDescriptor<InventoryItem>())) ?? []
         var seen = Set(existingItems.map {
             dedupKey(name: $0.name, serialNumber: $0.serialNumber, roomName: $0.room?.name ?? "")
         })
 
         var imported = 0
-        var skipped  = 0
+        var skipped = 0
         var errors: [String] = []
 
         for (offset, line) in lines.enumerated() {
             let fields = parseCSVRow(line)
-            guard fields.count > nameIdx else {
+            guard fields.count > columns.name else {
                 errors.append("Row \(offset + 2): too few columns, skipped.")
                 continue
             }
 
-            let rowName   = fields[nameIdx]
-            let rowSerial = serialIdx.map { $0 < fields.count ? fields[$0] : "" } ?? ""
-            let rowRoom   = roomIdx.map   { $0 < fields.count ? fields[$0] : "" } ?? ""
-            let key = dedupKey(name: rowName, serialNumber: rowSerial, roomName: rowRoom)
-            guard !seen.contains(key) else {
+            let key = dedupKey(
+                name: fields[columns.name],
+                serialNumber: columns.value(at: columns.serialNumber, in: fields),
+                roomName: columns.value(at: columns.roomName, in: fields)
+            )
+            guard seen.insert(key).inserted else {
                 skipped += 1
                 continue
             }
-            seen.insert(key)  // also deduplicate within this batch
 
-            let item = InventoryItem()
-            item.name = rowName
-
-            if let idx = priceIdx,    idx < fields.count { item.price          = Double(fields[idx]) ?? 0 }
-            if let idx = remarkIdx,   idx < fields.count { item.remark         = fields[idx] }
-            if let idx = serialIdx,   idx < fields.count { item.serialNumber   = fields[idx] }
-            if let idx = warrantyIdx, idx < fields.count { item.warrantyMonths = Int(fields[idx]) ?? 0 }
-            if let idx = dateIdx, idx < fields.count, !fields[idx].isEmpty {
-                item.dateAdded = (try? Date(fields[idx], strategy: .iso8601)) ?? .now
-            }
-            if let idx = roomIdx, idx < fields.count, !fields[idx].isEmpty {
-                item.room = resolve(fields[idx], in: &roomMap, context: context) {
-                    let r = Room(); r.name = $0; return r
-                }
-            }
-            if let idx = brandIdx, idx < fields.count, !fields[idx].isEmpty {
-                item.brand = resolve(fields[idx], in: &brandMap, context: context) {
-                    let b = Brand(); b.name = $0; return b
-                }
-            }
-            if let idx = categoryIdx, idx < fields.count, !fields[idx].isEmpty {
-                item.category = resolve(fields[idx], in: &categoryMap, context: context) {
-                    let c = ItemCategory(); c.name = $0; return c
-                }
-            }
-            if let idx = ownerIdx, idx < fields.count, !fields[idx].isEmpty {
-                item.owner = resolve(fields[idx], in: &ownerMap, context: context) {
-                    let o = Owner(); o.name = $0; return o
-                }
-            }
-
+            let item = makeItem(from: fields, columns: columns)
+            item.room = relatedEntities.room(named: columns.value(at: columns.roomName, in: fields), in: context)
+            item.brand = relatedEntities.brand(named: columns.value(at: columns.brandName, in: fields), in: context)
+            item.category = relatedEntities.category(
+                named: columns.value(at: columns.categoryName, in: fields), in: context
+            )
+            item.owner = relatedEntities.owner(named: columns.value(at: columns.ownerName, in: fields), in: context)
             context.insert(item)
             imported += 1
         }
 
         return ImportResult(imported: imported, skipped: skipped, errors: errors)
+    }
+
+    /// Splits the CSV into lines, normalising line endings, dropping blank lines and a leading UTF-8 BOM.
+    private func normalisedLines(of csv: String) -> [String] {
+        var lines = csv
+            .replacing("\r\n", with: "\n")
+            .replacing("\r", with: "\n")
+            .components(separatedBy: "\n")
+            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        if let first = lines.first, first.hasPrefix("\u{FEFF}") {
+            lines[0] = String(first.dropFirst())
+        }
+        return lines
+    }
+
+    /// Creates an item from the row's scalar fields; relationships are assigned by the caller.
+    private func makeItem(from fields: [String], columns: CSVImportColumns) -> InventoryItem {
+        let item = InventoryItem()
+        item.name = fields[columns.name]
+        item.price = Double(columns.value(at: columns.price, in: fields)) ?? 0
+        item.remark = columns.value(at: columns.remark, in: fields)
+        item.serialNumber = columns.value(at: columns.serialNumber, in: fields)
+        item.warrantyMonths = Int(columns.value(at: columns.warrantyMonths, in: fields)) ?? 0
+        let date = columns.value(at: columns.dateAdded, in: fields)
+        if !date.isEmpty {
+            item.dateAdded = (try? Date(date, strategy: .iso8601)) ?? .now
+        }
+        return item
     }
 
     /// Produces a stable deduplication key for an inventory item.
@@ -217,20 +180,6 @@ final class ExportImportViewModel {
         return "n:\(name.lowercased())|r:\(roomName.lowercased())"
     }
 
-    /// Returns an existing cached entity for `name`, or inserts and returns a new one.
-    private func resolve<T: PersistentModel>(
-        _ name: String,
-        in map: inout [String: T],
-        context: ModelContext,
-        make: (String) -> T
-    ) -> T {
-        if let existing = map[name] { return existing }
-        let new = make(name)
-        context.insert(new)
-        map[name] = new
-        return new
-    }
-
     // MARK: - RFC 4180 CSV row parser
 
     private func parseCSVRow(_ row: String) -> [String] {
@@ -240,9 +189,9 @@ final class ExportImportViewModel {
         var idx = row.startIndex
 
         while idx < row.endIndex {
-            let ch = row[idx]
+            let character = row[idx]
             if inQuotes {
-                if ch == "\"" {
+                if character == "\"" {
                     let next = row.index(after: idx)
                     if next < row.endIndex && row[next] == "\"" {
                         current.append("\"")   // escaped double-quote
@@ -251,14 +200,14 @@ final class ExportImportViewModel {
                     }
                     inQuotes = false
                 } else {
-                    current.append(ch)
+                    current.append(character)
                 }
             } else {
-                switch ch {
+                switch character {
                 case "\"": inQuotes = true
                 case ",":  fields.append(current); current = ""
                 case "\r": break   // skip bare CR
-                default:   current.append(ch)
+                default:   current.append(character)
                 }
             }
             idx = row.index(after: idx)

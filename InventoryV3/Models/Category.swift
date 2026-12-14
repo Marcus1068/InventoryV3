@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import Foundation
 import SwiftData
 
@@ -27,7 +26,7 @@ final class ItemCategory {
     var name: String = ""
     var sfSymbol: String = "square.grid.2x2"
 
-    @Relationship(deleteRule: .nullify) var items: [InventoryItem]? = nil
+    @Relationship(deleteRule: .nullify) var items: [InventoryItem]?
 
     init() {}
 }

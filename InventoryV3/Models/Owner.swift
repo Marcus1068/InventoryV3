@@ -18,16 +18,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import Foundation
 import SwiftData
 
 @Model
 final class Owner {
     var name: String = ""
-    var imageData: Data? = nil
+    var imageData: Data?
 
-    @Relationship(deleteRule: .nullify) var items: [InventoryItem]? = nil
+    @Relationship(deleteRule: .nullify) var items: [InventoryItem]?
 
     init() {}
 }

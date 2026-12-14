@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 
 /// Inventory warehouse-shelf logo mark.
@@ -32,7 +31,11 @@ struct AppLogoView: View {
             RoundedRectangle(cornerRadius: size * 0.24)
                 .fill(logoGradient)
                 .frame(width: size, height: size)
-                .shadow(color: Color(red: 0.18, green: 0.08, blue: 0.55).opacity(0.55), radius: size * 0.22, y: size * 0.10)
+                .shadow(
+                    color: Color(red: 0.18, green: 0.08, blue: 0.55).opacity(0.55),
+                    radius: size * 0.22,
+                    y: size * 0.10
+                )
 
             VStack(spacing: size * 0.035) {
                 shelfRow(filled: 4, of: 4)

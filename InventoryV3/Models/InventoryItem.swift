@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import Foundation
 import SwiftData
 
@@ -31,13 +30,13 @@ final class InventoryItem {
     var serialNumber: String = ""
     var warrantyMonths: Int = 0
     var dateAdded: Date = Date.now
-    var imageData: Data? = nil
-    var pdfData: Data? = nil
+    var imageData: Data?
+    var pdfData: Data?
 
-    @Relationship(deleteRule: .nullify, inverse: \Room.items) var room: Room? = nil
-    @Relationship(deleteRule: .nullify, inverse: \Brand.items) var brand: Brand? = nil
-    @Relationship(deleteRule: .nullify, inverse: \ItemCategory.items) var category: ItemCategory? = nil
-    @Relationship(deleteRule: .nullify, inverse: \Owner.items) var owner: Owner? = nil
+    @Relationship(deleteRule: .nullify, inverse: \Room.items) var room: Room?
+    @Relationship(deleteRule: .nullify, inverse: \Brand.items) var brand: Brand?
+    @Relationship(deleteRule: .nullify, inverse: \ItemCategory.items) var category: ItemCategory?
+    @Relationship(deleteRule: .nullify, inverse: \Owner.items) var owner: Owner?
 
     init() {}
 }

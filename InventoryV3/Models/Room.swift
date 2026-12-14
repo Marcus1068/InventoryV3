@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import Foundation
 import SwiftData
 
@@ -26,9 +25,9 @@ import SwiftData
 final class Room {
     var name: String = ""
     var sfSymbol: String = "house"
-    var photoData: Data? = nil
+    var photoData: Data?
 
-    @Relationship(deleteRule: .nullify) var items: [InventoryItem]? = nil
+    @Relationship(deleteRule: .nullify) var items: [InventoryItem]?
 
     init() {}
 }

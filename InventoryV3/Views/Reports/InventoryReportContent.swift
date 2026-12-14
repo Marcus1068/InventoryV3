@@ -21,7 +21,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 
@@ -286,11 +285,8 @@ struct ReportContentPreview: View {
 }
 
 #Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try! ModelContainer(for: InventoryItem.self, configurations: config)
-    SampleDataGenerator.generate(in: container.mainContext)
-    return ReportContentPreview()
-        .modelContainer(container)
+    ReportContentPreview()
+        .modelContainer(.previewWithSampleData)
 }
 
 // MARK: - Top-level report view
@@ -304,9 +300,9 @@ struct InventoryReportContent: View {
     private var groupedByRoom: [(room: Room?, items: [InventoryItem])] {
         let dict = Dictionary(grouping: items) { $0.room }
         return dict
-            .sorted { a, b in
-                switch (a.key?.name, b.key?.name) {
-                case (let n1?, let n2?): return n1 < n2
+            .sorted { lhs, rhs in
+                switch (lhs.key?.name, rhs.key?.name) {
+                case (let lhsName?, let rhsName?): return lhsName < rhsName
                 case (nil, _): return false
                 case (_, nil): return true
                 }

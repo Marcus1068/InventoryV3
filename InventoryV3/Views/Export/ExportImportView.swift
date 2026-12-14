@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
@@ -88,7 +87,10 @@ private struct ExportSection: View {
         } header: {
             Label("Export", systemImage: "arrow.up.doc")
         } footer: {
-            Text("Exports all ^[\(items.count) item](inflect: true) to a CSV file. Photos and attached documents are not included.")
+            Text("""
+                Exports all ^[\(items.count) item](inflect: true) to a CSV file. Photos and attached documents are not \
+                included.
+                """)
         }
     }
 }
@@ -146,7 +148,10 @@ private struct ImportSection: View {
         } header: {
             Label("Import", systemImage: "arrow.down.doc")
         } footer: {
-            Text("Imports items from a CSV file. Rooms, brands, categories, and owners are matched by name — or created automatically if they don't exist yet.")
+            Text("""
+                Imports items from a CSV file. Rooms, brands, categories, and owners are matched by name — or created \
+                automatically if they don't exist yet.
+                """)
         }
     }
 }
@@ -157,7 +162,9 @@ private struct FormatReferenceSection: View {
     var body: some View {
         Section {
             VStack(alignment: .leading) {
-                Text("name,price,remark,serialNumber,warrantyMonths,dateAdded,roomName,brandName,categoryName,ownerName")
+                Text("""
+                    name,price,remark,serialNumber,warrantyMonths,dateAdded,roomName,brandName,categoryName,ownerName
+                    """)
                     .font(.caption)
                     .monospaced()
                     .foregroundStyle(.secondary)
@@ -217,9 +224,6 @@ struct ExportImportView: View {
 // MARK: - Preview
 
 #Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try! ModelContainer(for: InventoryItem.self, configurations: config)
-    SampleDataGenerator.generate(in: container.mainContext)
-    return ExportImportView()
-        .modelContainer(container)
+    ExportImportView()
+        .modelContainer(.previewWithSampleData)
 }

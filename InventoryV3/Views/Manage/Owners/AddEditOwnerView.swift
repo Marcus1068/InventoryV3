@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 import PhotosUI
@@ -28,7 +27,7 @@ struct AddEditOwnerView: View {
     @Environment(\.dismiss) private var dismiss
 
     let owner: Owner?
-    var onCreated: ((Owner) -> Void)? = nil
+    var onCreated: ((Owner) -> Void)?
 
     @State private var name: String
     @State private var imageData: Data?
@@ -40,8 +39,8 @@ struct AddEditOwnerView: View {
     private var isDuplicate: Bool {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return false }
-        return existingOwners.contains { o in
-            o.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && o !== owner
+        return existingOwners.contains { existing in
+            existing.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame && existing !== owner
         }
     }
 

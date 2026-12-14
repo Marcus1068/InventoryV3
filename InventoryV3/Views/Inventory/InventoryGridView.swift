@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 
@@ -149,8 +148,8 @@ struct InventoryGridView: View {
     @Query(sort: \Owner.name)         private var owners: [Owner]
 
     @State private var searchText   = ""
-    @State private var selectedRoom: Room?  = nil
-    @State private var selectedOwner: Owner? = nil
+    @State private var selectedRoom: Room?
+    @State private var selectedOwner: Owner?
     @State private var showingAddItem = false
 
     private let columns = [GridItem(.adaptive(minimum: 160))]
@@ -170,9 +169,9 @@ struct InventoryGridView: View {
 
     private var groupedItems: [RoomGroup] {
         let dict = Dictionary(grouping: filteredItems) { $0.room }
-        return dict.sorted { a, b in
-            switch (a.key?.name, b.key?.name) {
-            case (let n1?, let n2?): return n1 < n2
+        return dict.sorted { lhs, rhs in
+            switch (lhs.key?.name, rhs.key?.name) {
+            case (let lhsName?, let rhsName?): return lhsName < rhsName
             case (nil, _): return false
             case (_, nil): return true
             }

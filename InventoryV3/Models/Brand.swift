@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import Foundation
 import SwiftData
 
@@ -27,7 +26,7 @@ final class Brand {
     var name: String = ""
     var sfSymbol: String = "tag"
 
-    @Relationship(deleteRule: .nullify) var items: [InventoryItem]? = nil
+    @Relationship(deleteRule: .nullify) var items: [InventoryItem]?
 
     init() {}
 }

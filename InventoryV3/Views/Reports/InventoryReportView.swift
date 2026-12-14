@@ -18,7 +18,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import SwiftUI
 import SwiftData
 import UIKit
@@ -76,13 +75,19 @@ struct InventoryReportView: View {
 
     // MARK: - PDF generation
 
+    /// Renders a view at page width with its natural height.
+    @MainActor
+    private func renderedImage<V: View>(_ view: V, scale: CGFloat) -> UIImage? {
+        let renderer = ImageRenderer(content: view.frame(width: Self.pageWidth))
+        renderer.proposedSize = ProposedViewSize(width: Self.pageWidth, height: nil)
+        renderer.scale = scale
+        return renderer.uiImage
+    }
+
     /// Returns the natural rendered height (in points) of a view at page width.
     @MainActor
     private func measuredHeight<V: View>(_ view: V) -> CGFloat {
-        let r = ImageRenderer(content: view)
-        r.proposedSize = ProposedViewSize(width: Self.pageWidth, height: nil)
-        r.scale = 1
-        return r.uiImage?.size.height ?? 56
+        renderedImage(view, scale: 1)?.size.height ?? 56
     }
 
     @MainActor
@@ -91,12 +96,8 @@ struct InventoryReportView: View {
         defer { isGenerating = false }
 
         // Measure actual header/footer heights from their rendered images
-        let headerHeight = measuredHeight(
-            PDFPageHeader(items: items, pageIndex: 0, pageCount: 1).frame(width: Self.pageWidth)
-        )
-        let footerHeight = measuredHeight(
-            PDFPageFooter(pageIndex: 0, pageCount: 1).frame(width: Self.pageWidth)
-        )
+        let headerHeight = measuredHeight(PDFPageHeader(items: items, pageIndex: 0, pageCount: 1))
+        let footerHeight = measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
         let gap: CGFloat = 10   // whitespace between header/footer and body
         let contentY = headerHeight + gap
         let contentHeight = Self.pageHeight - contentY - gap - footerHeight
@@ -104,30 +105,16 @@ struct InventoryReportView: View {
         // Render body content (item rows only, no decorations)
         let bodyView = InventoryReportContent(items: items, showPageDecorations: false,
                                               ownerName: ownerName, ownerAddress: ownerAddress)
-            .frame(width: Self.pageWidth)
-        let bodyRenderer = ImageRenderer(content: bodyView)
-        bodyRenderer.proposedSize = ProposedViewSize(width: Self.pageWidth, height: nil)
-        bodyRenderer.scale = 2
-        guard let bodyImage = bodyRenderer.uiImage else { return }
+        guard let bodyImage = renderedImage(bodyView, scale: 2) else { return }
 
         let pageCount = max(1, Int(ceil(bodyImage.size.height / contentHeight)))
 
         // Pre-render per-page headers and footers
         let headerImages: [UIImage] = (0..<pageCount).compactMap { pageIndex in
-            let view = PDFPageHeader(items: items, pageIndex: pageIndex, pageCount: pageCount)
-                .frame(width: Self.pageWidth)
-            let r = ImageRenderer(content: view)
-            r.proposedSize = ProposedViewSize(width: Self.pageWidth, height: nil)
-            r.scale = 2
-            return r.uiImage
+            renderedImage(PDFPageHeader(items: items, pageIndex: pageIndex, pageCount: pageCount), scale: 2)
         }
         let footerImages: [UIImage] = (0..<pageCount).compactMap { pageIndex in
-            let view = PDFPageFooter(pageIndex: pageIndex, pageCount: pageCount)
-                .frame(width: Self.pageWidth)
-            let r = ImageRenderer(content: view)
-            r.proposedSize = ProposedViewSize(width: Self.pageWidth, height: nil)
-            r.scale = 2
-            return r.uiImage
+            renderedImage(PDFPageFooter(pageIndex: pageIndex, pageCount: pageCount), scale: 2)
         }
 
         let filename = "InventoryReport-\(Date.now.formatted(.iso8601)).pdf"
@@ -171,9 +158,6 @@ struct InventoryReportView: View {
 }
 
 #Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try! ModelContainer(for: InventoryItem.self, configurations: config)
-    SampleDataGenerator.generate(in: container.mainContext)
-    return InventoryReportView()
-        .modelContainer(container)
+    InventoryReportView()
+        .modelContainer(.previewWithSampleData)
 }
