@@ -83,12 +83,12 @@ final class ExportImportViewModel {
     /// Parses `csv` and inserts every new item (plus any missing rooms, brands, categories and owners).
     /// Rows that duplicate an existing item, or an earlier row of the same file, are skipped.
     func parseAndInsert(csv: String, into context: ModelContext) -> ImportResult {
-        var lines = CSVFormat.lines(of: csv)
-        guard !lines.isEmpty else {
+        var records = CSVFormat.records(in: csv)
+        guard !records.isEmpty else {
             return ImportResult(imported: 0, skipped: 0, errors: ["File is empty."])
         }
 
-        let header = CSVFormat.parseRow(lines.removeFirst())
+        let header = records.removeFirst()
             .map { $0.trimmingCharacters(in: .whitespaces) }
         guard let columns = CSVImportColumns(header: header) else {
             return ImportResult(imported: 0, skipped: 0, errors: ["Missing required 'name' column in header."])
@@ -106,10 +106,9 @@ final class ExportImportViewModel {
         var skipped = 0
         var errors: [String] = []
 
-        for (offset, line) in lines.enumerated() {
-            let fields = CSVFormat.parseRow(line)
+        for (offset, fields) in records.enumerated() {
             guard fields.count > columns.name else {
-                errors.append("Row \(offset + 2): too few columns, skipped.")
+                errors.append("Row \(offset + 2): too few columns, skipped.")  // row 1 is the header
                 continue
             }
 

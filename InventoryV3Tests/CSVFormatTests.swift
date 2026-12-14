@@ -35,63 +35,76 @@ struct CSVFormatTests {
     @Test("Fields with commas, quotes or line breaks are quoted", arguments: [
         ("a,b", "\"a,b\""),
         ("65\" TV", "\"65\"\" TV\""),
-        ("line 1\nline 2", "\"line 1\nline 2\"")
+        ("line 1\nline 2", "\"line 1\nline 2\""),
+        ("line 1\rline 2", "\"line 1\rline 2\"")
     ])
     func escapeQuotesSpecialFields(input: String, expected: String) {
         #expect(CSVFormat.escape(input) == expected)
     }
 
-    // MARK: - Row parsing
+    // MARK: - Parsing fields
 
-    @Test("A simple row is split at commas")
-    func parseSimpleRow() {
-        #expect(CSVFormat.parseRow("a,b,c") == ["a", "b", "c"])
+    @Test("A simple record is split at commas")
+    func parseSimpleRecord() {
+        #expect(CSVFormat.records(in: "a,b,c") == [["a", "b", "c"]])
     }
 
     @Test("Empty fields are preserved, including a trailing one")
     func parseEmptyFields() {
-        #expect(CSVFormat.parseRow("a,,c") == ["a", "", "c"])
-        #expect(CSVFormat.parseRow("a,b,") == ["a", "b", ""])
-        #expect(CSVFormat.parseRow("") == [""])
+        #expect(CSVFormat.records(in: "a,,c") == [["a", "", "c"]])
+        #expect(CSVFormat.records(in: "a,b,") == [["a", "b", ""]])
+        #expect(CSVFormat.records(in: ",,") == [["", "", ""]])
     }
 
     @Test("Quoted fields may contain commas and escaped quotes")
     func parseQuotedFields() {
-        #expect(CSVFormat.parseRow("\"Smith, John\",42") == ["Smith, John", "42"])
-        #expect(CSVFormat.parseRow("\"65\"\" TV\",x") == ["65\" TV", "x"])
-        #expect(CSVFormat.parseRow("\"\"") == [""])
+        #expect(CSVFormat.records(in: "\"Smith, John\",42") == [["Smith, John", "42"]])
+        #expect(CSVFormat.records(in: "\"65\"\" TV\",x") == [["65\" TV", "x"]])
+        #expect(CSVFormat.records(in: "\"\",x") == [["", "x"]])
     }
 
     @Test("Escaping and then parsing returns the original fields")
     func escapeParseRoundTrip() {
-        let fields = ["plain", "with, comma", "with \"quotes\"", "", "ä ö ü — €"]
+        let fields = ["plain", "with, comma", "with \"quotes\"", "", "ä ö ü — €", "two\nlines"]
         let row = fields.map(CSVFormat.escape).joined(separator: ",")
-        #expect(CSVFormat.parseRow(row) == fields)
+        #expect(CSVFormat.records(in: row) == [fields])
     }
 
-    // MARK: - Lines
+    // MARK: - Records
 
-    @Test("CRLF and CR line endings are normalised")
-    func linesNormaliseLineEndings() {
-        #expect(CSVFormat.lines(of: "a\r\nb\rc\nd") == ["a", "b", "c", "d"])
+    @Test("LF, CRLF and CR all end a record")
+    func recordSeparators() {
+        #expect(CSVFormat.records(in: "a\r\nb\rc\nd") == [["a"], ["b"], ["c"], ["d"]])
     }
 
-    @Test("Blank and whitespace-only lines are dropped")
-    func linesDropBlankLines() {
-        #expect(CSVFormat.lines(of: "a\n\n   \nb\n") == ["a", "b"])
-        #expect(CSVFormat.lines(of: "").isEmpty)
+    @Test("Line breaks inside quoted fields belong to the field and are normalised to LF")
+    func lineBreaksInQuotedFields() {
+        #expect(CSVFormat.records(in: "\"Line 1\nLine 2\",x\ny,z") == [["Line 1\nLine 2", "x"], ["y", "z"]])
+        #expect(CSVFormat.records(in: "\"a\r\nb\",\"c\rd\"") == [["a\nb", "c\nd"]])
+    }
+
+    @Test("Blank and whitespace-only lines are ignored")
+    func blankLinesIgnored() {
+        #expect(CSVFormat.records(in: "a\n\n   \nb\n") == [["a"], ["b"]])
+        #expect(CSVFormat.records(in: "a\r\n\r\nb\r\n") == [["a"], ["b"]])
+        #expect(CSVFormat.records(in: "").isEmpty)
     }
 
     @Test("A leading UTF-8 byte order mark is removed")
-    func linesStripBOM() {
-        #expect(CSVFormat.lines(of: "\u{FEFF}name,price\nx,1") == ["name,price", "x,1"])
+    func stripsBOM() {
+        #expect(CSVFormat.records(in: "\u{FEFF}name,price\nx,1") == [["name", "price"], ["x", "1"]])
+    }
+
+    @Test("An unterminated quoted field runs to the end of the document")
+    func unterminatedQuote() {
+        #expect(CSVFormat.records(in: "a,\"b\nc") == [["a", "b\nc"]])
     }
 
     // MARK: - Header
 
     @Test("The export header contains every importable column")
     func headerColumns() throws {
-        let header = CSVFormat.parseRow(CSVFormat.header)
+        let header = try #require(CSVFormat.records(in: CSVFormat.header).first)
         #expect(header.count == 10)
         let columns = try #require(CSVImportColumns(header: header))
         #expect(columns.ownerName == 9)

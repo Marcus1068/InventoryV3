@@ -54,11 +54,20 @@ struct CSVImportTests {
         #expect(try store.items().isEmpty)
     }
 
-    @Test("Rows too short to contain a name are reported with their line number")
+    @Test("Rows too short to contain a name are reported with their row number")
     func shortRow() {
         let result = importCSV("price,name", "10,TV", "20")
         #expect(result.imported == 1)
         #expect(result.errors == ["Row 3: too few columns, skipped."])
+    }
+
+    @Test("Windows line endings and a byte order mark are accepted")
+    func windowsFile() throws {
+        let csv = "\u{FEFF}name,remark\r\nDesk,\"Line 1\r\nLine 2\"\r\nChair,\r\n"
+        let result = viewModel.parseAndInsert(csv: csv, into: store.context)
+        #expect(result.imported == 2)
+        #expect(result.errors.isEmpty)
+        #expect(try store.items().first { $0.name == "Desk" }?.remark == "Line 1\nLine 2")
     }
 
     // MARK: - Field mapping

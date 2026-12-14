@@ -84,16 +84,18 @@ struct CSVRoundTripTests {
     }
 
     @Test("Remarks containing line breaks survive an import")
-    func multilineRemark() {
-        withKnownIssue("The importer splits the file into lines before it handles quoted fields") {
-            let (result, target) = try roundTrip { context in
-                let item = InventoryItem()
-                item.name = "Desk"
-                item.remark = "Line 1\nLine 2"
-                context.insert(item)
-            }
-            #expect(result.errors.isEmpty)
-            #expect(try target.items().first?.remark == "Line 1\nLine 2")
+    func multilineRemark() throws {
+        let (result, target) = try roundTrip { context in
+            let item = InventoryItem()
+            item.name = "Desk"
+            item.remark = "Line 1\nLine 2, with comma"
+            context.insert(item)
+            let chair = InventoryItem()
+            chair.name = "Chair"
+            context.insert(chair)
         }
+        #expect(result.imported == 2)
+        #expect(result.errors.isEmpty)
+        #expect(try target.items().first { $0.name == "Desk" }?.remark == "Line 1\nLine 2, with comma")
     }
 }

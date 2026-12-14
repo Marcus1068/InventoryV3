@@ -31,57 +31,30 @@ enum CSVFormat {
 
     /// Quotes a field if it contains a comma, a double quote or a line break; inner quotes are doubled.
     static func escape(_ field: String) -> String {
-        guard field.contains(",") || field.contains("\"") || field.contains("\n") else {
-            return field
-        }
+        let needsQuotes = field.contains(",") || field.contains("\"")
+            || field.contains("\n") || field.contains("\r")
+        guard needsQuotes else { return field }
         return "\"" + field.replacing("\"", with: "\"\"") + "\""
     }
 
-    /// Splits a CSV document into lines, normalising line endings and dropping blank lines and a leading UTF-8 BOM.
-    static func lines(of csv: String) -> [String] {
-        var lines = csv
-            .replacing("\r\n", with: "\n")
-            .replacing("\r", with: "\n")
-            .components(separatedBy: "\n")
-            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        if let first = lines.first, first.hasPrefix("\u{FEFF}") {
-            lines[0] = String(first.dropFirst())
+    /// Parses a CSV document into records (rows of fields).
+    ///
+    /// Quoted fields may contain commas, escaped quotes (`""`) and line breaks. LF, CRLF and CR all end a
+    /// record; line breaks inside quoted fields are normalised to LF. A leading UTF-8 byte order mark and
+    /// blank lines are ignored.
+    static func records(in csv: String) -> [[String]] {
+        var scalars = Substring(csv).unicodeScalars
+        if scalars.first == "\u{FEFF}" {
+            scalars.removeFirst()
         }
-        return lines
+        var parser = CSVRecordParser()
+        for scalar in scalars {
+            parser.consume(scalar)
+        }
+        return parser.finish().filter { !isBlank($0) }
     }
 
-    /// Splits one CSV line into its fields, honouring quoted fields and escaped (`""`) quotes.
-    static func parseRow(_ row: String) -> [String] {
-        var fields: [String] = []
-        var current = ""
-        var inQuotes = false
-        var idx = row.startIndex
-
-        while idx < row.endIndex {
-            let character = row[idx]
-            if inQuotes {
-                if character == "\"" {
-                    let next = row.index(after: idx)
-                    if next < row.endIndex && row[next] == "\"" {
-                        current.append("\"")   // escaped double-quote
-                        idx = row.index(after: next)
-                        continue
-                    }
-                    inQuotes = false
-                } else {
-                    current.append(character)
-                }
-            } else {
-                switch character {
-                case "\"": inQuotes = true
-                case ",":  fields.append(current); current = ""
-                case "\r": break   // skip bare CR
-                default:   current.append(character)
-                }
-            }
-            idx = row.index(after: idx)
-        }
-        fields.append(current)
-        return fields
+    private static func isBlank(_ record: [String]) -> Bool {
+        record.count == 1 && record[0].trimmingCharacters(in: .whitespaces).isEmpty
     }
 }
