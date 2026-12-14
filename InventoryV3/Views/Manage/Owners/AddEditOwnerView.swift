@@ -85,6 +85,7 @@ struct AddEditOwnerView: View {
                 }
             }
             .navigationTitle(owner == nil ? "Add Owner" : "Edit Owner")
+            .themedBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

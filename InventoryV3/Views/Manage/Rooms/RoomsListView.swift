@@ -45,6 +45,7 @@ struct RoomsListView: View {
             }
         }
         .navigationTitle("Rooms")
+        .themedBackground()
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 EditButton()

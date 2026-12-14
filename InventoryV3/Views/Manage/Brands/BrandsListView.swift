@@ -45,6 +45,7 @@ struct BrandsListView: View {
             }
         }
         .navigationTitle("Brands")
+        .themedBackground()
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 EditButton()

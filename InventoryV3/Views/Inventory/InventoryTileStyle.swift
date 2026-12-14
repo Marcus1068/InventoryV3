@@ -20,14 +20,23 @@
 
 import SwiftUI
 
-extension View {
-    /// The shared look of inventory cards and rows: a solid surface with rounded corners and a soft shadow.
-    /// Deliberately not Liquid Glass: glass is for controls floating above content, and tiles are content.
-    func inventoryTileStyle() -> some View {
-        self
-            .background(.background.secondary)
+/// The shared look of inventory cards and rows: the theme's surface with rounded corners and a soft
+/// shadow. Deliberately not Liquid Glass: glass is for controls floating above content, and tiles are content.
+private struct InventoryTileStyle: ViewModifier {
+    @Environment(\.theme) private var theme
+
+    func body(content: Content) -> some View {
+        content
+            .background(theme.surface)
             .clipShape(.rect(cornerRadius: 16))
             .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
             .contentShape(.rect(cornerRadius: 16))
+    }
+}
+
+extension View {
+    /// Styles an inventory card or row tile.
+    func inventoryTileStyle() -> some View {
+        modifier(InventoryTileStyle())
     }
 }

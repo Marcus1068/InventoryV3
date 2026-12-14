@@ -58,6 +58,7 @@ struct SFSymbolPicker: View {
             .padding()
         }
         .navigationTitle("Choose Symbol")
+        .themedBackground()
         .navigationBarTitleDisplayMode(.inline)
     }
 }

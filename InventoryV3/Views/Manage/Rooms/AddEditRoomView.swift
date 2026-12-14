@@ -99,6 +99,7 @@ struct AddEditRoomView: View {
                 }
             }
             .navigationTitle(room == nil ? "Add Room" : "Edit Room")
+            .themedBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

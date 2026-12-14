@@ -321,6 +321,7 @@ struct AddEditInventoryView: View {
                 )
             }
             .navigationTitle(item == nil ? "Add Item" : "Edit Item")
+            .themedBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

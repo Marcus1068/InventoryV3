@@ -24,6 +24,7 @@ import SwiftData
 @main
 struct InventoryV3App: App {
     @State private var showSplash = true
+    @State private var themeManager = ThemeManager()
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -60,6 +61,7 @@ struct InventoryV3App: App {
                 }
                 #endif
             }
+            .themed(by: themeManager)
             #if targetEnvironment(macCatalyst)
             .task {
                 // Configure resizability immediately, then wait for the system to

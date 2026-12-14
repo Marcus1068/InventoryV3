@@ -71,6 +71,7 @@ struct AddEditCategoryView: View {
                 }
             }
             .navigationTitle(category == nil ? "Add Category" : "Edit Category")
+            .themedBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

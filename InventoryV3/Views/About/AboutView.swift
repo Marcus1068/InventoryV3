@@ -179,184 +179,86 @@ private struct PrivacyCard: View {
 
 // MARK: - About View
 
+/// App information: logo, what's new, links, legal and privacy. Shown from Settings.
 struct AboutView: View {
-    @Environment(\.modelContext) private var modelContext
-    @State private var showSampleDataConfirmation = false
-    @State private var showSampleDataSuccess = false
-    @State private var showNothingAdded = false
-    @State private var sampleDataResult: SampleDataResult?
-    @State private var showDeleteAllConfirmation = false
-
-    @AppStorage("ownerName")    private var ownerName: String = ""
-    @AppStorage("ownerAddress") private var ownerAddress: String = ""
-
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    AboutLogoView()
-                }
-                .listRowBackground(Color.clear)
+        List {
+            Section {
+                AboutLogoView()
+            }
+            .listRowBackground(Color.clear)
 
-                Section {
-                    WhatsNewCard(
-                        version: Bundle.main.appVersion,
-                        features: [
-                            WhatsNewFeature(
-                                icon: "checkmark.seal",
-                                title: "Unique Names",
-                                description: """
-                                    Rooms, brands, categories, and owners now prevent duplicate names with an inline \
-                                    warning.
-                                    """
-                            ),
-                            WhatsNewFeature(
-                                icon: "doc.viewfinder",
-                                title: "PDF Preview",
-                                description: """
-                                    A thumbnail of the first page is shown when a PDF document is attached. Tap to \
-                                    open the full document.
-                                    """
-                            ),
-                            WhatsNewFeature(
-                                icon: "dollarsign.circle",
-                                title: "Overall Price Sum",
-                                description: """
-                                    The inventory banner shows the total value of all visible items, updated live when \
-                                    searching or filtering.
-                                    """
-                            ),
-                            WhatsNewFeature(
-                                icon: "tablecells.badge.ellipsis",
-                                title: "Improved CSV Export",
-                                description: """
-                                    Exporting now produces a real .csv file on both iOS and macOS, shareable directly \
-                                    to Files.
-                                    """
-                            ),
-                            WhatsNewFeature(
-                                icon: "arrow.up.left.and.arrow.down.right",
-                                title: "Larger Add/Edit Sheet",
-                                description: """
-                                    The inventory add and edit form now opens as a full-page sheet on iPad and Mac.
-                                    """
-                            )
-                        ]
-                    )
-                }
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+            Section {
+                WhatsNewCard(
+                    version: Bundle.main.appVersion,
+                    features: [
+                        WhatsNewFeature(
+                            icon: "checkmark.seal",
+                            title: "Unique Names",
+                            description: """
+                                Rooms, brands, categories, and owners now prevent duplicate names with an inline \
+                                warning.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "doc.viewfinder",
+                            title: "PDF Preview",
+                            description: """
+                                A thumbnail of the first page is shown when a PDF document is attached. Tap to \
+                                open the full document.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "dollarsign.circle",
+                            title: "Overall Price Sum",
+                            description: """
+                                The inventory banner shows the total value of all visible items, updated live when \
+                                searching or filtering.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "tablecells.badge.ellipsis",
+                            title: "Improved CSV Export",
+                            description: """
+                                Exporting now produces a real .csv file on both iOS and macOS, shareable directly \
+                                to Files.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "arrow.up.left.and.arrow.down.right",
+                            title: "Larger Add/Edit Sheet",
+                            description: """
+                                The inventory add and edit form now opens as a full-page sheet on iPad and Mac.
+                                """
+                        )
+                    ]
+                )
+            }
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
 
-                Section {
-                    TextField("Name", text: $ownerName)
-                    TextField("Address", text: $ownerAddress, axis: .vertical)
-                        .lineLimit(2...5)
-                } header: {
-                    Text("Profile")
-                } footer: {
-                    Text("Your name and address appear at the top of generated PDF reports.")
-                }
-
-                Section("Links") {
-                    Link(destination: URL(string: "https://github.com/Marcus1068/InventoryV3")!) {
-                        Label("GitHub Repository", systemImage: "link")
-                    }
-                }
-
-                Section("Developer") {
-                    Button("Load Sample Data", systemImage: "wand.and.sparkles") {
-                        showSampleDataConfirmation = true
-                    }
-                    .confirmationDialog(
-                        "Load Sample Data",
-                        isPresented: $showSampleDataConfirmation
-                    ) {
-                        Button("Load Sample Data") {
-                            let result = SampleDataGenerator.generate(in: modelContext)
-                            sampleDataResult = result
-                            if result.nothingAdded {
-                                showNothingAdded = true
-                            } else {
-                                showSampleDataSuccess = true
-                            }
-                        }
-                        Button("Cancel", role: .cancel) {}
-                    } message: {
-                        Text("""
-                            This will add sample rooms, brands, categories, owners, and 50 inventory items to your \
-                            existing data.
-                            """)
-                    }
-
-                    Button("Delete All Data", systemImage: "trash") {
-                        showDeleteAllConfirmation = true
-                    }
-                    .foregroundStyle(.red)
-                    .confirmationDialog(
-                        "Delete All Data",
-                        isPresented: $showDeleteAllConfirmation
-                    ) {
-                        Button("Delete All Data", role: .destructive) {
-                            try? modelContext.delete(model: InventoryItem.self)
-                            try? modelContext.delete(model: Room.self)
-                            try? modelContext.delete(model: Brand.self)
-                            try? modelContext.delete(model: ItemCategory.self)
-                            try? modelContext.delete(model: Owner.self)
-                        }
-                        Button("Cancel", role: .cancel) {}
-                    } message: {
-                        Text("""
-                            This will permanently delete all inventory items, rooms, brands, categories, and owners. \
-                            This cannot be undone.
-                            """)
-                    }
-                }
-
-                Section("Legal") {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("© \(Date.now.formatted(.dateTime.year())) Marcus Deuß")
-                            .bold()
-                        Text("All rights reserved.")
-                            .foregroundStyle(.secondary)
-                    }
-                    LabeledContent("Version", value: Bundle.main.appVersion)
+            Section("Legal") {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("© \(Date.now.formatted(.dateTime.year())) Marcus Deuß")
+                        .bold()
+                    Text("All rights reserved.")
                         .foregroundStyle(.secondary)
-                    Link(destination: URL(string: "https://www.apache.org/licenses/LICENSE-2.0")!) {
-                        Label("Apache License 2.0", systemImage: "doc.plaintext")
-                    }
                 }
+                LabeledContent("Version", value: Bundle.main.appVersion)
+                    .foregroundStyle(.secondary)
+                Link(destination: URL(string: "https://www.apache.org/licenses/LICENSE-2.0")!) {
+                    Label("Apache License 2.0", systemImage: "doc.plaintext")
+                }
+            }
 
-                Section {
-                    PrivacyCard()
-                }
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+            Section {
+                PrivacyCard()
             }
-            .navigationTitle("About")
-            .alert("Sample Data Loaded", isPresented: $showSampleDataSuccess) {
-                Button("OK") {}
-            } message: {
-                if let result = sampleDataResult {
-                    if result.itemsSkipped > 0 {
-                        Text("""
-                            Added ^[\(result.itemsInserted) item](inflect: true). \
-                            ^[\(result.itemsSkipped) item](inflect: true) already existed and \
-                            \(result.itemsSkipped == 1 ? "was" : "were") skipped.
-                            """)
-                    } else {
-                        Text("""
-                            Added ^[\(result.itemsInserted) item](inflect: true) with rooms, brands, categories, and \
-                            owners.
-                            """)
-                    }
-                }
-            }
-            .alert("Nothing Added", isPresented: $showNothingAdded) {
-                Button("OK") {}
-            } message: {
-                Text("All sample data already exists in your inventory. No duplicates were inserted.")
-            }
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
         }
+        .navigationTitle("About")
+        .themedBackground()
     }
 }
 
@@ -367,5 +269,7 @@ extension Bundle {
 }
 
 #Preview {
-    AboutView()
+    NavigationStack {
+        AboutView()
+    }
 }

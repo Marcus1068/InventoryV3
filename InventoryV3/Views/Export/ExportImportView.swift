@@ -196,6 +196,7 @@ struct ExportImportView: View {
                 FormatReferenceSection()
             }
             .navigationTitle("Export & Import")
+            .themedBackground()
             .fileExporter(
                 isPresented: $showingExporter,
                 document: CSVDocument(content: viewModel.csvContent ?? ""),

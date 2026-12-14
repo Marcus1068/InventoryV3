@@ -45,6 +45,7 @@ struct CategoriesListView: View {
             }
         }
         .navigationTitle("Categories")
+        .themedBackground()
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 EditButton()

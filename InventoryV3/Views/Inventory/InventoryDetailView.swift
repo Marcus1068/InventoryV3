@@ -180,6 +180,7 @@ struct InventoryDetailView: View {
             }
         }
         .navigationTitle(item.name.isEmpty ? "Item" : item.name)
+        .themedBackground()
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {

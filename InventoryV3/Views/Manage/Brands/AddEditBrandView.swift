@@ -71,6 +71,7 @@ struct AddEditBrandView: View {
                 }
             }
             .navigationTitle(brand == nil ? "Add Brand" : "Edit Brand")
+            .themedBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

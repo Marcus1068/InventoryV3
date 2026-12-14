@@ -33,6 +33,8 @@ private struct FilterChip: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.theme) private var theme
+
     var body: some View {
         Button(action: action) {
             Text(label)
@@ -40,10 +42,10 @@ private struct FilterChip: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(
-                    isSelected ? Color.accentColor : Color.secondary.opacity(0.15),
+                    isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary.opacity(0.15)),
                     in: .capsule
                 )
-                .foregroundStyle(isSelected ? .white : .primary)
+                .foregroundStyle(isSelected ? theme.onAccent : .primary)
         }
         .buttonStyle(.plain)
     }
@@ -157,6 +159,7 @@ struct InventoryGridView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.theme) private var theme
 
     @State private var filter = InventoryFilter()
     @State private var showingAddItem = false
@@ -219,9 +222,10 @@ struct InventoryGridView: View {
                 }
                 // Only behind the bar itself: by default a background extends into the safe area
                 // and would paint over the large title and search field above it.
-                .background(.background, ignoresSafeAreaEdges: [])
+                .background(theme.background, ignoresSafeAreaEdges: [])
             }
             .navigationTitle("Inventory")
+            .themedBackground()
             .searchable(text: $filter.searchText, prompt: "Search items")
             .toolbar {
                 if dynamicTypeSize.isAccessibilitySize && (!rooms.isEmpty || !owners.isEmpty) {

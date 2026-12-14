@@ -36,8 +36,8 @@ struct ContentView: View {
             Tab("Export", systemImage: "tablecells") {
                 ExportImportView()
             }
-            Tab("About", systemImage: "info.circle") {
-                AboutView()
+            Tab("Settings", systemImage: "gear") {
+                SettingsView()
             }
         }
     }
@@ -45,6 +45,7 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .themed(by: ThemeManager())
         .modelContainer(
             for: [InventoryItem.self, Room.self, Brand.self, ItemCategory.self, Owner.self],
             inMemory: true

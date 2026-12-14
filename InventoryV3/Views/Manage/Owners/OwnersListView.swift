@@ -45,6 +45,7 @@ struct OwnersListView: View {
             }
         }
         .navigationTitle("Owners")
+        .themedBackground()
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 EditButton()

@@ -27,6 +27,7 @@ struct InventoryRoomSectionHeader: View {
     let itemCount: Int
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.theme) private var theme
 
     var body: some View {
         let isStacked = dynamicTypeSize.isAccessibilitySize
@@ -50,11 +51,11 @@ struct InventoryRoomSectionHeader: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.background.secondary, in: .rect(cornerRadius: 12))
+        .background(theme.surface, in: .rect(cornerRadius: 12))
         .padding(.horizontal)
         .padding(.top, 8)
         .padding(.bottom, 4)
-        .background(.background)
+        .background(theme.background)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
     }

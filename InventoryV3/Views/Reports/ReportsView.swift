@@ -66,6 +66,7 @@ struct ReportsView: View {
                 }
             }
             .navigationTitle("Reports")
+            .themedBackground()
             .sheet(isPresented: $showingReport) {
                 InventoryReportView()
                     .presentationSizing(.page)

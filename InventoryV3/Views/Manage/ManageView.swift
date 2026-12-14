@@ -46,6 +46,7 @@ struct ManageView: View {
                 }
             }
             .navigationTitle("Manage")
+            .themedBackground()
         } detail: {
             switch selectedDestination {
             case .rooms:
