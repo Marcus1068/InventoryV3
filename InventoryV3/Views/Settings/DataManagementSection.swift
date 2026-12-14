@@ -86,10 +86,11 @@ struct DataManagementSection: View {
         } message: {
             if let result = sampleDataResult {
                 if result.itemsSkipped > 0 {
+                    // No "was"/"were" inserted from code: that cannot be translated. The skipped
+                    // count gets its own sentence so the catalog can inflect it per language.
                     Text("""
                         Added ^[\(result.itemsInserted) item](inflect: true). \
-                        ^[\(result.itemsSkipped) item](inflect: true) already existed and \
-                        \(result.itemsSkipped == 1 ? "was" : "were") skipped.
+                        Skipped ^[\(result.itemsSkipped) existing item](inflect: true).
                         """)
                 } else {
                     Text("""

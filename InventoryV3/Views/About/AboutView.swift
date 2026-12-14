@@ -26,8 +26,8 @@ import SwiftData
 private struct WhatsNewFeature: Identifiable {
     let id = UUID()
     let icon: String
-    let title: String
-    let description: String
+    let title: LocalizedStringResource
+    let description: LocalizedStringResource
 }
 
 private struct WhatsNewCard: View {
@@ -80,8 +80,8 @@ private struct WhatsNewCard: View {
 private struct PrivacyPoint: Identifiable {
     let id = UUID()
     let icon: String
-    let title: String
-    let description: String
+    let title: LocalizedStringResource
+    let description: LocalizedStringResource
 }
 
 private struct PrivacyCard: View {

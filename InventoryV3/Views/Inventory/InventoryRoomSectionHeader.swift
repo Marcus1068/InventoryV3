@@ -38,7 +38,7 @@ struct InventoryRoomSectionHeader: View {
                 ? AnyLayout(VStackLayout(alignment: .leading))
                 : AnyLayout(HStackLayout())
             layout {
-                Text(room?.name ?? "Unassigned")
+                Text(room?.name ?? String(localized: "Unassigned"))
                     .bold()
                 if !isStacked {
                     Spacer()

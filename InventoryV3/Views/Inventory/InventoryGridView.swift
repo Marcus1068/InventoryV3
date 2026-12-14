@@ -24,8 +24,19 @@ import SwiftData
 // MARK: - Filter chip
 
 private struct FilterChip: View {
-    let label: String
-    init(_ label: String, isSelected: Bool, action: @escaping () -> Void) {
+    let label: Text
+
+    /// A chip with a localized title, such as "All Rooms".
+    init(_ titleKey: LocalizedStringKey, isSelected: Bool, action: @escaping () -> Void) {
+        self.init(label: Text(titleKey), isSelected: isSelected, action: action)
+    }
+
+    /// A chip showing user data verbatim, such as a room name.
+    init(verbatim title: String, isSelected: Bool, action: @escaping () -> Void) {
+        self.init(label: Text(verbatim: title), isSelected: isSelected, action: action)
+    }
+
+    private init(label: Text, isSelected: Bool, action: @escaping () -> Void) {
         self.label = label
         self.isSelected = isSelected
         self.action = action
@@ -37,7 +48,7 @@ private struct FilterChip: View {
 
     var body: some View {
         Button(action: action) {
-            Text(label)
+            label
                 .font(.subheadline)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -68,7 +79,7 @@ private struct InventoryFilterBar: View {
                             selectedRoom = nil
                         }
                         ForEach(rooms) { room in
-                            FilterChip(room.name, isSelected: selectedRoom == room) {
+                            FilterChip(verbatim: room.name, isSelected: selectedRoom == room) {
                                 selectedRoom = selectedRoom == room ? nil : room
                             }
                         }
@@ -86,7 +97,7 @@ private struct InventoryFilterBar: View {
                             selectedOwner = nil
                         }
                         ForEach(owners) { owner in
-                            FilterChip(owner.name, isSelected: selectedOwner == owner) {
+                            FilterChip(verbatim: owner.name, isSelected: selectedOwner == owner) {
                                 selectedOwner = selectedOwner == owner ? nil : owner
                             }
                         }

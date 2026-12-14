@@ -215,7 +215,7 @@ struct ExportImportView: View {
                         await viewModel.importCSV(from: url, context: modelContext)
                     }
                 case .failure:
-                    viewModel.importError = "Failed to open the file."
+                    viewModel.importError = String(localized: "Failed to open the file.")
                 }
             }
         }

@@ -332,7 +332,7 @@ struct InventoryReportContent: View {
                         .foregroundStyle(.white)
                         .font(.system(size: 13))
                 }
-                Text(room?.name ?? "Unassigned")
+                Text(room?.name ?? String(localized: "Unassigned"))
                     .bold()
                     .foregroundStyle(.white)
                     .font(.subheadline)

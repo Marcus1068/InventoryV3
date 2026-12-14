@@ -73,7 +73,7 @@ final class ExportImportViewModel {
         defer { if accessed { url.stopAccessingSecurityScopedResource() } }
 
         guard let content = try? String(contentsOf: url, encoding: .utf8) else {
-            importError = "Could not read the file. Make sure it is a valid UTF-8 CSV."
+            importError = String(localized: "Could not read the file. Make sure it is a valid UTF-8 CSV.")
             return
         }
 
@@ -85,13 +85,14 @@ final class ExportImportViewModel {
     func parseAndInsert(csv: String, into context: ModelContext) -> ImportResult {
         var records = CSVFormat.records(in: csv)
         guard !records.isEmpty else {
-            return ImportResult(imported: 0, skipped: 0, errors: ["File is empty."])
+            return ImportResult(imported: 0, skipped: 0, errors: [String(localized: "File is empty.")])
         }
 
         let header = records.removeFirst()
             .map { $0.trimmingCharacters(in: .whitespaces) }
         guard let columns = CSVImportColumns(header: header) else {
-            return ImportResult(imported: 0, skipped: 0, errors: ["Missing required 'name' column in header."])
+            let error = String(localized: "Missing required 'name' column in header.")
+            return ImportResult(imported: 0, skipped: 0, errors: [error])
         }
 
         var relatedEntities = CSVRelatedEntityCache(context: context)
@@ -108,7 +109,7 @@ final class ExportImportViewModel {
 
         for (offset, fields) in records.enumerated() {
             guard fields.count > columns.name else {
-                errors.append("Row \(offset + 2): too few columns, skipped.")  // row 1 is the header
+                errors.append(String(localized: "Row \(offset + 2): too few columns, skipped."))  // row 1 is the header
                 continue
             }
 

@@ -265,7 +265,7 @@ private struct ClassifySection: View {
         }
     }
 
-    private func addNewButton(_ title: String, action: @escaping () -> Void) -> some View {
+    private func addNewButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(title, systemImage: "plus", action: action)
             .buttonStyle(.glass)
             .font(.subheadline)
