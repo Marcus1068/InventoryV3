@@ -303,6 +303,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = InventoryV3/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Inventory App";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of your items, rooms and owners to store them in your inventory.";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -340,6 +341,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = InventoryV3/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Inventory App";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of your items, rooms and owners to store them in your inventory.";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
