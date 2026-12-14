@@ -134,6 +134,46 @@ struct CSVImportTests {
         #expect(try store.items().first?.room === kitchen)
     }
 
+    @Test("Existing entities are matched ignoring case and surrounding whitespace")
+    func matchesExistingEntitiesIgnoringCase() throws {
+        let kitchen = Room()
+        kitchen.name = "Kitchen"
+        store.context.insert(kitchen)
+        let anna = Owner()
+        anna.name = "Anna"
+        store.context.insert(anna)
+
+        let result = importCSV(
+            "name,roomName,ownerName",
+            "Toaster,kitchen,ANNA",
+            "Kettle,KITCHEN,anna",
+            "Blender, Kitchen ,Anna "
+        )
+
+        #expect(result.imported == 3)
+        #expect(try store.fetchAll(Room.self).map(\.name) == ["Kitchen"])
+        #expect(try store.fetchAll(Owner.self).map(\.name) == ["Anna"])
+        #expect(try store.items().allSatisfy { $0.room === kitchen && $0.owner === anna })
+    }
+
+    @Test("New entities differing only in case are created once, with the first spelling")
+    func createsOneEntityPerCaseInsensitiveName() throws {
+        _ = importCSV(
+            "name,brandName,categoryName",
+            "TV, Sony ,electronics",
+            "Radio,SONY,Electronics"
+        )
+
+        #expect(try store.fetchAll(Brand.self).map(\.name) == ["Sony"])
+        #expect(try store.fetchAll(ItemCategory.self).map(\.name) == ["electronics"])
+    }
+
+    @Test("Whitespace-only relationship fields leave the relationship unset")
+    func whitespaceOnlyRelationshipFields() throws {
+        _ = importCSV("name,roomName", "Lamp,   ")
+        #expect(try store.fetchAll(Room.self).isEmpty)
+    }
+
     @Test("Empty relationship fields leave the relationship unset")
     func emptyRelationshipFields() throws {
         _ = importCSV("name,roomName,ownerName", "Lamp,,")
@@ -166,6 +206,14 @@ struct CSVImportTests {
         #expect(try store.items().count == 2)
     }
 
+    @Test("Duplicates are detected despite differing case and whitespace in the room name")
+    func skipsDuplicatesWithWhitespace() {
+        _ = importCSV("name,roomName", "Lamp,Office")
+        let result = importCSV("name,roomName", "lamp, office ")
+        #expect(result.imported == 0)
+        #expect(result.skipped == 1)
+    }
+
     @Test("The same name in different rooms counts as different items")
     func sameNameDifferentRoom() {
         let result = importCSV("name,roomName", "Lamp,Office", "Lamp,Bedroom")
@@ -176,7 +224,9 @@ struct CSVImportTests {
     @Test("The dedup key prefers the serial number, otherwise name and room", arguments: [
         ("TV", "SN-1", "Office", "s:sn-1"),
         ("TV", "", "Office", "n:tv|r:office"),
-        ("TV", "", "", "n:tv|r:")
+        ("TV", "", "", "n:tv|r:"),
+        (" TV ", "  ", " Office ", "n:tv|r:office"),
+        ("TV", " SN-1 ", "", "s:sn-1")
     ])
     func dedupKey(name: String, serial: String, room: String, expected: String) {
         #expect(ExportImportViewModel.dedupKey(name: name, serialNumber: serial, roomName: room) == expected)

@@ -18,10 +18,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Foundation
 import SwiftData
 
-/// Looks up rooms, brands, categories and owners by exact name during a CSV import,
+/// Looks up rooms, brands, categories and owners by name during a CSV import,
 /// creating and inserting any that don't exist yet so each name maps to a single entity.
+///
+/// Names are matched ignoring case and surrounding whitespace, like the duplicate check in the
+/// Manage screens. A newly created entity keeps the (trimmed) spelling of its first occurrence.
 struct CSVRelatedEntityCache {
     private var rooms: [String: Room]
     private var brands: [String: Brand]
@@ -35,7 +39,7 @@ struct CSVRelatedEntityCache {
         owners = Self.existing(in: context)
     }
 
-    /// Each lookup returns `nil` for an empty name.
+    /// Each lookup returns `nil` for an empty or whitespace-only name.
     mutating func room(named name: String, in context: ModelContext) -> Room? {
         Self.resolve(name, in: &rooms, context: context) { Room() }
     }
@@ -56,7 +60,12 @@ struct CSVRelatedEntityCache {
 
     private static func existing<Model: NamedModel>(in context: ModelContext) -> [String: Model] {
         let models = (try? context.fetch(FetchDescriptor<Model>())) ?? []
-        return Dictionary(models.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
+        return Dictionary(models.map { (key(for: $0.name), $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// The comparison key for a name: trimmed and lowercased.
+    static func key(for name: String) -> String {
+        name.trimmingCharacters(in: .whitespaces).lowercased()
     }
 
     private static func resolve<Model: NamedModel>(
@@ -65,12 +74,13 @@ struct CSVRelatedEntityCache {
         context: ModelContext,
         make: () -> Model
     ) -> Model? {
-        guard !name.isEmpty else { return nil }
-        if let existing = map[name] { return existing }
+        let key = key(for: name)
+        guard !key.isEmpty else { return nil }
+        if let existing = map[key] { return existing }
         let model = make()
-        model.name = name
+        model.name = name.trimmingCharacters(in: .whitespaces)
         context.insert(model)
-        map[name] = model
+        map[key] = model
         return model
     }
 }

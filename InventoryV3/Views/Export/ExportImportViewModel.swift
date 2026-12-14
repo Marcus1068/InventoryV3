@@ -153,11 +153,12 @@ final class ExportImportViewModel {
 
     /// Produces a stable deduplication key for an inventory item.
     /// Serial number (if present) is treated as a globally unique identifier;
-    /// otherwise name + room are combined (case-insensitive).
+    /// otherwise name + room are combined. All parts ignore case and surrounding whitespace.
     static func dedupKey(name: String, serialNumber: String, roomName: String) -> String {
-        if !serialNumber.isEmpty {
-            return "s:\(serialNumber.lowercased())"
+        let serial = CSVRelatedEntityCache.key(for: serialNumber)
+        if !serial.isEmpty {
+            return "s:\(serial)"
         }
-        return "n:\(name.lowercased())|r:\(roomName.lowercased())"
+        return "n:\(CSVRelatedEntityCache.key(for: name))|r:\(CSVRelatedEntityCache.key(for: roomName))"
     }
 }
