@@ -40,8 +40,8 @@ final class ExportImportViewModel {
         csvContent = buildCSV(from: items)
     }
 
-    private func buildCSV(from items: [InventoryItem]) -> String {
-        let header = "name,price,remark,serialNumber,warrantyMonths,dateAdded,roomName,brandName,categoryName,ownerName"
+    /// Builds the CSV document for `items`, starting with `CSVFormat.header`.
+    func buildCSV(from items: [InventoryItem]) -> String {
         let rows = items.map { item in
             [
                 item.name,
@@ -55,17 +55,10 @@ final class ExportImportViewModel {
                 item.category?.name ?? "",
                 item.owner?.name    ?? ""
             ]
-            .map(csvEscape)
+            .map(CSVFormat.escape)
             .joined(separator: ",")
         }
-        return ([header] + rows).joined(separator: "\n")
-    }
-
-    private func csvEscape(_ field: String) -> String {
-        guard field.contains(",") || field.contains("\"") || field.contains("\n") else {
-            return field
-        }
-        return "\"" + field.replacing("\"", with: "\"\"") + "\""
+        return ([CSVFormat.header] + rows).joined(separator: "\n")
     }
 
     // MARK: - Import
@@ -87,13 +80,15 @@ final class ExportImportViewModel {
         importResult = parseAndInsert(csv: content, into: context)
     }
 
-    private func parseAndInsert(csv: String, into context: ModelContext) -> ImportResult {
-        var lines = normalisedLines(of: csv)
+    /// Parses `csv` and inserts every new item (plus any missing rooms, brands, categories and owners).
+    /// Rows that duplicate an existing item, or an earlier row of the same file, are skipped.
+    func parseAndInsert(csv: String, into context: ModelContext) -> ImportResult {
+        var lines = CSVFormat.lines(of: csv)
         guard !lines.isEmpty else {
             return ImportResult(imported: 0, skipped: 0, errors: ["File is empty."])
         }
 
-        let header = parseCSVRow(lines.removeFirst())
+        let header = CSVFormat.parseRow(lines.removeFirst())
             .map { $0.trimmingCharacters(in: .whitespaces) }
         guard let columns = CSVImportColumns(header: header) else {
             return ImportResult(imported: 0, skipped: 0, errors: ["Missing required 'name' column in header."])
@@ -104,7 +99,7 @@ final class ExportImportViewModel {
         // Dedup keys of all existing items; new rows are added too, so duplicates within the file are skipped.
         let existingItems = (try? context.fetch(FetchDescriptor<InventoryItem>())) ?? []
         var seen = Set(existingItems.map {
-            dedupKey(name: $0.name, serialNumber: $0.serialNumber, roomName: $0.room?.name ?? "")
+            Self.dedupKey(name: $0.name, serialNumber: $0.serialNumber, roomName: $0.room?.name ?? "")
         })
 
         var imported = 0
@@ -112,13 +107,13 @@ final class ExportImportViewModel {
         var errors: [String] = []
 
         for (offset, line) in lines.enumerated() {
-            let fields = parseCSVRow(line)
+            let fields = CSVFormat.parseRow(line)
             guard fields.count > columns.name else {
                 errors.append("Row \(offset + 2): too few columns, skipped.")
                 continue
             }
 
-            let key = dedupKey(
+            let key = Self.dedupKey(
                 name: fields[columns.name],
                 serialNumber: columns.value(at: columns.serialNumber, in: fields),
                 roomName: columns.value(at: columns.roomName, in: fields)
@@ -142,19 +137,6 @@ final class ExportImportViewModel {
         return ImportResult(imported: imported, skipped: skipped, errors: errors)
     }
 
-    /// Splits the CSV into lines, normalising line endings, dropping blank lines and a leading UTF-8 BOM.
-    private func normalisedLines(of csv: String) -> [String] {
-        var lines = csv
-            .replacing("\r\n", with: "\n")
-            .replacing("\r", with: "\n")
-            .components(separatedBy: "\n")
-            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        if let first = lines.first, first.hasPrefix("\u{FEFF}") {
-            lines[0] = String(first.dropFirst())
-        }
-        return lines
-    }
-
     /// Creates an item from the row's scalar fields; relationships are assigned by the caller.
     private func makeItem(from fields: [String], columns: CSVImportColumns) -> InventoryItem {
         let item = InventoryItem()
@@ -173,46 +155,10 @@ final class ExportImportViewModel {
     /// Produces a stable deduplication key for an inventory item.
     /// Serial number (if present) is treated as a globally unique identifier;
     /// otherwise name + room are combined (case-insensitive).
-    private func dedupKey(name: String, serialNumber: String, roomName: String) -> String {
+    static func dedupKey(name: String, serialNumber: String, roomName: String) -> String {
         if !serialNumber.isEmpty {
             return "s:\(serialNumber.lowercased())"
         }
         return "n:\(name.lowercased())|r:\(roomName.lowercased())"
-    }
-
-    // MARK: - RFC 4180 CSV row parser
-
-    private func parseCSVRow(_ row: String) -> [String] {
-        var fields: [String] = []
-        var current = ""
-        var inQuotes = false
-        var idx = row.startIndex
-
-        while idx < row.endIndex {
-            let character = row[idx]
-            if inQuotes {
-                if character == "\"" {
-                    let next = row.index(after: idx)
-                    if next < row.endIndex && row[next] == "\"" {
-                        current.append("\"")   // escaped double-quote
-                        idx = row.index(after: next)
-                        continue
-                    }
-                    inQuotes = false
-                } else {
-                    current.append(character)
-                }
-            } else {
-                switch character {
-                case "\"": inQuotes = true
-                case ",":  fields.append(current); current = ""
-                case "\r": break   // skip bare CR
-                default:   current.append(character)
-                }
-            }
-            idx = row.index(after: idx)
-        }
-        fields.append(current)
-        return fields
     }
 }
