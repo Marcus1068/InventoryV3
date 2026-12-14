@@ -148,6 +148,7 @@ enum SampleDataGenerator {
     private static func renderedSymbolImage(named symbolName: String, color: Color) -> Data? {
         let renderer = ImageRenderer(content: SampleSymbolTile(symbolName: symbolName, color: color))
         renderer.scale = 2
+        renderer.isOpaque = true
         return renderer.uiImage?.jpegData(compressionQuality: 0.8)
     }
 }

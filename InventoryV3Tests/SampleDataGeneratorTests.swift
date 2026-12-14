@@ -102,4 +102,31 @@ struct SampleDataGeneratorTests {
         #expect(image.size.width * image.scale == 400)
         #expect(image.size.height * image.scale == 400)
     }
+
+    @Test("Rendered images are square-cornered: the corner has the same colour as the top edge")
+    func squareCorners() throws {
+        SampleDataGenerator.generate(in: store.context)
+        let data = try #require(try store.items().first?.imageData)
+        let cgImage = try #require(UIImage(data: data)?.cgImage)
+
+        let corner = try pixel(of: cgImage, column: 0, row: 0)
+        let topCenter = try pixel(of: cgImage, column: cgImage.width / 2, row: 0)
+        let difference = zip(corner, topCenter).map { abs(Int($0) - Int($1)) }.max() ?? 0
+
+        // A rounded tile leaves the corner dark (JPEG has no transparency); the gradient
+        // runs top to bottom, so along the top edge the colour should barely change.
+        #expect(difference <= 24, "Corner \(corner) differs from top edge \(topCenter)")
+    }
+
+    /// The RGB value of the pixel in `column` and `row`, counted from the top-left.
+    private func pixel(of image: CGImage, column: Int, row: Int) throws -> [UInt8] {
+        var rgba: [UInt8] = [0, 0, 0, 0]
+        let context = try #require(CGContext(
+            data: &rgba, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        let origin = CGPoint(x: -column, y: row + 1 - image.height)
+        context.draw(image, in: CGRect(origin: origin, size: CGSize(width: image.width, height: image.height)))
+        return Array(rgba.prefix(3))
+    }
 }

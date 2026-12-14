@@ -20,33 +20,64 @@
 
 import SwiftUI
 
+/// Pinned header of a room section. While pinned it sits over scrolled cards, so it has a solid
+/// backdrop across the full width (including the gap above it) instead of see-through glass.
 struct InventoryRoomSectionHeader: View {
     let room: Room?
     let itemCount: Int
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
+        let isStacked = dynamicTypeSize.isAccessibilitySize
         HStack(spacing: 10) {
-            if let data = room?.photoData, let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 28, height: 28)
-                    .clipShape(.circle)
-            } else {
-                Image(systemName: room?.sfSymbol ?? "house")
+            RoomHeaderIcon(room: room)
+            // At accessibility sizes the count goes below the name so the name is not hyphenated.
+            let layout = isStacked
+                ? AnyLayout(VStackLayout(alignment: .leading))
+                : AnyLayout(HStackLayout())
+            layout {
+                Text(room?.name ?? "Unassigned")
+                    .bold()
+                if !isStacked {
+                    Spacer()
+                }
+                Text("^[\(itemCount) item](inflect: true)")
                     .foregroundStyle(.secondary)
+                    .font(.subheadline)
             }
-            Text(room?.name ?? "Unassigned")
-                .bold()
-            Spacer()
-            Text("^[\(itemCount) item](inflect: true)")
-                .foregroundStyle(.secondary)
-                .font(.subheadline)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .glassEffect(.regular, in: .rect(cornerRadius: 12))
+        .background(.background.secondary, in: .rect(cornerRadius: 12))
         .padding(.horizontal)
         .padding(.top, 8)
+        .padding(.bottom, 4)
+        .background(.background)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// The room photo as a small circle, or its symbol.
+private struct RoomHeaderIcon: View {
+    let room: Room?
+
+    @ScaledMetric(relativeTo: .body) private var size: CGFloat = 28
+
+    var body: some View {
+        if let data = room?.photoData, let uiImage = UIImage(data: data) {
+            Image(uiImage: uiImage)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size, height: size)
+                .clipShape(.circle)
+                .accessibilityHidden(true)
+        } else {
+            Image(systemName: room?.sfSymbol ?? "house")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
     }
 }

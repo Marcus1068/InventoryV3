@@ -20,7 +20,9 @@
 
 import SwiftUI
 
-/// A white SF Symbol on a coloured rounded square, rendered to an image as the photo of a sample item.
+/// A white SF Symbol on a coloured square, rendered to an image as the photo of a sample item.
+/// Square-cornered and opaque on purpose: JPEG has no transparency, so rounded corners would turn
+/// black, and the views showing the photo round it themselves.
 /// The fixed dimensions describe the bitmap that `SampleDataGenerator` produces; this view is never
 /// shown in the UI, so Dynamic Type does not apply.
 struct SampleSymbolTile: View {
@@ -31,8 +33,7 @@ struct SampleSymbolTile: View {
 
     var body: some View {
         Rectangle()
-            .fill(color.opacity(0.85))
-            .clipShape(.rect(cornerRadius: 28))
+            .fill(color.gradient)
             .overlay {
                 Image(systemName: symbolName)
                     .resizable()

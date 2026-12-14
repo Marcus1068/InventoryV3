@@ -109,24 +109,38 @@ private struct ItemCountBanner: View {
     let filteredPrice: Double
     let totalPrice: Double
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var currencyCode: String {
         Locale.current.currency?.identifier ?? "USD"
     }
 
     var body: some View {
-        HStack {
+        // At accessibility sizes the parts go on separate lines instead of hyphenating mid-word.
+        let isStacked = dynamicTypeSize.isAccessibilitySize
+        let layout = isStacked
+            ? AnyLayout(VStackLayout(alignment: .leading))
+            : AnyLayout(HStackLayout())
+        layout {
             if isFiltered {
                 Text("\(filtered) of ^[\(total) item](inflect: true)")
             } else {
                 Text("^[\(total) item](inflect: true)")
             }
-            Text("·")
-                .foregroundStyle(.tertiary)
+            if !isStacked {
+                Text("·")
+                    .foregroundStyle(.tertiary)
+            }
             Text("Overall sum:")
             Text(isFiltered ? filteredPrice : totalPrice, format: .currency(code: currencyCode))
                 .monospacedDigit()
-            Spacer()
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            if !isStacked {
+                Spacer()
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .padding(.horizontal)
@@ -141,78 +155,80 @@ struct InventoryGridView: View {
     @Query(sort: \Room.name)          private var rooms: [Room]
     @Query(sort: \Owner.name)         private var owners: [Owner]
 
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     @State private var filter = InventoryFilter()
     @State private var showingAddItem = false
-
-    private let columns = [GridItem(.adaptive(minimum: 160))]
+    @State private var itemToEdit: InventoryItem?
+    @State private var itemToDelete: InventoryItem?
 
     private var filteredItems: [InventoryItem] { filter.apply(to: items) }
 
+    private var isConfirmingDelete: Binding<Bool> {
+        Binding(
+            get: { itemToDelete != nil },
+            set: { if !$0 { itemToDelete = nil } }
+        )
+    }
+
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                if !rooms.isEmpty || !owners.isEmpty {
-                    InventoryFilterBar(
-                        rooms: rooms,
-                        owners: owners,
-                        selectedRoom: $filter.room,
-                        selectedOwner: $filter.owner
+            Group {
+                if filteredItems.isEmpty {
+                    ContentUnavailableView(
+                        filter.isActive ? "No Results" : "No Items",
+                        systemImage: "list.bullet.rectangle",
+                        description: Text(filter.isActive
+                            ? "No items match the current filters."
+                            : "Tap + to add your first inventory item.")
+                    )
+                } else {
+                    InventoryGroupedGrid(
+                        groups: RoomGroup.grouping(filteredItems),
+                        onEdit: { itemToEdit = $0 },
+                        onDelete: { itemToDelete = $0 }
                     )
                 }
-
-                if !items.isEmpty {
-                    ItemCountBanner(
-                        total: items.count,
-                        filtered: filteredItems.count,
-                        isFiltered: filter.isActive,
-                        filteredPrice: filteredItems.totalPrice,
-                        totalPrice: items.totalPrice
-                    )
-                    Divider()
-                }
-
-                Group {
-                    if filteredItems.isEmpty {
-                        ContentUnavailableView(
-                            filter.isActive ? "No Results" : "No Items",
-                            systemImage: "list.bullet.rectangle",
-                            description: Text(filter.isActive
-                                ? "No items match the current filters."
-                                : "Tap + to add your first inventory item.")
+            }
+            // The filter bar and banner sit in a top inset rather than in a VStack above the grid:
+            // that way the grid's ScrollView stays the view the navigation bar follows, so the
+            // large title and search field collapse and reappear with it. In a VStack the chips'
+            // horizontal scroll views came first and the search field could disappear.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 0) {
+                    if !dynamicTypeSize.isAccessibilitySize && (!rooms.isEmpty || !owners.isEmpty) {
+                        InventoryFilterBar(
+                            rooms: rooms,
+                            owners: owners,
+                            selectedRoom: $filter.room,
+                            selectedOwner: $filter.owner
                         )
-                    } else {
-                        ScrollView {
-                            GlassEffectContainer {
-                                LazyVStack(pinnedViews: .sectionHeaders) {
-                                    ForEach(RoomGroup.grouping(filteredItems)) { group in
-                                        Section {
-                                            LazyVGrid(columns: columns, spacing: 12) {
-                                                ForEach(group.items) { item in
-                                                    NavigationLink(value: item) {
-                                                        InventoryGridItemView(item: item)
-                                                    }
-                                                    .buttonStyle(.plain)
-                                                }
-                                            }
-                                            .padding(.horizontal)
-                                            .padding(.bottom, 8)
-                                        } header: {
-                                            InventoryRoomSectionHeader(
-                                                room: group.room,
-                                                itemCount: group.items.count
-                                            )
-                                        }
-                                    }
-                                }
-                                .padding(.bottom)
-                            }
-                        }
+                    }
+
+                    if !items.isEmpty {
+                        ItemCountBanner(
+                            total: items.count,
+                            filtered: filteredItems.count,
+                            isFiltered: filter.isActive,
+                            filteredPrice: filteredItems.totalPrice,
+                            totalPrice: items.totalPrice
+                        )
+                        Divider()
                     }
                 }
+                // Only behind the bar itself: by default a background extends into the safe area
+                // and would paint over the large title and search field above it.
+                .background(.background, ignoresSafeAreaEdges: [])
             }
             .navigationTitle("Inventory")
             .searchable(text: $filter.searchText, prompt: "Search items")
             .toolbar {
+                if dynamicTypeSize.isAccessibilitySize && (!rooms.isEmpty || !owners.isEmpty) {
+                    ToolbarItem(placement: .primaryAction) {
+                        InventoryFilterMenu(rooms: rooms, owners: owners, filter: $filter)
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add Item", systemImage: "plus") {
                         showingAddItem = true
@@ -226,11 +242,27 @@ struct InventoryGridView: View {
                 AddEditInventoryView(item: nil)
                     .presentationSizing(.page)
             }
+            .sheet(item: $itemToEdit) { item in
+                AddEditInventoryView(item: item)
+                    .presentationSizing(.page)
+            }
+            .confirmationDialog(
+                "Delete Item?",
+                isPresented: isConfirmingDelete,
+                titleVisibility: .visible,
+                presenting: itemToDelete
+            ) { item in
+                Button("Delete \(item.name)", role: .destructive) {
+                    modelContext.delete(item)
+                }
+            } message: { _ in
+                Text("This item, its photo and its document will be deleted. This cannot be undone.")
+            }
         }
     }
 }
 
 #Preview {
     InventoryGridView()
-        .modelContainer(for: InventoryItem.self, inMemory: true)
+        .modelContainer(.previewWithSampleData)
 }
