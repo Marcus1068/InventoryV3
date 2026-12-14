@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory App — Know what you own</title>
+  <meta name="description" content="A private home inventory app for iPhone, iPad and Mac. Photos, prices, warranties and receipts, room by room, synced through your own iCloud.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Inventory App — Know what you own">
+  <meta property="og:description" content="A private home inventory app for iPhone, iPad and Mac, synced through your own iCloud.">
+  <meta property="og:image" content="https://marcus1068.github.io/InventoryV3/images/inventory-light.jpg">
+  <link rel="icon" href="images/app-icon.png">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5f5f66;
+      --accent: #0066cc;
+      --on-accent: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --accent: #4da3ff;
+        --on-accent: #000000;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; gap: 1rem; }
+    nav .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    nav .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; font-size: 0.9rem; }
+    nav ul a { color: var(--muted); text-decoration: none; }
+    nav ul a:hover, nav ul a:focus-visible { color: var(--text); }
+    @media (max-width: 600px) { nav ul li.optional { display: none; } }
+
+    /* Hero */
+    .hero { text-align: center; padding: 5rem 0 3rem; }
+    .hero img.icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: var(--shadow); }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 1.5rem 0 0.75rem; }
+    .hero p.lead { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--muted); max-width: 40rem; margin: 0 auto 2rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .button {
+      display: inline-block; padding: 0.8rem 1.4rem; border-radius: 999px;
+      font-weight: 600; text-decoration: none; border: 1px solid transparent;
+    }
+    .button.primary { background: var(--accent); color: var(--on-accent); }
+    .button.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .platforms { margin-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* Screenshots */
+    .shots { display: flex; justify-content: center; align-items: flex-end; gap: 1.5rem; padding: 2rem 0 4rem; flex-wrap: wrap; }
+    .phone {
+      width: min(260px, 80vw); border-radius: 38px; padding: 10px;
+      background: #1d1d1f; box-shadow: var(--shadow);
+    }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 29px; }
+    .phone.raised { transform: translateY(-1.5rem); }
+    @media (max-width: 860px) { .phone.raised { transform: none; } }
+    figure { margin: 0; text-align: center; }
+    figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.015em; text-align: center; margin: 0 0 0.5rem; }
+    section p.sub { text-align: center; color: var(--muted); max-width: 40rem; margin: 0 auto 2.5rem; font-size: 1.1rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .card .emoji { font-size: 1.8rem; line-height: 1; }
+    .card h3 { margin: 0.75rem 0 0.35rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Themes */
+    .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+    .theme { text-align: center; }
+    .swatch { display: flex; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1.4; }
+    .swatch .half { flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .swatch .mini { border-radius: 6px; height: 34%; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+    .swatch .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .swatch .line { height: 4px; border-radius: 2px; flex: 1; background: rgba(128, 128, 128, 0.45); }
+    .theme span { display: block; margin-top: 0.6rem; font-weight: 600; }
+
+    /* Privacy */
+    .privacy { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 3rem 1.5rem; }
+    .privacy ul { list-style: none; padding: 0; margin: 0 auto; max-width: 44rem; display: grid; gap: 0.9rem; }
+    .privacy li { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .privacy li::before { content: "✓"; color: #1f8f3a; font-weight: 700; }
+    @media (prefers-color-scheme: dark) { .privacy li::before { color: #4cd964; } }
+    .privacy .more { text-align: center; margin-top: 2rem; }
+
+    /* Tech */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .tag { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.85rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="images/app-icon.png" alt="">Inventory App</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li class="optional"><a href="#themes">Themes</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="https://github.com/Marcus1068/InventoryV3">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero wrap">
+      <img class="icon" src="images/app-icon.png" alt="Inventory App icon">
+      <h1>Know what you own.</h1>
+      <p class="lead">
+        Photos, prices, warranties and receipts, room by room. Ready when you move, insure,
+        or need to file a claim. And it all stays in your own iCloud.
+      </p>
+      <div class="buttons">
+        <a class="button primary" href="https://github.com/Marcus1068/InventoryV3">Get the source on GitHub</a>
+        <a class="button secondary" href="#features">See the features</a>
+      </div>
+      <p class="platforms">For iPhone, iPad and Mac · iOS 26 and later · Free and open source</p>
+    </header>
+
+    <div class="shots wrap" aria-label="Screenshots">
+      <figure>
+        <div class="phone"><img src="images/inventory-light.jpg" alt="Inventory grid with photo cards grouped by room, search field and room and owner filters" loading="lazy" width="600" height="1305"></div>
+        <figcaption>Everything, room by room</figcaption>
+      </figure>
+      <figure>
+        <div class="phone raised"><img src="images/inventory-dark.jpg" alt="Inventory in dark mode with a pinned room header" loading="lazy" width="600" height="1305"></div>
+        <figcaption>Beautiful in light and dark</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="images/accessibility.jpg" alt="Inventory at the largest accessibility text size, with full-width rows and a filter menu" loading="lazy" width="600" height="1305"></div>
+        <figcaption>Built for every text size</figcaption>
+      </figure>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Everything in its place</h2>
+        <p class="sub">A complete record of your home, without spreadsheets.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="emoji" aria-hidden="true">📸</div>
+            <h3>Photo cards</h3>
+            <p>Every item gets a card with its photo, brand, category and price. Badges show active warranties and attached receipts at a glance.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">🏠</div>
+            <h3>Organized by room</h3>
+            <p>Items are grouped by room under pinned headers. Brands, categories and owners help you sort the rest.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">🔎</div>
+            <h3>Find it instantly</h3>
+            <p>Search everything and filter by room or owner. The total value of what you see updates live.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">🧾</div>
+            <h3>Receipts &amp; warranties</h3>
+            <p>Attach a PDF receipt and track warranty periods. You can see which items are still covered.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">📄</div>
+            <h3>PDF reports</h3>
+            <p>Create a printable inventory report with photos, prices and warranty status for your insurance or your records.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">📊</div>
+            <h3>CSV import &amp; export</h3>
+            <p>Take your data anywhere. Export to a spreadsheet, or import an existing list. Rooms and brands are matched automatically.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">☁️</div>
+            <h3>Synced with iCloud</h3>
+            <p>Add an item on your iPhone and see it on your iPad and Mac. Sync runs through your private iCloud database.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">♿️</div>
+            <h3>Accessible by design</h3>
+            <p>Full Dynamic Type and VoiceOver support. At the largest text sizes, cards turn into easy-to-read rows.</p>
+          </article>
+          <article class="card">
+            <div class="emoji" aria-hidden="true">📱</div>
+            <h3>Fits every screen</h3>
+            <p>The layout adapts to iPhone, iPad, Mac, resizable windows and foldable iPhones, from one column to many.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes">
+      <div class="wrap">
+        <h2>Make it yours</h2>
+        <p class="sub">Five themes, each with a light and a dark variant and an extra-contrast version. Or keep the classic iOS look.</p>
+        <div class="themes" role="list">
+          <!-- Colours are the app's asset-catalog values: background, surface, accent (light | dark). -->
+          <div class="theme" role="listitem">
+            <div class="swatch" aria-hidden="true">
+              <div class="half" style="background:#ffffff"><div class="mini" style="background:#f2f2f7"><i class="dot" style="background:#007aff"></i><i class="line"></i></div><div class="mini" style="background:#f2f2f7"><i class="dot" style="background:#007aff"></i><i class="line"></i></div></div>
+              <div class="half" style="background:#000000"><div class="mini" style="background:#1c1c1e"><i class="dot" style="background:#0a84ff"></i><i class="line"></i></div><div class="mini" style="background:#1c1c1e"><i class="dot" style="background:#0a84ff"></i><i class="line"></i></div></div>
+            </div>
+            <span>Standard</span>
+          </div>
+          <div class="theme" role="listitem">
+            <div class="swatch" aria-hidden="true">
+              <div class="half" style="background:#eaf1f5"><div class="mini" style="background:#ffffff"><i class="dot" style="background:#0a6e91"></i><i class="line"></i></div><div class="mini" style="background:#ffffff"><i class="dot" style="background:#0a6e91"></i><i class="line"></i></div></div>
+              <div class="half" style="background:#0b1724"><div class="mini" style="background:#152536"><i class="dot" style="background:#2a9fcb"></i><i class="line"></i></div><div class="mini" style="background:#152536"><i class="dot" style="background:#2a9fcb"></i><i class="line"></i></div></div>
+            </div>
+            <span>Ocean</span>
+          </div>
+          <div class="theme" role="listitem">
+            <div class="swatch" aria-hidden="true">
+              <div class="half" style="background:#f1eee4"><div class="mini" style="background:#fffdf7"><i class="dot" style="background:#2f7a3a"></i><i class="line"></i></div><div class="mini" style="background:#fffdf7"><i class="dot" style="background:#2f7a3a"></i><i class="line"></i></div></div>
+              <div class="half" style="background:#121712"><div class="mini" style="background:#1e261e"><i class="dot" style="background:#4caf50"></i><i class="line"></i></div><div class="mini" style="background:#1e261e"><i class="dot" style="background:#4caf50"></i><i class="line"></i></div></div>
+            </div>
+            <span>Forest</span>
+          </div>
+          <div class="theme" role="listitem">
+            <div class="swatch" aria-hidden="true">
+              <div class="half" style="background:#fbf0e4"><div class="mini" style="background:#fff9f2"><i class="dot" style="background:#bd491a"></i><i class="line"></i></div><div class="mini" style="background:#fff9f2"><i class="dot" style="background:#bd491a"></i><i class="line"></i></div></div>
+              <div class="half" style="background:#1a1310"><div class="mini" style="background:#2a1e18"><i class="dot" style="background:#f57c42"></i><i class="line"></i></div><div class="mini" style="background:#2a1e18"><i class="dot" style="background:#f57c42"></i><i class="line"></i></div></div>
+            </div>
+            <span>Sunset</span>
+          </div>
+          <div class="theme" role="listitem">
+            <div class="swatch" aria-hidden="true">
+              <div class="half" style="background:#ededf0"><div class="mini" style="background:#ffffff"><i class="dot" style="background:#3a3a3f"></i><i class="line"></i></div><div class="mini" style="background:#ffffff"><i class="dot" style="background:#3a3a3f"></i><i class="line"></i></div></div>
+              <div class="half" style="background:#000000"><div class="mini" style="background:#1c1c1e"><i class="dot" style="background:#8e8e93"></i><i class="line"></i></div><div class="mini" style="background:#1c1c1e"><i class="dot" style="background:#8e8e93"></i><i class="line"></i></div></div>
+            </div>
+            <span>Graphite</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="privacy">
+          <h2>Private by design</h2>
+          <p class="sub">Your inventory says a lot about you. That's why it never leaves your hands.</p>
+          <ul>
+            <li><span><strong>No servers of our own.</strong> Your data lives on your devices and in your private iCloud database.</span></li>
+            <li><span><strong>No tracking, no analytics, no ads.</strong> No third-party SDKs of any kind.</span></li>
+            <li><span><strong>No sign-up.</strong> Your Apple Account is all you need.</span></li>
+            <li><span><strong>Only the photos you pick.</strong> The system photo picker gives the app only the pictures you select.</span></li>
+            <li><span><strong>You decide what you share.</strong> Exports and reports leave your device only when you send them.</span></li>
+          </ul>
+          <p class="more"><a href="https://github.com/Marcus1068/InventoryV3/blob/main/PRIVACY.md">Read the full privacy policy →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <div class="wrap">
+        <h2>Modern, native, open</h2>
+        <p class="sub">Built entirely with Apple technologies. No third-party dependencies. The source is open for anyone to read.</p>
+        <div class="tags">
+          <span class="tag">SwiftUI</span>
+          <span class="tag">SwiftData</span>
+          <span class="tag">CloudKit</span>
+          <span class="tag">Swift 6 concurrency</span>
+          <span class="tag">Liquid Glass</span>
+          <span class="tag">Mac Catalyst</span>
+          <span class="tag">Swift Testing</span>
+          <span class="tag">Apache 2.0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Marcus Deuß · Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></span>
+      <span>
+        <a href="https://github.com/Marcus1068/InventoryV3/blob/main/PRIVACY.md">Privacy</a> ·
+        <a href="https://github.com/Marcus1068/InventoryV3">Source</a> ·
+        <a href="https://github.com/Marcus1068/InventoryV3/issues">Support</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,100 +1,146 @@
-# InventoryV3
+# Inventory App (InventoryV3)
 
-A personal home inventory app for iOS built with SwiftUI, SwiftData, and CloudKit.
+A personal home inventory app for iPhone, iPad and Mac, built with SwiftUI, SwiftData and CloudKit.
+Record what you own, room by room, with photos, prices, warranties and receipts. Everything is
+stored in your own iCloud account.
+
+**[Website](https://marcus1068.github.io/InventoryV3/)** · **[Privacy Policy](PRIVACY.md)** · **[License](LICENSE)**
+
+<p>
+  <img src="docs/images/inventory-light.jpg" width="240" alt="Inventory grid in light mode">
+  <img src="docs/images/inventory-dark.jpg" width="240" alt="Inventory grid in dark mode">
+  <img src="docs/images/accessibility.jpg" width="240" alt="Inventory at the largest accessibility text size">
+</p>
 
 ## Features
 
-- **Inventory grid** — Browse all items in a room-grouped grid with photo cards
-- **Item details** — Read-only detail view with full item info and an Edit button
-- **Add / edit items** — Track name, price, serial number, warranty, remarks, photo, and PDF document
-- **Classify items** — Assign each item to a Room, Brand, Category, and Owner; create new entries inline without leaving the form
-- **Manage catalogue** — Dedicated CRUD views for Rooms (with photos), Brands, Categories, and Owners
-- **iCloud sync** — All data syncs automatically via CloudKit across devices
-- **Liquid Glass UI** — iOS 26 Liquid Glass styling throughout: glass grid cards, section headers, buttons, and navigation
-- **Animated launch screen** — Custom warehouse-shelf logo with spring and fade animations
-- **About view** — Animated floating logo with pulsing glow
+### Inventory
+- **Photo cards.** Items are grouped by room under pinned section headers. Each card shows the photo,
+  name, brand · category, price, and badges for active warranty and attached document.
+- **Colored placeholders.** Items without a photo get their category's symbol on a stable,
+  per-category color.
+- **Search and filters.** Full-text search, room and owner filter chips, and a live item count with
+  the total value of all visible items.
+- **Context menu.** Edit, duplicate or delete an item. Deleting asks for confirmation first.
+- **Item details.** Name, price, serial number, warranty, remarks, photo and a PDF document such as a
+  receipt, with a preview of its first page.
+- **Fast scrolling.** Photos are downsampled once in the background and kept in a memory-bounded
+  thumbnail cache.
+
+### Organize
+- **Manage.** Create, rename and delete rooms (with photos), brands, categories and owners. Names are
+  checked for duplicates, ignoring case and surrounding spaces.
+- **Inline creation.** Add new entries straight from the item form.
+
+### Reports and data exchange
+- **PDF report.** A printable A4 inventory report with photos, prices, warranty status, and your name
+  and address.
+- **CSV export and import.** Round-trips all fields, including multi-line remarks, and matches existing
+  rooms, brands, categories and owners case-insensitively.
+
+### Settings and themes
+- **Themes.** Standard, Ocean, Forest, Sunset and Graphite. Each theme sets the accent color, screen
+  backgrounds and card surfaces.
+- **Contrast.** Every theme color has light, dark and Increase Contrast variants. Accents meet 4.5:1
+  contrast, or 7:1 with Increase Contrast, as in Apple's Human Interface Guidelines.
+- **Appearance.** Follow the system, or always use light or dark.
+- **Profile.** Your name and address for PDF reports.
+- **Data tools.** Load sample data, or delete all data.
+
+### Platform
+- **iCloud sync.** CloudKit keeps all devices up to date.
+- **Adaptive layout.** Built for iPhone, iPad, Mac (Catalyst), resizable windows and foldable
+  iPhones. Column count follows the available width.
+- **Accessibility.** Full Dynamic Type support. At accessibility text sizes cards become full-width
+  rows and the filter chips move into a toolbar menu. Cards are read by VoiceOver as one combined
+  label.
+- **Liquid Glass.** Used for controls and badges, while content stays on solid surfaces.
 
 ## Requirements
 
-| | Minimum |
-|---|---|
-| iOS | 26.0 |
-| Xcode | 26.0 |
-| Swift | 6.2 |
+|        | Minimum |
+|--------|---------|
+| iOS / iPadOS | 26.2 |
+| macOS (Mac Catalyst) | 26 |
+| Xcode  | 27.3 |
+| Swift  | 6.2 |
 
 ## Architecture
 
-- **SwiftUI** — Declarative UI, `@Observable` view models, no UIKit
-- **SwiftData** — Local persistence with CloudKit-compatible schema
-- **CloudKit** — Automatic sync via `ModelConfiguration(cloudKitDatabase: .automatic)`
-- **Swift 6 concurrency** — Strict concurrency, `@MainActor` default isolation, `.task(id:)` for safe async image loading
+- **SwiftUI.** Declarative UI with `@Observable` state and no third-party dependencies.
+- **SwiftData + CloudKit.** `ModelConfiguration(cloudKitDatabase: .automatic)`, with a
+  CloudKit-compatible schema: every property has a default, every relationship is optional, and there
+  are no unique constraints.
+- **Swift 6 concurrency.** Strict checking with `MainActor` default isolation. Image decoding runs
+  `@concurrent` off the main actor.
+- **Testable logic outside views.**
+  - Filtering: `InventoryFilter`
+  - Grouping: `RoomGroup`
+  - Name matching: `NameMatching`
+  - CSV: `CSVFormat`, `CSVRecordParser`
+  - PDF layout: `PDFPageLayout`
+  - Card text: `InventoryItemPresentation`
+  - Themes: `ThemeManager`
+  - Thumbnails: `ThumbnailCache`
 
 ## Project Structure
 
 ```
 InventoryV3/
-├── Models/
-│   ├── InventoryItem.swift
-│   ├── Room.swift
-│   ├── Brand.swift
-│   ├── Category.swift          # ItemCategory (avoids ObjC name clash)
-│   └── Owner.swift
+├── Models/                 InventoryItem, Room, Brand, ItemCategory, Owner, NameMatching
 ├── Views/
-│   ├── Inventory/
-│   │   ├── InventoryGridView.swift
-│   │   ├── InventoryGridItemView.swift
-│   │   ├── InventoryRoomSectionHeader.swift
-│   │   ├── InventoryDetailView.swift
-│   │   └── AddEditInventoryView.swift
-│   ├── Manage/
-│   │   ├── ManageView.swift
-│   │   ├── Rooms/
-│   │   ├── Brands/
-│   │   ├── Categories/
-│   │   └── Owners/
-│   ├── Launch/
-│   │   ├── AppLogoView.swift
-│   │   └── SplashScreenView.swift
-│   ├── Reports/
-│   │   └── ReportsView.swift
-│   └── About/
-│       ├── AboutView.swift
-│       └── AboutLogoView.swift
-├── Helpers/
-│   ├── ImageHelper.swift       # JPEG downscaling (max 800 px)
-│   ├── CameraPickerView.swift
-│   └── SFSymbolPicker.swift
-└── InventoryV3App.swift
+│   ├── Inventory/          Grid, cards, rows, filters, detail and edit views
+│   ├── Manage/             Rooms, Brands, Categories, Owners
+│   ├── Reports/            PDF report
+│   ├── Export/             CSV import and export
+│   ├── Settings/           Settings tab, ThemeManager, themes and appearance
+│   ├── About/              About page (opened from Settings)
+│   └── Launch/             Animated splash screen
+├── Helpers/                Images, thumbnail cache, sample data, camera, symbol picker
+└── Assets.xcassets/Themes  Theme colors (light, dark, increased contrast)
+InventoryV3Tests/           Swift Testing unit tests
+docs/                       GitHub Pages website
 ```
 
-## CloudKit Setup
+## Building and Testing
 
-Before running on a real device, enable iCloud in the project:
+1. Open `InventoryV3.xcodeproj` and select the **InventoryV3** scheme.
+2. To run on a device, set your team under **Signing & Capabilities**. The iCloud container is
+   `iCloud.de.marcus-deuss.InventoryV3`.
+3. Run the tests with ⌘U, or from the command line:
 
-1. **Signing & Capabilities** → add **iCloud** capability → enable **CloudKit** → add container `iCloud.de.marcus-deuss.InventoryV3`
-2. **Info.plist** → add `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription`
+```sh
+xcodebuild test -project InventoryV3.xcodeproj -scheme InventoryV3 \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+The project uses SwiftLint with default rules. `swiftlint lint` should report no issues.
 
 ## Data Model
 
 ```
 InventoryItem
- ├── name, price, serialNumber, warranty, remark
+ ├── name, price, serialNumber, warranty (months), remark, dateAdded
  ├── imageData (JPEG, max 800 px)
  ├── pdfData
- ├── dateAdded
  ├── room       → Room
  ├── brand      → Brand
  ├── category   → ItemCategory
  └── owner      → Owner
 
-Room        — name, sfSymbol, photoData
-Brand       — name, sfSymbol
+Room         — name, sfSymbol, photoData
+Brand        — name, sfSymbol
 ItemCategory — name, sfSymbol
-Owner       — name, imageData
+Owner        — name, imageData
 ```
 
-All relationships use `deleteRule: .nullify` and are optional, as required by CloudKit.
+All relationships are optional and use `deleteRule: .nullify`, as CloudKit requires.
+
+## Privacy
+
+The app has no analytics, no tracking, no ads and no servers of its own. Your data stays on your
+devices and in your private iCloud database. See the [Privacy Policy](PRIVACY.md).
 
 ## License
 
-© Marcus Deuß. All rights reserved.
+Copyright © 2026 Marcus Deuß. Licensed under the [Apache License, Version 2.0](LICENSE).
