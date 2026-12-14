@@ -193,42 +193,50 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "checkmark.seal",
-                            title: "Unique Names",
+                            icon: "photo.on.rectangle.angled",
+                            title: "Photo Cards",
                             description: """
-                                Rooms, brands, categories, and owners now prevent duplicate names with an inline \
-                                warning.
+                                Items are shown as cards with their photo, brand, category and price. Badges \
+                                mark active warranties and attached documents.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "doc.viewfinder",
-                            title: "PDF Preview",
+                            icon: "paintpalette",
+                            title: "Themes & Appearance",
                             description: """
-                                A thumbnail of the first page is shown when a PDF document is attached. Tap to \
-                                open the full document.
+                                Choose from five themes in the new Settings tab, each with light, dark and increased \
+                                contrast variants. Follow the system appearance or always use light or dark.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "dollarsign.circle",
-                            title: "Overall Price Sum",
+                            icon: "contextualmenu.and.cursorarrow",
+                            title: "Quick Actions",
                             description: """
-                                The inventory banner shows the total value of all visible items, updated live when \
-                                searching or filtering.
+                                Touch and hold an item to edit, duplicate or delete it.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "textformat.size",
+                            title: "Larger Text",
+                            description: """
+                                At the largest text sizes, cards become easy-to-read rows and the filters move into a \
+                                menu.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "bolt",
+                            title: "Faster Scrolling",
+                            description: """
+                                Photos are prepared once in the background and reused, so scrolling stays smooth with \
+                                large inventories.
                                 """
                         ),
                         WhatsNewFeature(
                             icon: "tablecells.badge.ellipsis",
-                            title: "Improved CSV Export",
+                            title: "Smarter CSV Import",
                             description: """
-                                Exporting now produces a real .csv file on both iOS and macOS, shareable directly \
-                                to Files.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "arrow.up.left.and.arrow.down.right",
-                            title: "Larger Add/Edit Sheet",
-                            description: """
-                                The inventory add and edit form now opens as a full-page sheet on iPad and Mac.
+                                Multi-line remarks are imported correctly, and rooms, brands, categories and \
+                                owners are matched regardless of capitalization.
                                 """
                         )
                     ]
