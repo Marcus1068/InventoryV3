@@ -22,7 +22,7 @@ stored in your own iCloud account.
 - **Search and filters.** Full-text search, room and owner filter chips, and a live item count with
   the total value of all visible items.
 - **Context menu.** Edit, duplicate or delete an item. Deleting asks for confirmation first.
-- **Item details.** Name, price, serial number, warranty, remarks, photo and a PDF document such as a
+- **Item details.** Name, price, serial number, purchase date, warranty, remarks, photo and a PDF document such as a
   receipt, with a preview of its first page.
 - **Fast scrolling.** Photos are downsampled once in the background and kept in a memory-bounded
   thumbnail cache.
@@ -45,7 +45,14 @@ stored in your own iCloud account.
 
 ### Reports and data exchange
 - **PDF report.** A printable A4 inventory report with photos, prices, warranty status, and your name
-  and address. Share it or print it directly.
+  and address. Limit it to rooms, owners or categories, group it by room, category, owner or brand,
+  and append the receipts. Share it or print it directly.
+- **Warranty report.** Warranties that end soon, are still running or have ended.
+- **Statistics.** Total and average value, value by room, category, owner or brand, the most valuable
+  items and purchases per year, with charts.
+- **Completeness.** Items that still miss a photo, price, serial number, purchase date or receipt.
+- **Damage claim.** Describe a loss, pick the affected items and get a PDF with a large photo and all
+  details of each item, plus the receipts, for your insurance.
 - **CSV export and import.** Round-trips all fields, including multi-line remarks, and matches existing
   rooms, brands, categories and owners case-insensitively.
 
@@ -103,7 +110,7 @@ InventoryV3/
 ├── Views/
 │   ├── Inventory/          Grid, cards, rows, filters, detail and edit views
 │   ├── Manage/             Rooms, Brands, Categories, Owners
-│   ├── Reports/            PDF report
+│   ├── Reports/            Inventory, warranty, statistics, completeness and damage claim reports
 │   ├── Export/             CSV import and export
 │   ├── Settings/           Settings tab, ThemeManager, themes and appearance
 │   ├── About/              About page (opened from Settings)
@@ -132,7 +139,7 @@ The project uses SwiftLint with default rules. `swiftlint lint` should report no
 
 ```
 InventoryItem
- ├── name, price, serialNumber, warranty (months), remark, dateAdded
+ ├── name, price, serialNumber, purchaseDate, warranty (months), remark, dateAdded
  ├── imageData (JPEG, max 800 px)
  ├── pdfData
  ├── room       → Room

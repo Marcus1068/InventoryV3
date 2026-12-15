@@ -193,40 +193,46 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "sidebar.left",
-                            title: "Sidebar and Table",
+                            icon: "calendar",
+                            title: "Purchase Date",
                             description: """
-                                On iPad and Mac, a sidebar leads to rooms, collections and reports. Switch to a \
-                                sortable table, choose its columns and see the selected item in the inspector.
+                                Record when you bought an item. The warranty now starts on that day.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "menubar.rectangle",
-                            title: "Menus and Shortcuts",
+                            icon: "slider.horizontal.3",
+                            title: "Report Options",
                             description: """
-                                Menus and keyboard shortcuts for adding, finding and switching views. Open an item \
-                                in a window of its own.
+                                Choose rooms, owners and categories, group the report and attach your receipts.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "hand.draw",
-                            title: "Drag to Rooms",
+                            icon: "checkmark.shield",
+                            title: "Warranty Report",
                             description: """
-                                Drag an item onto a room in the sidebar to move it there.
+                                See which warranties end soon, which are still running and which have ended.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "magnifyingglass",
-                            title: "Spotlight Search",
+                            icon: "chart.bar",
+                            title: "Statistics",
                             description: """
-                                Find items from the system search by name, room, brand, owner or serial number.
+                                Value by room, category, owner or brand, your most valuable items and \
+                                purchases per year.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "printer",
-                            title: "Print Reports",
+                            icon: "checklist",
+                            title: "Completeness",
                             description: """
-                                Print the inventory report straight from its preview.
+                                Find items that still miss a photo, price, serial number, purchase date or receipt.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "exclamationmark.triangle",
+                            title: "Damage Claim",
+                            description: """
+                                Describe a loss, pick the affected items and get a PDF for your insurance.
                                 """
                         )
                     ]

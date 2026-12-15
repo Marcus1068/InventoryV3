@@ -641,6 +641,16 @@
         }
       }
     },
+    "Choose rooms, owners and categories, group the report and attach your receipts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Räume, Besitzer und Kategorien, gruppiere den Bericht und hänge deine Belege an."
+          }
+        }
+      }
+    },
     "Classify": {
       "localizations": {
         "de": {
@@ -831,6 +841,16 @@
         }
       }
     },
+    "Describe a loss, pick the affected items and get a PDF for your insurance.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beschreibe einen Schaden, wähle die betroffenen Gegenstände und erhalte ein PDF für deine Versicherung."
+          }
+        }
+      }
+    },
     "Details": {
       "localizations": {
         "de": {
@@ -857,26 +877,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fertig"
-          }
-        }
-      }
-    },
-    "Drag an item onto a room in the sidebar to move it there.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ziehe einen Gegenstand auf einen Raum in der Seitenleiste, um ihn dorthin zu verschieben."
-          }
-        }
-      }
-    },
-    "Drag to Rooms": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Räume ziehen"
           }
         }
       }
@@ -1121,12 +1121,12 @@
         }
       }
     },
-    "Find items from the system search by name, room, brand, owner or serial number.": {
+    "Find items that still miss a photo, price, serial number, purchase date or receipt.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finde Gegenstände in der Systemsuche nach Name, Raum, Marke, Besitzer oder Seriennummer."
+            "value": "Finde Gegenstände, denen noch Foto, Preis, Seriennummer, Kaufdatum oder Beleg fehlen."
           }
         }
       }
@@ -1501,26 +1501,6 @@
         }
       }
     },
-    "Menus and Shortcuts": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menüs und Tastenkürzel"
-          }
-        }
-      }
-    },
-    "Menus and keyboard shortcuts for adding, finding and switching views. Open an item in a window of its own.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menüs und Tastenkürzel zum Hinzufügen, Suchen und Wechseln der Ansicht. Öffne einen Gegenstand in einem eigenen Fenster."
-          }
-        }
-      }
-    },
     "Missing": {
       "localizations": {
         "de": {
@@ -1891,16 +1871,6 @@
         }
       }
     },
-    "On iPad and Mac, a sidebar leads to rooms, collections and reports. Switch to a sortable table, choose its columns and see the selected item in the inspector.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auf iPad und Mac führt eine Seitenleiste zu Räumen, Sammlungen und Berichten. Wechsle zu einer sortierbaren Tabelle, wähle ihre Spalten und sieh den ausgewählten Gegenstand im Inspektor."
-          }
-        }
-      }
-    },
     "Only 'name' is required. Omit columns you don't need. Dates use ISO 8601 format.": {
       "localizations": {
         "de": {
@@ -2057,26 +2027,6 @@
         }
       }
     },
-    "Print Reports": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berichte drucken"
-          }
-        }
-      }
-    },
-    "Print the inventory report straight from its preview.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drucke den Inventarbericht direkt aus der Vorschau."
-          }
-        }
-      }
-    },
     "Print…": {
       "localizations": {
         "de": {
@@ -2177,6 +2127,16 @@
         }
       }
     },
+    "Record when you bought an item. The warranty now starts on that day.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte fest, wann du einen Gegenstand gekauft hast. Die Garantie beginnt jetzt an diesem Tag."
+          }
+        }
+      }
+    },
     "Regenerate": {
       "localizations": {
         "de": {
@@ -2233,6 +2193,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto entfernen?"
+          }
+        }
+      }
+    },
+    "Report Options": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichtsoptionen"
           }
         }
       }
@@ -2313,6 +2283,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gegenstände suchen"
+          }
+        }
+      }
+    },
+    "See which warranties end soon, which are still running and which have ended.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh, welche Garantien bald ablaufen, welche noch laufen und welche abgelaufen sind."
           }
         }
       }
@@ -2423,26 +2403,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Informationen einblenden"
-          }
-        }
-      }
-    },
-    "Sidebar and Table": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seitenleiste und Tabelle"
-          }
-        }
-      }
-    },
-    "Spotlight Search": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spotlight-Suche"
           }
         }
       }
@@ -2813,6 +2773,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wert nach Raum, Kategorie, Besitzer und Marke"
+          }
+        }
+      }
+    },
+    "Value by room, category, owner or brand, your most valuable items and purchases per year.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert nach Raum, Kategorie, Besitzer oder Marke, deine wertvollsten Gegenstände und Käufe pro Jahr."
           }
         }
       }
