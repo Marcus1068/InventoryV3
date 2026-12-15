@@ -79,7 +79,9 @@ struct InventoryV3App: App {
             }
         }
         #if targetEnvironment(macCatalyst)
-        .defaultSize(width: 1280, height: 800)
+        // No defaultSize here: in Mac Catalyst it also caps the window size.
+        // WindowManager gives the window its first size instead.
+        .windowResizability(.contentMinSize)
         #endif
         .modelContainer(sharedModelContainer)
         .commands {
@@ -91,8 +93,9 @@ struct InventoryV3App: App {
         WindowGroup(for: AuxiliaryWindow.self) { $window in
             AuxiliaryWindowView(window: window)
                 .themed(by: themeManager)
+                .macInitialWindowSize(width: 560, height: 720)
         }
-        .defaultSize(width: 560, height: 720)
+        .windowResizability(.contentMinSize)
         .modelContainer(sharedModelContainer)
         #endif
 
@@ -100,9 +103,12 @@ struct InventoryV3App: App {
         WindowGroup("Item", for: InventoryItem.ID.self) { $itemID in
             InventoryItemWindow(itemID: itemID)
                 .themed(by: themeManager)
+                #if targetEnvironment(macCatalyst)
+                .macInitialWindowSize(width: 520, height: 720)
+                #endif
         }
         #if targetEnvironment(macCatalyst)
-        .defaultSize(width: 520, height: 720)
+        .windowResizability(.contentMinSize)
         #endif
         .modelContainer(sharedModelContainer)
     }

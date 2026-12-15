@@ -22,14 +22,15 @@
 import SwiftUI
 import UIKit
 
-/// Applies the minimum window size to the window that shows this view, restores the
-/// saved frame for the first window of a launch, and saves the frame whenever the
-/// window deactivates (including Cmd+Q).
+/// Gives the window that shows this view its minimum size, restores the saved frame for
+/// the first window of a launch, and saves the frame whenever the window deactivates
+/// (including Cmd+Q).
 struct WindowFrameModifier: ViewModifier {
     @State private var windowScene: UIWindowScene?
 
     func body(content: Content) -> some View {
         content
+            .frame(minWidth: WindowManager.minimumSize.width, minHeight: WindowManager.minimumSize.height)
             .background {
                 WindowSceneReader { scene in
                     if scene !== windowScene {
@@ -41,7 +42,6 @@ struct WindowFrameModifier: ViewModifier {
             }
             .task(id: windowScene) {
                 guard let windowScene else { return }
-                WindowManager.configureResizability(of: windowScene)
                 // Wait for the system to finish its own initial window placement first.
                 try? await Task.sleep(for: .milliseconds(250))
                 WindowManager.restoreFrameIfNeeded(in: windowScene)
@@ -59,7 +59,7 @@ struct WindowFrameModifier: ViewModifier {
 }
 
 extension View {
-    /// Manages minimum size and frame persistence for the Mac window showing this view.
+    /// Manages the minimum size and frame persistence of the Mac window showing this view.
     func managesMacWindowFrame() -> some View {
         modifier(WindowFrameModifier())
     }

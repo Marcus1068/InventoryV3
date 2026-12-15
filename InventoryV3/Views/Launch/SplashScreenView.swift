@@ -68,6 +68,12 @@ struct SplashScreenView: View {
 
                 Spacer()
                 Spacer()
+
+                // Same copyright line as on the About page.
+                Text("© \(Date.now.formatted(.dateTime.year())) Marcus Deuß")
+                    .font(.footnote)
+                    .foregroundStyle(.white.opacity(0.60))
+                    .opacity(taglineOpacity)
             }
         }
         .onAppear {

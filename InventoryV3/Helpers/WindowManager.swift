@@ -21,7 +21,11 @@
 #if targetEnvironment(macCatalyst)
 import UIKit
 
-/// Manages Mac Catalyst window resizability and frame persistence.
+/// Manages the size and frame persistence of Mac Catalyst windows.
+///
+/// Windows get their first size from `requestSize(_:for:)` rather than the scene's
+/// `defaultSize`: in Mac Catalyst, SwiftUI also makes the default size the window's
+/// maximum size, so a window with a default size can't be made larger.
 ///
 /// Every method takes the window scene to act on, so it works with several windows.
 /// `WindowFrameModifier` calls these for the window that shows its view.
@@ -29,8 +33,11 @@ enum WindowManager {
 
     // MARK: - Constants
 
-    /// Smallest window size the user can drag to.
+    /// Smallest size of the main window's content; applied as its minimum frame.
     static let minimumSize = CGSize(width: 900, height: 600)
+
+    /// Size of the main window when there is no saved frame yet.
+    static let defaultMainSize = CGSize(width: 1280, height: 800)
 
     private static let frameKey = "com.inventoryv3.windowFrame"
 
@@ -42,23 +49,26 @@ enum WindowManager {
 
     // MARK: - Public
 
-    /// Sets min/max size restrictions on `scene`. Safe to call immediately on appear.
-    static func configureResizability(of scene: UIWindowScene) {
-        scene.sizeRestrictions?.minimumSize = minimumSize
-        scene.sizeRestrictions?.maximumSize = CGSize(
-            width: CGFloat.greatestFiniteMagnitude,
-            height: CGFloat.greatestFiniteMagnitude
-        )
-    }
-
-    /// Applies the previously saved system frame to `scene`, once per launch.
+    /// Applies the previously saved system frame to `scene`, once per launch, or the default
+    /// main window size when nothing was saved yet.
     /// Must be called *after* the system has completed its own initial placement.
     static func restoreFrameIfNeeded(in scene: UIWindowScene) {
         guard !hasRestoredFrame else { return }
         hasRestoredFrame = true
-        guard let frame = savedFrame else { return }
+        guard let frame = savedFrame else {
+            requestSize(defaultMainSize, for: scene)
+            return
+        }
         scene.requestGeometryUpdate(
             UIWindowScene.GeometryPreferences.Mac(systemFrame: frame)
+        ) { _ in }
+    }
+
+    /// Asks the system to give `scene` the given size, keeping its position.
+    static func requestSize(_ size: CGSize, for scene: UIWindowScene) {
+        let origin = scene.effectiveGeometry.systemFrame.origin
+        scene.requestGeometryUpdate(
+            UIWindowScene.GeometryPreferences.Mac(systemFrame: CGRect(origin: origin, size: size))
         ) { _ in }
     }
 

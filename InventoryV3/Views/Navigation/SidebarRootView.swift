@@ -33,6 +33,7 @@ struct SidebarRootView: View {
     var body: some View {
         NavigationSplitView {
             AppSidebar(selection: $selection)
+                .remembersSidebarWidth()
         } detail: {
             // The id starts a fresh page, with its own navigation stack, for every sidebar entry.
             SidebarDetail(destination: selection)
