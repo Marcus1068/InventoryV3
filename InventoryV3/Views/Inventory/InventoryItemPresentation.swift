@@ -50,9 +50,7 @@ struct InventoryItemPresentation {
         shortSubtitle = parts.first
         subtitleParts = parts
         price = item.price > 0 ? item.price : nil
-        warrantyEnd = item.warrantyMonths > 0
-            ? Calendar.current.date(byAdding: .month, value: item.warrantyMonths, to: item.dateAdded)
-            : nil
+        warrantyEnd = item.warrantyEnd
         hasDocument = item.pdfData != nil
         placeholderSymbol = item.category?.sfSymbol ?? "shippingbox"
         placeholderColorKey = item.category?.name ?? ""

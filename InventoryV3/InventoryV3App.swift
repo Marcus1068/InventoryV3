@@ -67,7 +67,17 @@ struct InventoryV3App: App {
             #endif
         }
         #if targetEnvironment(macCatalyst)
-        .defaultSize(width: 1024, height: 768)
+        .defaultSize(width: 1280, height: 800)
+        #endif
+        .modelContainer(sharedModelContainer)
+
+        // One item in a window of its own, opened from the inventory table.
+        WindowGroup("Item", for: InventoryItem.ID.self) { $itemID in
+            InventoryItemWindow(itemID: itemID)
+                .themed(by: themeManager)
+        }
+        #if targetEnvironment(macCatalyst)
+        .defaultSize(width: 520, height: 720)
         #endif
         .modelContainer(sharedModelContainer)
     }

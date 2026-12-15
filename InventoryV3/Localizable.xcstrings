@@ -96,6 +96,22 @@
         }
       }
     },
+    "%lld of ^[%lld item](inflect: true) · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of ^[%2$lld item](inflect: true) · %3$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von ^[%2$lld Gegenstand](inflect: true) · %3$@"
+          }
+        }
+      }
+    },
     "0.00": {
       "shouldTranslate": false
     },
@@ -271,6 +287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adresse"
+          }
+        }
+      }
+    },
+    "All Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Gegenstände"
           }
         }
       }
@@ -825,6 +851,16 @@
         }
       }
     },
+    "Grid": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raster"
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "de": {
@@ -865,6 +901,16 @@
         }
       }
     },
+    "Inspector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informationen"
+          }
+        }
+      }
+    },
     "Inventory": {
       "localizations": {
         "de": {
@@ -885,12 +931,32 @@
         }
       }
     },
+    "Item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstand"
+          }
+        }
+      }
+    },
     "Item Details": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Details"
+          }
+        }
+      }
+    },
+    "Item Not Found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstand nicht gefunden"
           }
         }
       }
@@ -945,6 +1011,16 @@
         }
       }
     },
+    "List": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste"
+          }
+        }
+      }
+    },
     "Load Sample Data": {
       "localizations": {
         "de": {
@@ -981,6 +1057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Pflichtspalte „name“ fehlt in der Kopfzeile."
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere"
           }
         }
       }
@@ -1031,6 +1117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Datenerhebung"
+          }
+        }
+      }
+    },
+    "No Item Selected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Gegenstand ausgewählt"
           }
         }
       }
@@ -1161,6 +1257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nur „name“ ist Pflicht. Nicht benötigte Spalten kannst du weglassen. Datumsangaben im Format ISO 8601."
+          }
+        }
+      }
+    },
+    "Open in New Window": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In neuem Fenster öffnen"
           }
         }
       }
@@ -1521,6 +1627,16 @@
         }
       }
     },
+    "Select an item to see its details.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Gegenstand aus, um seine Details zu sehen."
+          }
+        }
+      }
+    },
     "Serial Number": {
       "localizations": {
         "de": {
@@ -1681,6 +1797,16 @@
         }
       }
     },
+    "The item may have been deleted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Gegenstand wurde möglicherweise gelöscht."
+          }
+        }
+      }
+    },
     "Theme": {
       "localizations": {
         "de": {
@@ -1811,6 +1937,16 @@
         }
       }
     },
+    "View": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darstellung"
+          }
+        }
+      }
+    },
     "Warranty": {
       "localizations": {
         "de": {
@@ -1827,6 +1963,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garantie (Monate)"
+          }
+        }
+      }
+    },
+    "Warranty Until": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie bis"
           }
         }
       }
@@ -1887,6 +2033,32 @@
           "stringUnit": {
             "state": "translated",
             "value": "^[%lld Gegenstand](inflect: true) importiert"
+          }
+        }
+      }
+    },
+    "^[%lld item](inflect: true) selected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%lld Gegenstand](inflect: true) ausgewählt"
+          }
+        }
+      }
+    },
+    "^[%lld item](inflect: true) · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "^[%1$lld item](inflect: true) · %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%1$lld Gegenstand](inflect: true) · %2$@"
           }
         }
       }

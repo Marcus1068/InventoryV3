@@ -168,6 +168,12 @@ private struct ItemCountBanner: View {
 // MARK: - Grid view
 
 struct InventoryGridView: View {
+    /// The room picked in the app sidebar, or nil for all items.
+    let scopeRoom: Room?
+    /// Whether the view is shown next to the app sidebar (iPad, Mac). The sidebar then picks
+    /// the room, the item count moves into the subtitle, and a table layout is offered.
+    let usesSidebar: Bool
+
     @Query(sort: \InventoryItem.name) private var items: [InventoryItem]
     @Query(sort: \Room.name)          private var rooms: [Room]
     @Query(sort: \Owner.name)         private var owners: [Owner]
@@ -176,18 +182,61 @@ struct InventoryGridView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.theme) private var theme
 
+    /// The window-wide inspector; only present next to the app sidebar.
+    @Environment(InventoryInspection.self) private var inspection: InventoryInspection?
+
+    @SceneStorage("inventoryLayout") private var layoutMode = InventoryLayoutMode.grid
+
     @State private var filter = InventoryFilter()
+    @State private var selection: InventoryItem.ID?
     @State private var showingAddItem = false
     @State private var itemToEdit: InventoryItem?
     @State private var itemToDelete: InventoryItem?
 
-    private var filteredItems: [InventoryItem] { filter.apply(to: items) }
+    init(room: Room? = nil, usesSidebar: Bool = false) {
+        scopeRoom = room
+        self.usesSidebar = usesSidebar
+    }
+
+    /// The items of the sidebar room, or all items.
+    private var scopeItems: [InventoryItem] {
+        guard let scopeRoom else { return items }
+        return items.filter { $0.room == scopeRoom }
+    }
+
+    private var filteredItems: [InventoryItem] { filter.apply(to: scopeItems) }
+
+    private var showsTable: Bool { usesSidebar && layoutMode == .list }
+
+    /// With the sidebar, rooms are picked there instead of in the filter bar.
+    private var filterRooms: [Room] { usesSidebar ? [] : rooms }
+
+    private var selectedItems: [InventoryItem] {
+        filteredItems.filter { $0.id == selection }
+    }
 
     private var isConfirmingDelete: Binding<Bool> {
         Binding(
             get: { itemToDelete != nil },
             set: { if !$0 { itemToDelete = nil } }
         )
+    }
+
+    private var title: Text {
+        if let scopeRoom {
+            Text(verbatim: scopeRoom.name)
+        } else {
+            Text("Inventory")
+        }
+    }
+
+    /// "12 items · €4,380.00", or "3 of 12 items · …" while searching or filtering.
+    private var summary: Text {
+        let sum = filteredItems.totalPrice.formatted(.currency(code: InventoryItemPresentation.currencyCode))
+        if filter.isActive {
+            return Text("\(filteredItems.count) of ^[\(scopeItems.count) item](inflect: true) · \(sum)")
+        }
+        return Text("^[\(scopeItems.count) item](inflect: true) · \(sum)")
     }
 
     var body: some View {
@@ -200,6 +249,13 @@ struct InventoryGridView: View {
                         description: Text(filter.isActive
                             ? "No items match the current filters."
                             : "Tap + to add your first inventory item.")
+                    )
+                } else if showsTable {
+                    InventoryTable(
+                        items: filteredItems,
+                        selection: $selection,
+                        onEdit: { itemToEdit = $0 },
+                        onDelete: { itemToDelete = $0 }
                     )
                 } else {
                     InventoryGroupedGrid(
@@ -215,16 +271,16 @@ struct InventoryGridView: View {
             // horizontal scroll views came first and the search field could disappear.
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
-                    if !dynamicTypeSize.isAccessibilitySize && (!rooms.isEmpty || !owners.isEmpty) {
+                    if !dynamicTypeSize.isAccessibilitySize && (!filterRooms.isEmpty || !owners.isEmpty) {
                         InventoryFilterBar(
-                            rooms: rooms,
+                            rooms: filterRooms,
                             owners: owners,
                             selectedRoom: $filter.room,
                             selectedOwner: $filter.owner
                         )
                     }
 
-                    if !items.isEmpty {
+                    if !usesSidebar && !items.isEmpty {
                         ItemCountBanner(
                             total: items.count,
                             filtered: filteredItems.count,
@@ -239,18 +295,32 @@ struct InventoryGridView: View {
                 // and would paint over the large title and search field above it.
                 .background(theme.background, ignoresSafeAreaEdges: [])
             }
-            .navigationTitle("Inventory")
+            .navigationTitle(title)
+            // Only next to the sidebar; on iPhone the banner below the filters shows the same.
+            .navigationSubtitle(usesSidebar ? summary : Text(verbatim: ""))
             .themedBackground()
             .searchable(text: $filter.searchText, prompt: "Search items")
             .toolbar {
-                if dynamicTypeSize.isAccessibilitySize && (!rooms.isEmpty || !owners.isEmpty) {
+                if dynamicTypeSize.isAccessibilitySize && (!filterRooms.isEmpty || !owners.isEmpty) {
                     ToolbarItem(placement: .primaryAction) {
-                        InventoryFilterMenu(rooms: rooms, owners: owners, filter: $filter)
+                        InventoryFilterMenu(rooms: filterRooms, owners: owners, filter: $filter)
+                    }
+                }
+                if usesSidebar {
+                    ToolbarItem(placement: .primaryAction) {
+                        InventoryLayoutPicker(layoutMode: $layoutMode)
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add Item", systemImage: "plus") {
                         showingAddItem = true
+                    }
+                }
+                if showsTable {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Inspector", systemImage: "sidebar.right") {
+                            inspection?.isShown.toggle()
+                        }
                     }
                 }
             }
@@ -272,12 +342,30 @@ struct InventoryGridView: View {
                 presenting: itemToDelete
             ) { item in
                 Button("Delete \(item.name)", role: .destructive) {
+                    if selection == item.id {
+                        selection = nil
+                    }
                     modelContext.delete(item)
                 }
             } message: { _ in
                 Text("This item, its photo and its document will be deleted. This cannot be undone.")
             }
         }
+        .onAppear(perform: updateInspection)
+        .onChange(of: selection) { updateInspection() }
+        .onChange(of: showsTable) { updateInspection() }
+        .onChange(of: filteredItems) { updateInspection() }
+        .onDisappear {
+            inspection?.isAvailable = false
+            inspection?.selectedItems = []
+        }
+    }
+
+    /// Hands the table selection to the window-wide inspector.
+    private func updateInspection() {
+        guard let inspection else { return }
+        inspection.isAvailable = showsTable
+        inspection.selectedItems = showsTable ? selectedItems : []
     }
 }
 

@@ -20,10 +20,6 @@
 
 import SwiftUI
 
-enum ManageDestination: Hashable {
-    case rooms, brands, categories, owners
-}
-
 struct ManageView: View {
     @State private var selectedDestination: ManageDestination? = .rooms
 

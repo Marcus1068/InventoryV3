@@ -21,24 +21,16 @@
 import SwiftUI
 import SwiftData
 
+/// The root of every main window: a sidebar in regular width, a tab bar in compact width.
+/// An iPhone Duo or a resized window switches between the two while the app runs.
 struct ContentView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     var body: some View {
-        TabView {
-            Tab("Inventory", systemImage: "list.bullet.rectangle") {
-                InventoryGridView()
-            }
-            Tab("Manage", systemImage: "folder") {
-                ManageView()
-            }
-            Tab("Reports", systemImage: "chart.bar") {
-                ReportsView()
-            }
-            Tab("Export", systemImage: "tablecells") {
-                ExportImportView()
-            }
-            Tab("Settings", systemImage: "gear") {
-                SettingsView()
-            }
+        if horizontalSizeClass == .compact {
+            TabRootView()
+        } else {
+            SidebarRootView()
         }
     }
 }
