@@ -23,6 +23,8 @@ import SwiftUI
 /// The item's photo in the damage claim, or its category symbol when it has none.
 struct DamageClaimPhoto: View {
     let item: InventoryItem
+    /// The side length of the square photo.
+    var size: CGFloat = 140
 
     var body: some View {
         Group {
@@ -39,7 +41,7 @@ struct DamageClaimPhoto: View {
                 }
             }
         }
-        .frame(width: 140, height: 140)
+        .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: 8))
     }
 }

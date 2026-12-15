@@ -26,13 +26,30 @@ enum DocumentPrinter {
     /// Opens the print dialog for the PDF at `url`.
     /// - Parameter jobName: The name of the print job, shown in the printer queue.
     static func printPDF(at url: URL, jobName: String) {
+        present(url, outputType: .general, jobName: jobName)
+    }
+
+    /// Opens the print dialog for a PDF document held in memory, such as a stored receipt.
+    static func printPDF(_ data: Data, jobName: String) {
+        present(data, outputType: .general, jobName: jobName)
+    }
+
+    /// Opens the print dialog for a photo, printed on photo settings and fitted to the page.
+    static func printImage(_ image: UIImage, jobName: String) {
+        present(image, outputType: .photo, jobName: jobName)
+    }
+
+    /// Whether this device can print at all; false, for example, in some simulators.
+    static var isAvailable: Bool { UIPrintInteractionController.isPrintingAvailable }
+
+    private static func present(_ printingItem: Any, outputType: UIPrintInfo.OutputType, jobName: String) {
         let printInfo = UIPrintInfo.printInfo()
-        printInfo.outputType = .general
+        printInfo.outputType = outputType
         printInfo.jobName = jobName
 
         let controller = UIPrintInteractionController.shared
         controller.printInfo = printInfo
-        controller.printingItem = url
+        controller.printingItem = printingItem
         controller.present(animated: true)
     }
 }

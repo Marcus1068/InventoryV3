@@ -53,7 +53,7 @@ struct InventoryReportContent: View {
         ReportPage(title: "Inventory Report", items: items, showsFooter: true) {
             InventoryReportContent(groups: ReportGroup.grouping(items, by: .room))
         }
-        .frame(width: PDFPageLayout.a4Size.width)
+        .frame(width: PDFPageLayout.currentPageSize.width)
     }
     .modelContainer(container)
 }

@@ -21,10 +21,11 @@
 import PDFKit
 import SwiftUI
 
-/// Turns a report into an A4 PDF: the body is rendered as one tall image and split across
-/// pages, each with a header and footer. PDF documents, such as receipts, can be appended.
+/// Turns a report into a PDF on the region's paper (A4 or US Letter): the body is rendered
+/// as one tall image and split across pages, each with a header and footer. PDF documents,
+/// such as receipts, can be appended.
 enum ReportPDFRenderer {
-    static let pageWidth = PDFPageLayout.a4Size.width
+    static var pageWidth: CGFloat { PDFPageLayout.currentPageSize.width }
 
     /// The PDF of a report with `title` in every page header, followed by the pages of
     /// `attachments`. `body` makes the report for the height of the content on one page.
@@ -34,7 +35,7 @@ enum ReportPDFRenderer {
         body: (CGFloat) -> Body
     ) -> Data? {
         let layout = PDFPageLayout(
-            pageSize: PDFPageLayout.a4Size,
+            pageSize: PDFPageLayout.currentPageSize,
             headerHeight: measuredHeight(PDFPageHeader(title: title, pageIndex: 0, pageCount: 1)),
             footerHeight: measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
         )

@@ -26,7 +26,23 @@ import Foundation
 /// The report body is rendered as one tall image and shown on each page shifted up by one content band.
 struct PDFPageLayout {
     /// A4 in PostScript points.
-    static let a4Size = CGSize(width: 595, height: 842)
+    nonisolated static let a4Size = CGSize(width: 595, height: 842)
+    /// US Letter in PostScript points.
+    nonisolated static let letterSize = CGSize(width: 612, height: 792)
+
+    /// Regions that print on US Letter; everywhere else uses A4.
+    nonisolated static let letterRegions: Set<String> = [
+        "US", "CA", "MX", "PR", "PH", "CL", "CO", "VE", "CR", "GT", "SV", "PA", "DO"
+    ]
+
+    /// The paper size used in `region`: US Letter in North America and a few other countries, A4 elsewhere.
+    nonisolated static func pageSize(for region: Locale.Region?) -> CGSize {
+        guard let identifier = region?.identifier, letterRegions.contains(identifier) else { return a4Size }
+        return letterSize
+    }
+
+    /// The paper size for the region the device is set to.
+    nonisolated static var currentPageSize: CGSize { pageSize(for: Locale.current.region) }
 
     let pageSize: CGSize
     let headerHeight: CGFloat

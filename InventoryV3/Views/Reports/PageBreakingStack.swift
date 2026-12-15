@@ -28,7 +28,7 @@ struct PageBreakingStack: Layout {
     let pageHeight: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? PDFPageLayout.a4Size.width
+        let width = proposal.width ?? PDFPageLayout.currentPageSize.width
         let heights = Self.heights(of: subviews, width: width)
         let offsets = Self.offsets(heights: heights, keepsWithNext: subviews.map { $0[KeepsWithNextKey.self] },
                                    pageHeight: pageHeight)

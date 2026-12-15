@@ -85,11 +85,20 @@ struct InventoryCommands: Commands {
             .disabled(!canNavigate)
         }
 
+        // ⌘P prints what is in front: the selected item's data sheet, otherwise the
+        // inventory report, which then moves to ⇧⌘P.
         CommandGroup(replacing: .printItem) {
+            if let item = commands?.selectedItem {
+                Button("Print Data Sheet…") {
+                    ItemPrinter.perform(.dataSheet, for: item)
+                }
+                .keyboardShortcut("p")
+            }
+
             Button("Inventory Report…") {
                 commands?.send(.showReport)
             }
-            .keyboardShortcut("p")
+            .keyboardShortcut("p", modifiers: canActOnItem ? [.command, .shift] : .command)
             .disabled(!canNavigate)
         }
 
@@ -121,6 +130,17 @@ struct InventoryCommands: Commands {
                 }
             }
             .keyboardShortcut("o")
+            .disabled(!canActOnItem)
+
+            Menu("Print") {
+                if let item = commands?.selectedItem {
+                    ForEach(ItemPrintJob.available(for: item)) { job in
+                        Button(job.menuTitle) {
+                            ItemPrinter.perform(job, for: item)
+                        }
+                    }
+                }
+            }
             .disabled(!canActOnItem)
 
             Divider()

@@ -194,6 +194,9 @@ struct InventoryDetailView: View {
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                ItemPrintMenu(item: item)
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button("Edit", systemImage: "pencil") {
                     showingEdit = true
                 }

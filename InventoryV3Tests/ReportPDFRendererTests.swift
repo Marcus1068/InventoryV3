@@ -43,14 +43,15 @@ struct ReportPDFRendererTests {
         #expect(try #require(PDFDocument(data: data)).pageCount == 4)
     }
 
-    @Test("A long report is split into A4 pages")
+    @Test("A long report is split into pages of the region's paper size")
     func pages() throws {
+        let pageSize = PDFPageLayout.currentPageSize
         let data = try #require(ReportPDFRenderer.makePDF(title: "Test") { _ in
-            Color.white.frame(height: PDFPageLayout.a4Size.height * 2.5)
+            Color.white.frame(height: pageSize.height * 2.5)
         })
         let document = try #require(PDFDocument(data: data))
         #expect(document.pageCount == 3)
-        #expect(document.page(at: 0)?.bounds(for: .mediaBox).size == PDFPageLayout.a4Size)
+        #expect(document.page(at: 0)?.bounds(for: .mediaBox).size == pageSize)
     }
 
     @Test("A row that would be cut by a page break moves to the next page")

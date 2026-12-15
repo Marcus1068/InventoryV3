@@ -65,6 +65,24 @@
               }
             }
           }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -823,6 +841,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daten"
+          }
+        }
+      }
+    },
+    "Data Sheet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenblatt"
+          }
+        }
+      }
+    },
+    "Data Sheet with Receipt…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenblatt mit Beleg …"
+          }
+        }
+      }
+    },
+    "Data Sheet…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenblatt …"
           }
         }
       }
@@ -2243,12 +2291,42 @@
         }
       }
     },
+    "Photo…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto …"
+          }
+        }
+      }
+    },
     "Price": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Preis"
+          }
+        }
+      }
+    },
+    "Print": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drucken"
+          }
+        }
+      }
+    },
+    "Print Data Sheet…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenblatt drucken …"
           }
         }
       }
@@ -2349,6 +2427,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beleg"
+          }
+        }
+      }
+    },
+    "Receipt: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg: %@"
+          }
+        }
+      }
+    },
+    "Receipt…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg …"
           }
         }
       }
@@ -2789,6 +2887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speicher"
+          }
+        }
+      }
+    },
+    "Stored in the App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der App gespeichert"
           }
         }
       }

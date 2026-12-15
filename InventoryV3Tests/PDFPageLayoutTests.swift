@@ -19,6 +19,7 @@
 // limitations under the License.
 
 import CoreGraphics
+import Foundation
 import Testing
 @testable import InventoryV3
 
@@ -59,5 +60,14 @@ struct PDFPageLayoutTests {
     @Test("A4 is 595 × 842 points")
     func a4() {
         #expect(PDFPageLayout.a4Size == CGSize(width: 595, height: 842))
+    }
+
+    @Test("North America prints on US Letter, Europe and unknown regions on A4")
+    func paperByRegion() {
+        #expect(PDFPageLayout.pageSize(for: Locale.Region("US")) == PDFPageLayout.letterSize)
+        #expect(PDFPageLayout.pageSize(for: Locale.Region("CA")) == PDFPageLayout.letterSize)
+        #expect(PDFPageLayout.pageSize(for: Locale.Region("DE")) == PDFPageLayout.a4Size)
+        #expect(PDFPageLayout.pageSize(for: Locale.Region("GB")) == PDFPageLayout.a4Size)
+        #expect(PDFPageLayout.pageSize(for: nil) == PDFPageLayout.a4Size)
     }
 }

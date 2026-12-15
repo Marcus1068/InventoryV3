@@ -21,7 +21,7 @@
 import SwiftData
 import SwiftUI
 
-/// Edit, duplicate and delete actions for an inventory tile (long press, or right-click on Mac).
+/// Edit, duplicate, print and delete actions for an inventory tile (long press, or right-click on Mac).
 struct InventoryItemContextMenu: View {
     let item: InventoryItem
     let onEdit: (InventoryItem) -> Void
@@ -36,6 +36,7 @@ struct InventoryItemContextMenu: View {
         Button("Duplicate", systemImage: "plus.square.on.square") {
             item.duplicate(in: modelContext)
         }
+        ItemPrintMenu(item: item)
         Divider()
         Button("Delete", systemImage: "trash", role: .destructive) {
             onDelete(item)
