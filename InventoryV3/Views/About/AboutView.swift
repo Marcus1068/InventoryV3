@@ -193,50 +193,34 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "photo.on.rectangle.angled",
-                            title: "Photo Cards",
+                            icon: "square.grid.2x2",
+                            title: "Collection Cards",
                             description: """
-                                Items are shown as cards with their photo, brand, category and price. Badges \
-                                mark active warranties and attached documents.
+                                Rooms, brands, categories and owners are shown as cards with a cover, the number of \
+                                items, their total value and a preview of the items.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "paintpalette",
-                            title: "Themes & Appearance",
+                            icon: "rectangle.stack",
+                            title: "Detail Pages",
                             description: """
-                                Choose from five themes in the new Settings tab, each with light, dark and increased \
-                                contrast variants. Follow the system appearance or always use light or dark.
+                                Tap a card to see all items assigned to it, together with their total value and how \
+                                many are under warranty.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "person.crop.circle",
+                            title: "Owner Monograms",
+                            description: """
+                                Owners without a photo show their initials on a colored background.
                                 """
                         ),
                         WhatsNewFeature(
                             icon: "contextualmenu.and.cursorarrow",
-                            title: "Quick Actions",
+                            title: "Card Actions",
                             description: """
-                                Touch and hold an item to edit, duplicate or delete it.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "textformat.size",
-                            title: "Larger Text",
-                            description: """
-                                At the largest text sizes, cards become easy-to-read rows and the filters move into a \
-                                menu.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "bolt",
-                            title: "Faster Scrolling",
-                            description: """
-                                Photos are prepared once in the background and reused, so scrolling stays smooth with \
-                                large inventories.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "tablecells.badge.ellipsis",
-                            title: "Smarter CSV Import",
-                            description: """
-                                Multi-line remarks are imported correctly, and rooms, brands, categories and \
-                                owners are matched regardless of capitalization.
+                                Touch and hold a card to edit or delete it. Items assigned to it stay in your \
+                                inventory.
                                 """
                         )
                     ]
