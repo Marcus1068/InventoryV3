@@ -186,6 +186,9 @@ struct InventoryCommands: Commands {
         SidebarCommands()
 
         CommandGroup(replacing: .help) {
+            Button("Inventory App Support") {
+                openURL(AppLinks.support)
+            }
             Button("Inventory App Website") {
                 openURL(AppLinks.website)
             }

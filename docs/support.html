@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Inventory App</title>
+  <meta name="description" content="Help with Inventory App: answers to common questions and how to report a problem.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="images/app-icon.png">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5f5f66;
+      --accent: #0066cc;
+      --on-accent: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --accent: #4da3ff;
+        --on-accent: #000000;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; gap: 1rem; }
+    nav .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    nav .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; font-size: 0.9rem; }
+    nav ul a { color: var(--muted); text-decoration: none; }
+    nav ul a:hover, nav ul a:focus-visible { color: var(--text); }
+    @media (max-width: 600px) { nav ul li.optional { display: none; } }
+
+    /* Hero */
+    .hero { text-align: center; padding: 5rem 0 3rem; }
+    .hero img.icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: var(--shadow); }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 1.5rem 0 0.75rem; }
+    .hero p.lead { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--muted); max-width: 40rem; margin: 0 auto 2rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .button {
+      display: inline-block; padding: 0.8rem 1.4rem; border-radius: 999px;
+      font-weight: 600; text-decoration: none; border: 1px solid transparent;
+    }
+    .button.primary { background: var(--accent); color: var(--on-accent); }
+    .button.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .platforms { margin-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.015em; text-align: center; margin: 0 0 0.5rem; }
+    section p.sub { text-align: center; color: var(--muted); max-width: 40rem; margin: 0 auto 2.5rem; font-size: 1.1rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .card .emoji { font-size: 1.8rem; line-height: 1; }
+    .card h3 { margin: 0.75rem 0 0.35rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+
+    /* Support */
+    .hero.small { padding: 4rem 0 1rem; }
+    .faq { max-width: 46rem; margin: 0 auto; display: grid; gap: 0.75rem; }
+    .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.25rem; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .faq details p, .faq details ul { color: var(--muted); margin: 0.75rem 0 0; }
+    .faq details ul { padding-left: 1.25rem; }
+    .contact { max-width: 46rem; margin: 0 auto; }
+    .contact ul { color: var(--muted); padding-left: 1.25rem; }
+    .note { color: var(--muted); font-size: 0.9rem; }
+    table { border-collapse: collapse; margin: 0 auto; }
+    th, td { text-align: left; padding: 0.5rem 1.25rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.85rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/app-icon.png" alt="">Inventory App</a>
+      <ul>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="optional"><a href="index.html#privacy">Privacy</a></li>
+        <li><a href="https://github.com/Marcus1068/InventoryV3">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero small wrap">
+      <img class="icon" src="images/app-icon.png" alt="Inventory App icon">
+      <h1>How can we help?</h1>
+      <p class="lead">Answers to common questions about Inventory App, and how to report a problem or suggest an idea.</p>
+      <div class="buttons">
+        <a class="button primary" href="https://github.com/Marcus1068/InventoryV3/issues/new">Report a problem</a>
+        <a class="button secondary" href="#faq">Common questions</a>
+      </div>
+    </header>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <p class="sub">On iPad and Mac, the tabs mentioned below are in the sidebar.</p>
+        <div class="faq">
+          <details>
+            <summary>My items don't show up on my other devices.</summary>
+            <p>Inventory App syncs through your private iCloud database. Check that:</p>
+            <ul>
+              <li>every device is signed in with the same Apple Account,</li>
+              <li>iCloud is turned on for Inventory App in the iCloud settings of each device,</li>
+              <li>the devices are online and have iCloud storage left.</li>
+            </ul>
+            <p>Changes usually arrive within a minute. Large photos and receipts can take longer.</p>
+          </details>
+          <details>
+            <summary>How do I back up or move my inventory?</summary>
+            <p>Your inventory is kept in iCloud, so a new device signed in with the same Apple Account gets it automatically. For a copy of your own, open the <strong>Export</strong> tab and export a CSV file. You can open it in any spreadsheet and import it again later. The CSV file contains every detail of your items, but not their photos and receipts.</p>
+          </details>
+          <details>
+            <summary>How do I print an item, its receipt or its photo?</summary>
+            <p>Open the item and use the <strong>Print</strong> button, or long-press an item (right-click on the Mac) and choose <strong>Print</strong>. You can print a data sheet with the item's photo and every detail, the data sheet followed by the receipt, or just the receipt or photo. On the Mac, ⌘P prints the selected item's data sheet.</p>
+          </details>
+          <details>
+            <summary>How do I create a report for my insurance?</summary>
+            <p>Open the <strong>Reports</strong> tab. The inventory report lists your items with photos and prices; the damage claim describes a loss and adds the affected items with their receipts. Every report can be printed or shared as a PDF. Your name and address for the reports, and your sum insured, are set in <strong>Settings</strong> under Profile.</p>
+          </details>
+          <details>
+            <summary>Why do my reports print on A4 or on US Letter?</summary>
+            <p>Reports and data sheets use the paper size of the region your device is set to: US Letter in the US, Canada and other Letter countries, and A4 everywhere else.</p>
+          </details>
+          <details>
+            <summary>I don't get warranty or return reminders.</summary>
+            <p>Turn on the reminders in <strong>Settings</strong> under Reminders, and allow notifications for Inventory App when you are asked. If you said no before, the app shows a button that takes you to the system settings. A warranty reminder needs a warranty period; the warranty counts from the purchase date, or from the day you added the item. A return reminder needs a return date.</p>
+          </details>
+          <details>
+            <summary>The app takes up a lot of iCloud storage.</summary>
+            <p>In <strong>Settings</strong> under Storage, choose <strong>Optimize Storage</strong>. It scales photos to 800 pixels and stores scanned receipts at 150 dpi. Documents with text stay as they are.</p>
+          </details>
+          <details>
+            <summary>How do I delete all my data?</summary>
+            <p>In <strong>Settings</strong> under Data, choose <strong>Delete All Data</strong>. This permanently deletes all items, rooms, brands, categories and owners, and cannot be undone. As your data syncs through iCloud, it is removed from your other devices too. Export a CSV file first if you want to keep a copy.</p>
+          </details>
+          <details>
+            <summary>What happens to my data? Does the app collect anything?</summary>
+            <p>No. There are no servers of our own, no tracking, no analytics and no ads. Your data stays on your devices and in your private iCloud. Read the <a href="https://github.com/Marcus1068/InventoryV3/blob/main/PRIVACY.md">privacy policy</a> for the details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <h2>Still need help?</h2>
+        <p class="sub">Report a problem or suggest an idea on GitHub. Please include:</p>
+        <ul>
+          <li>the app version, shown in Settings under About,</li>
+          <li>your device and its iOS, iPadOS or macOS version,</li>
+          <li>what you did, what you expected, and what happened instead.</li>
+        </ul>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/Marcus1068/InventoryV3/issues/new">Open an issue on GitHub</a>
+          <a class="button secondary" href="https://github.com/Marcus1068/InventoryV3/issues">See known issues</a>
+        </div>
+        <p class="note">Issues on GitHub are public. Please don't post personal details, receipts or photos of your belongings there.</p>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="wrap">
+        <h2>Requirements</h2>
+        <table>
+          <tr><th scope="row">iPhone and iPad</th><td>iOS / iPadOS 26.2 or later</td></tr>
+          <tr><th scope="row">Mac</th><td>macOS 26 or later</td></tr>
+          <tr><th scope="row">Sync</th><td>An Apple Account with iCloud</td></tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Marcus Deuß · Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></span>
+      <span>
+        <a href="index.html">Home</a> ·
+        <a href="https://github.com/Marcus1068/InventoryV3/blob/main/PRIVACY.md">Privacy</a> ·
+        <a href="https://github.com/Marcus1068/InventoryV3">Source</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

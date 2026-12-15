@@ -227,6 +227,16 @@ struct AboutView: View {
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
 
+            Section {
+                Link(destination: AppLinks.support) {
+                    Label("Help & Support", systemImage: "questionmark.bubble")
+                }
+            } header: {
+                Text("Help")
+            } footer: {
+                Text("Answers to common questions, and how to report a problem.")
+            }
+
             Section("Legal") {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("© \(Date.now.formatted(.dateTime.year())) Marcus Deuß")

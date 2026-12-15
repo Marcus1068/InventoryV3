@@ -26,5 +26,6 @@ enum AppLinks {
     // swiftlint:disable force_unwrapping
     static let website = URL(string: "https://marcus1068.github.io/InventoryV3/")!
     static let privacyPolicy = URL(string: "https://marcus1068.github.io/InventoryV3/#privacy")!
+    static let support = URL(string: "https://marcus1068.github.io/InventoryV3/support.html")!
     // swiftlint:enable force_unwrapping
 }

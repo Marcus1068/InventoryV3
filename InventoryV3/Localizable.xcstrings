@@ -495,6 +495,16 @@
         }
       }
     },
+    "Answers to common questions, and how to report a problem.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antworten auf häufige Fragen und wie du ein Problem meldest."
+          }
+        }
+      }
+    },
     "Anything": {
       "localizations": {
         "de": {
@@ -1345,6 +1355,26 @@
         }
       }
     },
+    "Help": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe"
+          }
+        }
+      }
+    },
+    "Help & Support": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe & Support"
+          }
+        }
+      }
+    },
     "Hide Inspector": {
       "localizations": {
         "de": {
@@ -1451,6 +1481,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inventar"
+          }
+        }
+      }
+    },
+    "Inventory App Support": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventory App Support"
           }
         }
       }
