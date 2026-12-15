@@ -735,16 +735,6 @@
         }
       }
     },
-    "Compare the value of your inventory with your sum insured and see when you are underinsured.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vergleiche den Wert deines Inventars mit deiner Versicherungssumme und erkenne, wann du unterversichert bist."
-          }
-        }
-      }
-    },
     "Completeness": {
       "localizations": {
         "de": {
@@ -1295,16 +1285,6 @@
         }
       }
     },
-    "Get a reminder before a warranty ends and on the day a lent item is due back.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lass dich erinnern, bevor eine Garantie endet und wenn ein verliehener Gegenstand zurückkommen soll."
-          }
-        }
-      }
-    },
     "Given Away": {
       "localizations": {
         "de": {
@@ -1715,16 +1695,6 @@
         }
       }
     },
-    "Mark items as sold, disposed of or given away. They leave your totals but stay in the history.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Markiere Gegenstände als verkauft, entsorgt oder verschenkt. Sie zählen nicht mehr zum Gesamtwert, bleiben aber im Verlauf."
-          }
-        }
-      }
-    },
     "Missing": {
       "localizations": {
         "de": {
@@ -2055,16 +2025,6 @@
         }
       }
     },
-    "Note who borrowed an item and when it is due back, and filter for lent items.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notiere, wer etwas ausgeliehen hat und bis wann, und filtere nach verliehenen Gegenständen."
-          }
-        }
-      }
-    },
     "Nothing Added": {
       "localizations": {
         "de": {
@@ -2101,6 +2061,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ozean"
+          }
+        }
+      }
+    },
+    "On the Mac, windows can be resized freely, and the sidebar keeps its width.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Mac lassen sich Fenster frei in der Größe ändern, und die Seitenleiste behält ihre Breite."
           }
         }
       }
@@ -2281,16 +2251,6 @@
         }
       }
     },
-    "Photos are stored smaller, and scanned receipts take less room in iCloud.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotos werden kleiner gespeichert, und gescannte Belege brauchen weniger Platz in iCloud."
-          }
-        }
-      }
-    },
     "Photo…": {
       "localizations": {
         "de": {
@@ -2321,12 +2281,52 @@
         }
       }
     },
+    "Print Data Sheets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenblätter drucken"
+          }
+        }
+      }
+    },
     "Print Data Sheet…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Datenblatt drucken …"
+          }
+        }
+      }
+    },
+    "Print Receipts and Photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belege und Fotos drucken"
+          }
+        }
+      }
+    },
+    "Print a stored receipt or an item's photo straight from the item.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den gespeicherten Beleg oder das Foto direkt beim Gegenstand drucken."
+          }
+        }
+      }
+    },
+    "Print one page with an item's photo and every detail, followed by its receipt if you like.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Seite mit Foto und allen Angaben eines Gegenstands drucken, auf Wunsch gefolgt vom Beleg."
           }
         }
       }
@@ -2537,6 +2537,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Berichte"
+          }
+        }
+      }
+    },
+    "Reports and data sheets print on A4 or US Letter, depending on your region.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichte und Datenblätter werden je nach Region auf A4 oder US Letter gedruckt."
+          }
+        }
+      }
+    },
+    "Resizable Windows": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veränderbare Fenster"
           }
         }
       }
@@ -2817,16 +2837,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verkauft"
-          }
-        }
-      }
-    },
-    "Sold or Given Away": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verkauft oder verschenkt"
           }
         }
       }
@@ -3413,6 +3423,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du kannst am Rückgabetag erinnert werden. Schalte die Erinnerungen in den Einstellungen ein."
+          }
+        }
+      }
+    },
+    "Your Paper Size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Papierformat"
           }
         }
       }

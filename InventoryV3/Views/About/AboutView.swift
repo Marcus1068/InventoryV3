@@ -193,40 +193,32 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "archivebox",
-                            title: "Sold or Given Away",
+                            icon: "printer",
+                            title: "Print Data Sheets",
                             description: """
-                                Mark items as sold, disposed of or given away. They leave your totals but stay \
-                                in the history.
+                                Print one page with an item's photo and every detail, followed by its receipt \
+                                if you like.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "person.fill.badge.minus",
-                            title: "Lent Out",
+                            icon: "doc.richtext",
+                            title: "Print Receipts and Photos",
                             description: """
-                                Note who borrowed an item and when it is due back, and filter for lent items.
+                                Print a stored receipt or an item's photo straight from the item.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "bell",
-                            title: "Reminders",
+                            icon: "doc.plaintext",
+                            title: "Your Paper Size",
                             description: """
-                                Get a reminder before a warranty ends and on the day a lent item is due back.
+                                Reports and data sheets print on A4 or US Letter, depending on your region.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "umbrella",
-                            title: "Sum Insured",
+                            icon: "macwindow",
+                            title: "Resizable Windows",
                             description: """
-                                Compare the value of your inventory with your sum insured and see when you are \
-                                underinsured.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "internaldrive",
-                            title: "Optimize Storage",
-                            description: """
-                                Photos are stored smaller, and scanned receipts take less room in iCloud.
+                                On the Mac, windows can be resized freely, and the sidebar keeps its width.
                                 """
                         )
                     ]
