@@ -24,8 +24,15 @@ import SwiftUI
 struct StatisticsReportContent: View {
     let statistics: InventoryStatistics
     let grouping: ReportGrouping
+    /// `nil` when no sum insured was entered.
+    var coverage: InsuranceCoverage?
 
     var body: some View {
+        if let coverage {
+            ReportSectionHeader(title: String(localized: "Insurance"), symbolName: "checkmark.shield")
+            InsuranceCoverageView(coverage: coverage, tint: ReportStyle.accent)
+                .padding()
+        }
         ReportSectionHeader(
             title: String(localized: "Value by \(String(localized: grouping.title))"),
             symbolName: "chart.bar"

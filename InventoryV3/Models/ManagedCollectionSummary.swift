@@ -35,7 +35,9 @@ struct ManagedCollectionSummary {
     /// Items not in `previewItems`, shown as "+n".
     var hiddenItemCount: Int { itemCount - previewItems.count }
 
+    /// Only items still owned are counted.
     init(items: [InventoryItem], at date: Date = .now) {
+        let items = items.inStock
         itemCount = items.count
         totalValue = items.totalPrice
         activeWarrantyCount = items.count { InventoryItemPresentation(item: $0).hasActiveWarranty(at: date) }

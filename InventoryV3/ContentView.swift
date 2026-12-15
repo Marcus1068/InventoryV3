@@ -28,7 +28,7 @@ struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var commands = WindowCommandCenter()
     @Environment(\.openWindow) private var openWindow
-    /// The item picked in Spotlight, shown in a sheet on iPhone and iPad.
+    /// The item picked in Spotlight or a reminder, shown in a sheet on iPhone and iPad.
     @State private var spotlightItemID: InventoryItem.ID?
 
     var body: some View {
@@ -42,6 +42,8 @@ struct ContentView: View {
         .environment(commands)
         .focusedSceneValue(\.windowCommands, commands)
         .onContinueUserActivity(CSSearchableItemActionType, perform: openSpotlightResult)
+        .onAppear(perform: openRemindedItem)
+        .onChange(of: ReminderResponder.shared.pendingItemID) { openRemindedItem() }
         .sheet(isPresented: isShowingSpotlightItem) {
             InventoryItemWindow(itemID: spotlightItemID, onDone: { spotlightItemID = nil })
         }
@@ -59,6 +61,17 @@ struct ContentView: View {
     private func openSpotlightResult(_ activity: NSUserActivity) {
         guard let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
               let itemID = SpotlightItemContent.itemID(from: identifier) else { return }
+        open(itemID)
+    }
+
+    /// Opens the item of the reminder the user tapped, if any.
+    private func openRemindedItem() {
+        guard let itemID = ReminderResponder.shared.takePendingItemID() else { return }
+        open(itemID)
+    }
+
+    /// Opens an item in a window of its own on the Mac, in a sheet on iPhone and iPad.
+    private func open(_ itemID: InventoryItem.ID) {
         #if targetEnvironment(macCatalyst)
         openWindow(value: itemID)
         #else

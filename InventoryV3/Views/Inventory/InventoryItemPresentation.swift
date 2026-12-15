@@ -35,6 +35,10 @@ struct InventoryItemPresentation {
     /// End of the warranty; `nil` when the item has none.
     let warrantyEnd: Date?
     let hasDocument: Bool
+    /// Who the item is lent to; `nil` when it is at home.
+    let lentTo: String?
+    /// Why the item is gone; `nil` while it is owned.
+    let disposal: ItemDisposal?
     let placeholderSymbol: String
     /// Key that picks the placeholder colour (the category name).
     let placeholderColorKey: String
@@ -52,6 +56,8 @@ struct InventoryItemPresentation {
         price = item.price > 0 ? item.price : nil
         warrantyEnd = item.warrantyEnd
         hasDocument = item.pdfData != nil
+        lentTo = item.isLent ? item.lentTo : nil
+        disposal = item.disposal
         placeholderSymbol = item.category?.sfSymbol ?? "shippingbox"
         placeholderColorKey = item.category?.name ?? ""
     }
@@ -69,6 +75,8 @@ struct InventoryItemPresentation {
         if let price { parts.append(price.formatted(.currency(code: Self.currencyCode))) }
         if hasActiveWarranty(at: date) { parts.append(String(localized: "under warranty")) }
         if hasDocument { parts.append(String(localized: "document attached")) }
+        if let lentTo { parts.append(String(localized: "lent to \(lentTo)")) }
+        if let disposal { parts.append(String(localized: disposal.title)) }
         return parts.joined(separator: ", ")
     }
 }

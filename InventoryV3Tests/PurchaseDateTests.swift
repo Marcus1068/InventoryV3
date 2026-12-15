@@ -75,6 +75,6 @@ struct PurchaseDateTests {
     func olderCSV() throws {
         let columns = try #require(CSVImportColumns(header: ["name", "dateAdded"]))
         #expect(columns.purchaseDate == nil)
-        #expect(CSVFormat.header.hasSuffix(",purchaseDate"))
+        #expect(CSVFormat.header.contains(",purchaseDate,"))
     }
 }

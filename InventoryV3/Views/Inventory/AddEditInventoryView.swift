@@ -49,6 +49,8 @@ final class AddEditInventoryViewModel {
     var selectedBrand: Brand?
     var selectedCategory: ItemCategory?
     var selectedOwner: Owner?
+    /// Lending and disposal.
+    var status: ItemStatusDraft
 
     /// The first guess when the purchase date is turned on: the day the item was added.
     private let suggestedPurchaseDate: Date
@@ -88,6 +90,7 @@ final class AddEditInventoryViewModel {
         selectedBrand = item?.brand
         selectedCategory = item?.category
         selectedOwner = item?.owner
+        status = ItemStatusDraft(item: item)
     }
 
     func save(item: InventoryItem?, context: ModelContext) {
@@ -104,6 +107,7 @@ final class AddEditInventoryViewModel {
         target.brand = selectedBrand
         target.category = selectedCategory
         target.owner = selectedOwner
+        status.apply(to: target)
         if item == nil {
             context.insert(target)
         }
@@ -323,6 +327,7 @@ struct AddEditInventoryView: View {
                     owners: owners,
                     addRelatedSheet: $addRelatedSheet
                 )
+                ItemStatusSection(status: $viewModel.status)
             }
             .navigationTitle(item == nil ? "Add Item" : "Edit Item")
             .themedBackground()
@@ -355,7 +360,14 @@ struct AddEditInventoryView: View {
                 if case .success(let url) = result {
                     guard url.startAccessingSecurityScopedResource() else { return }
                     defer { url.stopAccessingSecurityScopedResource() }
-                    viewModel.pdfData = try? Data(contentsOf: url)
+                    guard let data = try? Data(contentsOf: url) else { return }
+                    viewModel.pdfData = data
+                    // Scanned receipts are often several megabytes; store a smaller copy if possible.
+                    Task {
+                        if let smaller = await MediaCompressor.smallerPDF(data), viewModel.pdfData == data {
+                            viewModel.pdfData = smaller
+                        }
+                    }
                 }
             }
             .task(id: selectedPhotoItem) {

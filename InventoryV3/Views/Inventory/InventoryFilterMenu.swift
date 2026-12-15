@@ -26,11 +26,21 @@ struct InventoryFilterMenu: View {
     let rooms: [Room]
     let owners: [Owner]
     @Binding var filter: InventoryFilter
+    /// Whether the owned, lent out and gone choice is offered.
+    var showsScopes = false
 
-    private var isFiltering: Bool { filter.room != nil || filter.owner != nil }
+    private var isFiltering: Bool { filter.room != nil || filter.owner != nil || filter.scope != .inStock }
 
     var body: some View {
         Menu {
+            if showsScopes {
+                Picker("Show", selection: $filter.scope) {
+                    ForEach(InventoryScope.allCases) { scope in
+                        Text(scope.title).tag(scope)
+                    }
+                }
+                .pickerStyle(.menu)
+            }
             if !rooms.isEmpty {
                 Picker("Room", selection: $filter.room) {
                     Text("All Rooms").tag(Room?.none)

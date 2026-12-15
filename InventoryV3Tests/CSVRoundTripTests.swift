@@ -77,6 +77,40 @@ struct CSVRoundTripTests {
         #expect(item.brand == nil)
     }
 
+    @Test("Lending and disposal survive an import")
+    func statusSurvives() throws {
+        let lentDate = try Date("2026-11-01T00:00:00Z", strategy: .iso8601)
+        let returnDate = try Date("2026-12-24T00:00:00Z", strategy: .iso8601)
+        let soldDate = try Date("2026-10-05T00:00:00Z", strategy: .iso8601)
+        let (result, target) = try roundTrip { context in
+            let drill = InventoryItem()
+            drill.name = "Drill"
+            drill.lentTo = "Tom"
+            drill.lentDate = lentDate
+            drill.returnDate = returnDate
+            context.insert(drill)
+            let bike = InventoryItem()
+            bike.name = "Bike"
+            bike.disposal = .sold
+            bike.disposalDate = soldDate
+            bike.salePrice = 150
+            context.insert(bike)
+        }
+
+        #expect(result.imported == 2)
+        let items = try target.items()
+        let bike = try #require(items.first { $0.name == "Bike" })
+        let drill = try #require(items.first { $0.name == "Drill" })
+        #expect(drill.lentTo == "Tom")
+        #expect(drill.lentDate == lentDate)
+        #expect(drill.returnDate == returnDate)
+        #expect(drill.disposal == nil)
+        #expect(bike.disposal == .sold)
+        #expect(bike.disposalDate == soldDate)
+        #expect(bike.salePrice == 150)
+        #expect(bike.lentTo.isEmpty)
+    }
+
     @Test("The full sample data set survives an export and re-import")
     func sampleDataRoundTrip() throws {
         let (result, target) = try roundTrip { SampleDataGenerator.generate(in: $0) }

@@ -41,9 +41,12 @@ struct InventoryStatistics {
     /// in the year they were added.
     let purchasesPerYear: [YearTotal]
 
-    private let items: [InventoryItem]
+    /// The items counted: those still owned.
+    let items: [InventoryItem]
 
+    /// Only items still owned are counted.
     init(items: [InventoryItem], topCount: Int = 10, calendar: Calendar = .current) {
+        let items = items.inStock
         self.items = items
         itemCount = items.count
         totalValue = items.totalPrice

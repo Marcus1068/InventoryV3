@@ -27,10 +27,16 @@ struct InventoryItemBadges: View {
     var compact = true
 
     var body: some View {
-        let hasWarranty = presentation.hasActiveWarranty()
+        let hasWarranty = presentation.disposal == nil && presentation.hasActiveWarranty()
         if compact {
             GlassEffectContainer {
                 HStack {
+                    if let disposal = presentation.disposal {
+                        CompactBadge(systemImage: disposal.symbolName, tint: .secondary)
+                    }
+                    if presentation.lentTo != nil {
+                        CompactBadge(systemImage: "person.fill.badge.minus", tint: .orange)
+                    }
                     if hasWarranty {
                         CompactBadge(systemImage: "checkmark.shield.fill", tint: .green)
                     }
@@ -41,6 +47,18 @@ struct InventoryItemBadges: View {
             }
         } else {
             HStack {
+                if let disposal = presentation.disposal {
+                    Label {
+                        Text(disposal.title)
+                    } icon: {
+                        Image(systemName: disposal.symbolName)
+                    }
+                    .foregroundStyle(.secondary)
+                }
+                if let lentTo = presentation.lentTo {
+                    Label("Lent to \(lentTo)", systemImage: "person.fill.badge.minus")
+                        .foregroundStyle(.orange)
+                }
                 if hasWarranty {
                     Label("Under warranty", systemImage: "checkmark.shield.fill")
                         .foregroundStyle(.green)

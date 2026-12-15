@@ -20,6 +20,7 @@
 
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 @main
 struct InventoryV3App: App {
@@ -45,6 +46,11 @@ struct InventoryV3App: App {
         }
     }()
 
+    init() {
+        // Opens the item of a tapped reminder; set before the app finishes launching.
+        UNUserNotificationCenter.current().delegate = ReminderResponder.shared
+    }
+
     var body: some Scene {
         WindowGroup(id: AppWindow.main) {
             ZStack {
@@ -67,6 +73,9 @@ struct InventoryV3App: App {
             #endif
             .task {
                 await SpotlightIndexer.shared.keepIndexed(container: sharedModelContainer)
+            }
+            .task {
+                await ReminderScheduler.shared.keepScheduled(container: sharedModelContainer)
             }
         }
         #if targetEnvironment(macCatalyst)

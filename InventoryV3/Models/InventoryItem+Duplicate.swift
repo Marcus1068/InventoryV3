@@ -26,7 +26,7 @@ extension InventoryItem {
     ///
     /// The copy keeps every field and relationship, except that its name gets a "Copy" suffix,
     /// its serial number is cleared (serial numbers identify a single physical item) and
-    /// it is dated today.
+    /// it is dated today. The copy starts out owned and at home, whatever the original's status.
     @discardableResult
     func duplicate(in context: ModelContext) -> InventoryItem {
         let copy = InventoryItem()

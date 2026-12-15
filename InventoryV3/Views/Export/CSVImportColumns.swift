@@ -18,6 +18,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Foundation
+
 /// Column positions of a CSV import file, resolved from its header row.
 /// Only `name` is required; every other column is optional.
 struct CSVImportColumns {
@@ -33,6 +35,13 @@ struct CSVImportColumns {
     let ownerName: Int?
     /// Added in 1.3 at the end, so files from older versions still import.
     let purchaseDate: Int?
+    /// Lending and disposal, added in 1.4 at the end.
+    let lentTo: Int?
+    let lentDate: Int?
+    let returnDate: Int?
+    let disposal: Int?
+    let disposalDate: Int?
+    let salePrice: Int?
 
     /// Returns `nil` when the header has no `name` column.
     init?(header: [String]) {
@@ -48,6 +57,23 @@ struct CSVImportColumns {
         categoryName = header.firstIndex(of: "categoryName")
         ownerName = header.firstIndex(of: "ownerName")
         purchaseDate = header.firstIndex(of: "purchaseDate")
+        lentTo = header.firstIndex(of: "lentTo")
+        lentDate = header.firstIndex(of: "lentDate")
+        returnDate = header.firstIndex(of: "returnDate")
+        disposal = header.firstIndex(of: "disposal")
+        disposalDate = header.firstIndex(of: "disposalDate")
+        salePrice = header.firstIndex(of: "salePrice")
+    }
+
+    /// The ISO 8601 date at `column`; `nil` when the field is empty or not a date.
+    func date(at column: Int?, in fields: [String]) -> Date? {
+        let field = value(at: column, in: fields)
+        return field.isEmpty ? nil : try? Date(field, strategy: .iso8601)
+    }
+
+    /// The number at `column`; `nil` when the field is empty or not a number.
+    func number(at column: Int?, in fields: [String]) -> Double? {
+        Double(value(at: column, in: fields))
     }
 
     /// The field at `column`, or an empty string if the column is absent or the row is too short.

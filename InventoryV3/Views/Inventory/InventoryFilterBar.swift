@@ -26,6 +26,9 @@ struct InventoryFilterBar: View {
     let owners: [Owner]
     @Binding var selectedRoom: Room?
     @Binding var selectedOwner: Owner?
+    /// Whether the owned, lent out and gone chips are shown: only once an item is lent or gone.
+    var showsScopes = false
+    @Binding var scope: InventoryScope
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -56,6 +59,24 @@ struct InventoryFilterBar: View {
                         ForEach(owners) { owner in
                             InventoryFilterChip(verbatim: owner.name, isSelected: selectedOwner == owner) {
                                 selectedOwner = selectedOwner == owner ? nil : owner
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 6)
+                }
+                .scrollIndicators(.hidden)
+            }
+
+            if showsScopes {
+                ScrollView(.horizontal) {
+                    HStack {
+                        ForEach(InventoryScope.allCases) { candidate in
+                            InventoryFilterChip(
+                                verbatim: String(localized: candidate.title),
+                                isSelected: scope == candidate
+                            ) {
+                                scope = candidate
                             }
                         }
                     }

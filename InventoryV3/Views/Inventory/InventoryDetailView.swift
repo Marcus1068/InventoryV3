@@ -183,6 +183,7 @@ struct InventoryDetailView: View {
         List {
             PhotoSection(item: item)
             DetailsSection(item: item)
+            ItemStatusDetails(item: item)
             ClassifySection(item: item)
             if let pdfData = item.pdfData {
                 DocumentSection(pdfData: pdfData)

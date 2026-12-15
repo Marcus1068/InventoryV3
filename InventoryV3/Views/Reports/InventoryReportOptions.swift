@@ -44,8 +44,9 @@ struct InventoryReportOptions: Equatable {
     }
 
     /// The items of `items` the report includes, in their order.
+    /// The owned items the report covers; items that are gone are left out.
     func items(from items: [InventoryItem]) -> [InventoryItem] {
-        items.filter { includes($0) }
+        items.filter { $0.isInStock && includes($0) }
     }
 
     private static func matches(_ model: (any PersistentModel)?, _ ids: Set<PersistentIdentifier>) -> Bool {

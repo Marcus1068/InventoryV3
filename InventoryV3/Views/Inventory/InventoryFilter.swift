@@ -25,10 +25,12 @@ struct InventoryFilter {
     var searchText = ""
     var room: Room?
     var owner: Owner?
+    /// Owned items by default; lent out or gone items on request.
+    var scope = InventoryScope.inStock
 
     /// Whether any criterion is set.
     var isActive: Bool {
-        !searchText.isEmpty || room != nil || owner != nil
+        !searchText.isEmpty || room != nil || owner != nil || scope != .inStock
     }
 
     /// The items matching every set criterion, in their original order.
@@ -41,6 +43,6 @@ struct InventoryFilter {
         let matchesSearch = searchText.isEmpty || item.name.localizedStandardContains(searchText)
         let matchesRoom = room == nil || item.room == room
         let matchesOwner = owner == nil || item.owner == owner
-        return matchesSearch && matchesRoom && matchesOwner
+        return matchesSearch && matchesRoom && matchesOwner && scope.includes(item)
     }
 }

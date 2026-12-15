@@ -36,7 +36,9 @@ struct CompletenessReport {
 
     var completeCount: Int { itemCount - entries.count }
 
+    /// Only items still owned are checked.
     init(items: [InventoryItem]) {
+        let items = items.inStock
         itemCount = items.count
         entries = items
             .map { item in Entry(item: item, missing: MissingDetail.allCases.filter { $0.isMissing(in: item) }) }

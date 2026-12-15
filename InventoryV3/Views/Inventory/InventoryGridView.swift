@@ -57,13 +57,20 @@ struct InventoryGridView: View {
         self.usesSidebar = usesSidebar
     }
 
-    /// The items of the sidebar room, or all items.
-    private var scopeItems: [InventoryItem] {
+    /// The items of the sidebar room, or all items, including those lent out or gone.
+    private var roomItems: [InventoryItem] {
         guard let scopeRoom else { return items }
         return items.filter { $0.room == scopeRoom }
     }
 
-    private var filteredItems: [InventoryItem] { filter.apply(to: scopeItems) }
+    /// The items of the sidebar room that are still owned; these make up the count and total.
+    private var scopeItems: [InventoryItem] { roomItems.inStock }
+
+    private var filteredItems: [InventoryItem] { filter.apply(to: roomItems) }
+
+    private var showsScopes: Bool { InventoryScope.isOffered(for: items, current: filter.scope) }
+
+    private var showsFilters: Bool { !filterRooms.isEmpty || !owners.isEmpty || showsScopes }
 
     private var showsTable: Bool { usesSidebar && layoutMode == .list }
 
@@ -165,22 +172,24 @@ struct InventoryGridView: View {
             // horizontal scroll views came first and the search field could disappear.
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
-                    if !dynamicTypeSize.isAccessibilitySize && (!filterRooms.isEmpty || !owners.isEmpty) {
+                    if !dynamicTypeSize.isAccessibilitySize && showsFilters {
                         InventoryFilterBar(
                             rooms: filterRooms,
                             owners: owners,
                             selectedRoom: $filter.room,
-                            selectedOwner: $filter.owner
+                            selectedOwner: $filter.owner,
+                            showsScopes: showsScopes,
+                            scope: $filter.scope
                         )
                     }
 
                     if !usesSidebar && !items.isEmpty {
                         InventoryItemCountBanner(
-                            total: items.count,
+                            total: items.inStock.count,
                             filtered: filteredItems.count,
                             isFiltered: filter.isActive,
                             filteredPrice: filteredItems.totalPrice,
-                            totalPrice: items.totalPrice
+                            totalPrice: items.inStock.totalPrice
                         )
                         Divider()
                     }
@@ -201,9 +210,14 @@ struct InventoryGridView: View {
             .searchable(text: $filter.searchText, prompt: "Search items")
             .searchFocused($isSearchFocused)
             .toolbar {
-                if dynamicTypeSize.isAccessibilitySize && (!filterRooms.isEmpty || !owners.isEmpty) {
+                if dynamicTypeSize.isAccessibilitySize && showsFilters {
                     ToolbarItem(placement: .primaryAction) {
-                        InventoryFilterMenu(rooms: filterRooms, owners: owners, filter: $filter)
+                        InventoryFilterMenu(
+                            rooms: filterRooms,
+                            owners: owners,
+                            filter: $filter,
+                            showsScopes: showsScopes
+                        )
                     }
                 }
                 if usesSidebar {

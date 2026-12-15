@@ -33,7 +33,7 @@ struct AppSidebar: View {
         List(selection: $selection) {
             Section("Inventory") {
                 Label("All Items", systemImage: "list.bullet.rectangle")
-                    .badge(items.count)
+                    .badge(items.inStock.count)
                     .tag(SidebarDestination.allItems)
                 ForEach(rooms) { room in
                     Label {
@@ -41,7 +41,7 @@ struct AppSidebar: View {
                     } icon: {
                         Image(systemName: room.sfSymbol)
                     }
-                    .badge(room.items?.count ?? 0)
+                    .badge(room.items?.inStock.count ?? 0)
                     .tag(SidebarDestination.room(room.persistentModelID))
                     // Items dragged from the inventory move to this room.
                     .dropDestination(for: InventoryItemsTransfer.self) { transfers, _ in

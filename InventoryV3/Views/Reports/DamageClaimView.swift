@@ -45,7 +45,7 @@ struct DamageClaimView: View {
 
             Section {
                 NavigationLink {
-                    DamageClaimItemPicker(items: allItems, claim: $claim)
+                    DamageClaimItemPicker(items: allItems.inStock, claim: $claim)
                 } label: {
                     Label("Choose Items", systemImage: "checklist")
                 }

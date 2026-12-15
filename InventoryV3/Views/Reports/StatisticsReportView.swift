@@ -26,13 +26,15 @@ import SwiftUI
 struct StatisticsReportView: View {
     @Query private var items: [InventoryItem]
     @AppStorage("statisticsGrouping") private var grouping: ReportGrouping = .room
+    @AppStorage(InsuranceCoverage.insuredSumKey) private var insuredSum = 0.0
     @State private var showingPDF = false
 
     var body: some View {
         let statistics = InventoryStatistics(items: items)
         let groups = statistics.groups(by: grouping)
+        let coverage = InsuranceCoverage(insuredSum: insuredSum, inventoryValue: statistics.totalValue)
         List {
-            if items.isEmpty {
+            if statistics.items.isEmpty {
                 ContentUnavailableView(
                     "No Items",
                     systemImage: "chart.bar",
@@ -41,6 +43,21 @@ struct StatisticsReportView: View {
             } else {
                 Section {
                     StatisticsSummary(statistics: statistics)
+                }
+
+                Section {
+                    if let coverage {
+                        InsuranceCoverageView(coverage: coverage)
+                    } else {
+                        Text("""
+                            Enter the sum insured by your household contents insurance in Settings to \
+                            compare it with the value of your items.
+                            """)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Insurance")
                 }
 
                 Section {
@@ -94,11 +111,11 @@ struct StatisticsReportView: View {
             Button("Create PDF", systemImage: "doc.richtext") {
                 showingPDF = true
             }
-            .disabled(items.isEmpty)
+            .disabled(statistics.items.isEmpty)
         }
         .sheet(isPresented: $showingPDF) {
-            ReportDocumentView(title: "Statistics", items: items) {
-                StatisticsReportContent(statistics: statistics, grouping: grouping)
+            ReportDocumentView(title: "Statistics", items: statistics.items) {
+                StatisticsReportContent(statistics: statistics, grouping: grouping, coverage: coverage)
             }
             .presentationSizing(.page)
         }

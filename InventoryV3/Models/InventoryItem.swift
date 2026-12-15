@@ -32,6 +32,20 @@ final class InventoryItem {
     var dateAdded: Date = Date.now
     /// The day the item was bought; `nil` when unknown. Added in 1.3, so older items have none.
     var purchaseDate: Date?
+    /// Who the item is lent to; empty while it is at home. Added in 1.4.
+    var lentTo: String = ""
+    /// The day the item was lent out.
+    var lentDate: Date?
+    /// The day the item should come back; `nil` when no date was agreed.
+    var returnDate: Date?
+    /// Why the item left the inventory (an `ItemDisposal` raw value); `nil` while it is owned.
+    var disposalKind: String?
+    /// The day the item was sold, disposed of or given away.
+    var disposalDate: Date?
+    /// What the item was sold for; `nil` when unknown or not sold.
+    var salePrice: Double?
+    // Not `.externalStorage`: migrating existing stores to it turned every missing photo and
+    // document into empty data. CloudKit stores large values as assets anyway.
     var imageData: Data?
     var pdfData: Data?
 

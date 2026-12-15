@@ -54,7 +54,13 @@ final class ExportImportViewModel {
                 item.brand?.name    ?? "",
                 item.category?.name ?? "",
                 item.owner?.name    ?? "",
-                item.purchaseDate?.formatted(.iso8601) ?? ""
+                item.purchaseDate?.formatted(.iso8601) ?? "",
+                item.lentTo,
+                item.lentDate?.formatted(.iso8601) ?? "",
+                item.returnDate?.formatted(.iso8601) ?? "",
+                item.disposalKind ?? "",
+                item.disposalDate?.formatted(.iso8601) ?? "",
+                item.salePrice.map { String($0) } ?? ""
             ]
             .map { CSVFormat.escape($0) }
             .joined(separator: ",")
@@ -150,10 +156,13 @@ final class ExportImportViewModel {
         if !date.isEmpty {
             item.dateAdded = (try? Date(date, strategy: .iso8601)) ?? .now
         }
-        let purchaseDate = columns.value(at: columns.purchaseDate, in: fields)
-        if !purchaseDate.isEmpty {
-            item.purchaseDate = try? Date(purchaseDate, strategy: .iso8601)
-        }
+        item.purchaseDate = columns.date(at: columns.purchaseDate, in: fields)
+        item.lentTo = columns.value(at: columns.lentTo, in: fields)
+        item.lentDate = columns.date(at: columns.lentDate, in: fields)
+        item.returnDate = columns.date(at: columns.returnDate, in: fields)
+        item.disposal = ItemDisposal(rawValue: columns.value(at: columns.disposal, in: fields))
+        item.disposalDate = columns.date(at: columns.disposalDate, in: fields)
+        item.salePrice = columns.number(at: columns.salePrice, in: fields)
         return item
     }
 

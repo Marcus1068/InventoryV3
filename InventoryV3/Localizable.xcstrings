@@ -27,6 +27,22 @@
         }
       }
     },
+    "%@ should bring back %@ today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ should bring back %2$@ today."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sollte heute %2$@ zurückbringen."
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -151,6 +167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eine Kategorie mit diesem Namen gibt es bereits."
+          }
+        }
+      }
+    },
+    "A notification at 9 in the morning before a warranty ends, and on the day a lent item should come back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Mitteilung um 9 Uhr morgens, bevor eine Garantie endet, und an dem Tag, an dem ein verliehener Gegenstand zurückkommen soll."
           }
         }
       }
@@ -431,6 +457,16 @@
         }
       }
     },
+    "Allow Notifications in Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen in den Einstellungen erlauben"
+          }
+        }
+      }
+    },
     "An owner with this name already exists.": {
       "localizations": {
         "de": {
@@ -671,6 +707,16 @@
         }
       }
     },
+    "Close to the sum insured. Check your policy before buying more.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahe an der Versicherungssumme. Prüfe deinen Vertrag, bevor du mehr kaufst."
+          }
+        }
+      }
+    },
     "Columns": {
       "localizations": {
         "de": {
@@ -697,6 +743,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Datei konnte nicht gelesen werden. Prüfe, ob es eine gültige CSV-Datei in UTF-8 ist."
+          }
+        }
+      }
+    },
+    "Covered, with %@ to spare.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgedeckt, mit %@ Spielraum."
           }
         }
       }
@@ -861,12 +917,32 @@
         }
       }
     },
+    "Disposed Of": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsorgt"
+          }
+        }
+      }
+    },
     "Document": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Dokument"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumente"
           }
         }
       }
@@ -1021,12 +1097,32 @@
         }
       }
     },
+    "Enter the sum insured by your household contents insurance in Settings to compare it with the value of your items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib in den Einstellungen die Versicherungssumme deiner Hausratversicherung ein, um sie mit dem Wert deiner Gegenstände zu vergleichen."
+          }
+        }
+      }
+    },
     "Everything in its place.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Alles an seinem Platz."
+          }
+        }
+      }
+    },
+    "Everything is already as small as it gets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles ist bereits so klein wie möglich."
           }
         }
       }
@@ -1171,6 +1267,26 @@
         }
       }
     },
+    "Given Away": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschenkt"
+          }
+        }
+      }
+    },
+    "Gone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgemustert"
+          }
+        }
+      }
+    },
     "Graphite": {
       "localizations": {
         "de": {
@@ -1301,6 +1417,16 @@
         }
       }
     },
+    "Insurance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versicherung"
+          }
+        }
+      }
+    },
     "Inventory": {
       "localizations": {
         "de": {
@@ -1401,6 +1527,16 @@
         }
       }
     },
+    "Items that are gone no longer count towards the total value and the reports.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgemusterte Gegenstände zählen nicht mehr zum Gesamtwert und zu den Berichten."
+          }
+        }
+      }
+    },
     "Items with a warranty appear here.": {
       "localizations": {
         "de": {
@@ -1451,6 +1587,36 @@
         }
       }
     },
+    "Lent Out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehen"
+          }
+        }
+      }
+    },
+    "Lent To": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehen an"
+          }
+        }
+      }
+    },
+    "Lent to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehen an %@"
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "de": {
@@ -1497,6 +1663,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verwalten"
+          }
+        }
+      }
+    },
+    "Mark as Returned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als zurückgegeben markieren"
           }
         }
       }
@@ -1901,6 +2077,26 @@
         }
       }
     },
+    "Optimize Storage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher optimieren"
+          }
+        }
+      }
+    },
+    "Optimizing…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird optimiert …"
+          }
+        }
+      }
+    },
     "Other": {
       "localizations": {
         "de": {
@@ -1917,6 +2113,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gesamtwert:"
+          }
+        }
+      }
+    },
+    "Owned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorhanden"
           }
         }
       }
@@ -2157,6 +2363,26 @@
         }
       }
     },
+    "Remind Me": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnern"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "de": {
@@ -2217,6 +2443,46 @@
         }
       }
     },
+    "Return By": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück bis"
+          }
+        }
+      }
+    },
+    "Return Date": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgabedatum"
+          }
+        }
+      }
+    },
+    "Return Due": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgabe fällig"
+          }
+        }
+      }
+    },
+    "Return Reminders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgabe-Erinnerungen"
+          }
+        }
+      }
+    },
     "Room": {
       "localizations": {
         "de": {
@@ -2247,6 +2513,16 @@
         }
       }
     },
+    "Sale Price": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkaufspreis"
+          }
+        }
+      }
+    },
     "Sample Data Loaded": {
       "localizations": {
         "de": {
@@ -2273,6 +2549,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "CSV sichern / teilen"
+          }
+        }
+      }
+    },
+    "Saved %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gespart."
+          }
+        }
+      }
+    },
+    "Scales photos to 800 pixels and stores scanned PDF documents at 150 dpi. Documents with text stay as they are. Less to keep in iCloud, and faster syncing.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkleinert Fotos auf 800 Pixel und speichert gescannte PDF-Dokumente mit 150 dpi. Dokumente mit Text bleiben unverändert. Weniger Daten in iCloud und schnellere Synchronisierung."
           }
         }
       }
@@ -2397,12 +2693,42 @@
         }
       }
     },
+    "Show": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigen"
+          }
+        }
+      }
+    },
     "Show Inspector": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Informationen einblenden"
+          }
+        }
+      }
+    },
+    "Since": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit"
+          }
+        }
+      }
+    },
+    "Sold": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkauft"
           }
         }
       }
@@ -2437,6 +2763,16 @@
         }
       }
     },
+    "Status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
     "Still Covered": {
       "localizations": {
         "de": {
@@ -2447,12 +2783,32 @@
         }
       }
     },
+    "Storage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher"
+          }
+        }
+      }
+    },
     "Storm or Hail": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Sturm oder Hagel"
+          }
+        }
+      }
+    },
+    "Sum Insured": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versicherungssumme"
           }
         }
       }
@@ -2593,6 +2949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Gegenstand wurde möglicherweise gelöscht."
+          }
+        }
+      }
+    },
+    "The warranty for %@ ends on %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The warranty for %1$@ ends on %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Garantie für %1$@ endet am %2$@."
           }
         }
       }
@@ -2847,6 +3219,26 @@
         }
       }
     },
+    "Warranty Ending": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie läuft ab"
+          }
+        }
+      }
+    },
+    "Warranty Reminders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie-Erinnerungen"
+          }
+        }
+      }
+    },
     "Warranty Report": {
       "localizations": {
         "de": {
@@ -2917,6 +3309,16 @@
         }
       }
     },
+    "You can be reminded on the return date. Turn reminders on in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst am Rückgabetag erinnert werden. Schalte die Erinnerungen in den Einstellungen ein."
+          }
+        }
+      }
+    },
     "Your data, your control": {
       "localizations": {
         "de": {
@@ -2927,12 +3329,32 @@
         }
       }
     },
-    "Your name and address appear at the top of generated PDF reports.": {
+    "Your items are worth %@ more than the sum insured. After a loss, the insurance may pay only part of it.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Name und deine Adresse stehen oben in erstellten PDF-Berichten."
+            "value": "Deine Gegenstände sind %@ mehr wert als die Versicherungssumme. Bei einem Schaden zahlt die Versicherung womöglich nur einen Teil."
+          }
+        }
+      }
+    },
+    "Your name and address appear at the top of generated PDF reports. The sum insured by your household contents insurance is compared with the value of your items in Statistics.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Name und deine Adresse erscheinen oben in erstellten PDF-Berichten. Die Versicherungssumme deiner Hausratversicherung wird in der Statistik mit dem Wert deiner Gegenstände verglichen."
+          }
+        }
+      }
+    },
+    "^[%lld day](inflect: true) before": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%lld Tag](inflect: true) vorher"
           }
         }
       }
@@ -2943,6 +3365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "^[%lld Dokument](inflect: true) angehängt"
+          }
+        }
+      }
+    },
+    "^[%lld document](inflect: true) · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "^[%1$lld document](inflect: true) · %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%1$lld Dokument](inflect: true) · %2$@"
           }
         }
       }
@@ -3003,6 +3441,22 @@
         }
       }
     },
+    "^[%lld photo](inflect: true) · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "^[%1$lld photo](inflect: true) · %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%1$lld Foto](inflect: true) · %2$@"
+          }
+        }
+      }
+    },
     "as Grid": {
       "localizations": {
         "de": {
@@ -3039,6 +3493,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud-Speicher & Sync"
+          }
+        }
+      }
+    },
+    "lent to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verliehen an %@"
           }
         }
       }

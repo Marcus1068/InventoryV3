@@ -27,6 +27,7 @@ struct SettingsView: View {
 
     @AppStorage("ownerName") private var ownerName: String = ""
     @AppStorage("ownerAddress") private var ownerAddress: String = ""
+    @AppStorage(InsuranceCoverage.insuredSumKey) private var insuredSum = 0.0
 
     var body: some View {
         @Bindable var themeManager = themeManager
@@ -57,11 +58,28 @@ struct SettingsView: View {
                     TextField("Name", text: $ownerName)
                     TextField("Address", text: $ownerAddress, axis: .vertical)
                         .lineLimit(2...5)
+                    LabeledContent("Sum Insured") {
+                        TextField(
+                            "Sum Insured",
+                            value: $insuredSum,
+                            format: .currency(code: InventoryItemPresentation.currencyCode)
+                        )
+                        .multilineTextAlignment(.trailing)
+                        .keyboardType(.decimalPad)
+                    }
                 } header: {
                     Text("Profile")
                 } footer: {
-                    Text("Your name and address appear at the top of generated PDF reports.")
+                    Text("""
+                        Your name and address appear at the top of generated PDF reports. The sum insured \
+                        by your household contents insurance is compared with the value of your items in \
+                        Statistics.
+                        """)
                 }
+
+                ReminderSettingsSection()
+
+                StorageSection()
 
                 DataManagementSection()
 

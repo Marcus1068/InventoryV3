@@ -21,7 +21,7 @@
 import UIKit
 
 enum ImageHelper {
-    /// Scales the longest side to ≤ maxDimension and returns JPEG data.
+    /// Scales the longest side to ≤ maxDimension pixels and returns JPEG data.
     static func downscaled(_ image: UIImage, maxDimension: CGFloat = 800) -> Data? {
         let size = image.size
         let longestSide = max(size.width, size.height)
@@ -32,7 +32,12 @@ enum ImageHelper {
         let scale = maxDimension / longestSide
         let newSize = CGSize(width: size.width * scale, height: size.height * scale)
 
-        let renderer = UIGraphicsImageRenderer(size: newSize)
+        // Scale 1: one point is one pixel. The default format uses the screen scale, which made
+        // a "800 px" photo 2400 px wide on a 3x iPhone.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
         let scaled = renderer.image { _ in
             image.draw(in: CGRect(origin: .zero, size: newSize))
         }

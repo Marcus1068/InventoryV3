@@ -44,7 +44,8 @@ struct WarrantyReport {
 
     init(items: [InventoryItem], horizon: Horizon, now: Date = .now, calendar: Calendar = .current) {
         let limit = calendar.date(byAdding: .month, value: horizon.months, to: now) ?? now
-        let withWarranty = items
+        // Items that are gone need no warranty any more.
+        let withWarranty = items.inStock
             .compactMap { item in item.warrantyEnd.map { (item: item, end: $0) } }
             .sorted { $0.end < $1.end }
         endingSoon = withWarranty.filter { $0.end > now && $0.end <= limit }.map(\.item)
