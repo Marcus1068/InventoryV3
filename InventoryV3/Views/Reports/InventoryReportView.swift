@@ -18,145 +18,31 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import SwiftUI
 import SwiftData
-import UIKit
+import SwiftUI
 
+/// The inventory report for the chosen options, as a page with Print and Share.
 struct InventoryReportView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Query(sort: \InventoryItem.name) private var items: [InventoryItem]
+    let options: InventoryReportOptions
 
-    @State private var pdfURL: URL?
-    @State private var isGenerating = false
-
-    @AppStorage("ownerName")    private var ownerName: String = ""
-    @AppStorage("ownerAddress") private var ownerAddress: String = ""
-
-    private static let pageWidth = PDFPageLayout.a4Size.width
+    @Query(sort: \InventoryItem.name) private var allItems: [InventoryItem]
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                // Page shadow wrapper so the white report looks like a document
-                InventoryReportContent(items: items, ownerName: ownerName, ownerAddress: ownerAddress)
-                    // The page is paper-white in dark mode too, so its text stays dark, as in the PDF.
-                    .environment(\.colorScheme, .light)
-                    .frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: 4))
-                    .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
-                    .padding()
-            }
-            .background(Color(red: 0.88, green: 0.89, blue: 0.92))
-            .navigationTitle("Report")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    if isGenerating {
-                        ProgressView()
-                    } else if let url = pdfURL {
-                        Button("Print…", systemImage: "printer") {
-                            DocumentPrinter.printPDF(at: url, jobName: String(localized: "Inventory Report"))
-                        }
-                        .keyboardShortcut("p")
-                        ShareLink(
-                            item: url,
-                            preview: SharePreview(
-                                "Inventory Report",
-                                image: Image(systemName: "doc.richtext.fill")
-                            )
-                        ) {
-                            Label("Share PDF", systemImage: "square.and.arrow.up")
-                                .labelStyle(.iconOnly)
-                        }
-                    }
-                    Button("Done") { dismiss() }
-                }
-            }
-            .task {
-                await buildPDF()
-            }
+        let items = options.items(from: allItems)
+        ReportDocumentView(
+            title: "Inventory Report",
+            items: items,
+            attachments: options.attachesDocuments ? items.compactMap(\.pdfData) : []
+        ) {
+            InventoryReportContent(
+                groups: ReportGroup.grouping(items, by: options.grouping),
+                showsPhotos: options.showsPhotos
+            )
         }
-    }
-
-    // MARK: - PDF generation
-
-    /// Renders a view at page width with its natural height.
-    @MainActor
-    private func renderedImage<V: View>(_ view: V, scale: CGFloat) -> UIImage? {
-        let renderer = ImageRenderer(content: view.frame(width: Self.pageWidth))
-        renderer.proposedSize = ProposedViewSize(width: Self.pageWidth, height: nil)
-        renderer.scale = scale
-        return renderer.uiImage
-    }
-
-    /// Returns the natural rendered height (in points) of a view at page width.
-    @MainActor
-    private func measuredHeight<V: View>(_ view: V) -> CGFloat {
-        renderedImage(view, scale: 1)?.size.height ?? 56
-    }
-
-    @MainActor
-    private func buildPDF() async {
-        isGenerating = true
-        defer { isGenerating = false }
-
-        // Measure actual header/footer heights from their rendered images
-        let layout = PDFPageLayout(
-            pageSize: PDFPageLayout.a4Size,
-            headerHeight: measuredHeight(PDFPageHeader(items: items, pageIndex: 0, pageCount: 1)),
-            footerHeight: measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
-        )
-
-        // Render body content (item rows only, no decorations)
-        let bodyView = InventoryReportContent(items: items, showPageDecorations: false,
-                                              ownerName: ownerName, ownerAddress: ownerAddress)
-        guard let bodyImage = renderedImage(bodyView, scale: 2) else { return }
-
-        let pageCount = layout.pageCount(forBodyHeight: bodyImage.size.height)
-
-        // Pre-render per-page headers and footers
-        let headerImages: [UIImage] = (0..<pageCount).compactMap { pageIndex in
-            renderedImage(PDFPageHeader(items: items, pageIndex: pageIndex, pageCount: pageCount), scale: 2)
-        }
-        let footerImages: [UIImage] = (0..<pageCount).compactMap { pageIndex in
-            renderedImage(PDFPageFooter(pageIndex: pageIndex, pageCount: pageCount), scale: 2)
-        }
-
-        let filename = "InventoryReport-\(Date.now.formatted(.iso8601)).pdf"
-            .replacing(":", with: "-")
-            .replacing(" ", with: "_")
-        let url = URL.temporaryDirectory.appending(path: filename)
-
-        let pdfRenderer = UIGraphicsPDFRenderer(bounds: layout.pageRect)
-
-        let data = pdfRenderer.pdfData { ctx in
-            for pageIndex in 0..<pageCount {
-                ctx.beginPage()
-
-                // Per-page header
-                if pageIndex < headerImages.count {
-                    headerImages[pageIndex].draw(in: layout.headerRect)
-                }
-
-                // Body slice, clipped to the content band (with gap above and below)
-                ctx.cgContext.saveGState()
-                ctx.cgContext.clip(to: layout.contentRect)
-                bodyImage.draw(at: layout.bodyOrigin(onPage: pageIndex))
-                ctx.cgContext.restoreGState()
-
-                // Per-page footer
-                if pageIndex < footerImages.count {
-                    footerImages[pageIndex].draw(in: layout.footerRect)
-                }
-            }
-        }
-
-        try? data.write(to: url)
-        pdfURL = url
     }
 }
 
 #Preview {
-    InventoryReportView()
+    InventoryReportView(options: InventoryReportOptions())
         .modelContainer(.previewWithSampleData)
 }

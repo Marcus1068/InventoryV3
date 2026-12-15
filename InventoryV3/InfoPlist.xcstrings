@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Inventory App"
+          }
+        }
+      }
+    },
     "CFBundleName" : {
       "comment" : "Bundle name, shown as the app menu title on the Mac.",
       "extractionState" : "manual",
@@ -15,6 +27,21 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inventory App"
+          }
+        }
+      }
+    },
+    "Inventory Items" : {
+
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Take photos of your items, rooms and owners to store them in your inventory."
           }
         }
       }

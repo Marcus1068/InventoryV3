@@ -30,6 +30,8 @@ final class InventoryItem {
     var serialNumber: String = ""
     var warrantyMonths: Int = 0
     var dateAdded: Date = Date.now
+    /// The day the item was bought; `nil` when unknown. Added in 1.3, so older items have none.
+    var purchaseDate: Date?
     var imageData: Data?
     var pdfData: Data?
 

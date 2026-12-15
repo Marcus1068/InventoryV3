@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ (%2$lld)"
+          }
+        }
+      }
+    },
     "%@ Copy": {
       "localizations": {
         "de": {
@@ -36,28 +52,6 @@
         }
       }
     },
-    "%lld mo. warranty": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Mon. Garantie"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Mon. Garantie"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "%lld months": {
       "localizations": {
         "de": {
@@ -76,6 +70,22 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld of %lld items complete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld Gegenständen vollständig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld items complete"
           }
         }
       }
@@ -108,6 +118,16 @@
           "stringUnit": {
             "state": "new",
             "value": "%1$lld of ^[%2$lld item](inflect: true) · %3$@"
+          }
+        }
+      }
+    },
+    "%lld selected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ausgewählt"
           }
         }
       }
@@ -161,6 +181,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Über Inventory App"
+          }
+        }
+      }
+    },
+    "Accidental Damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfallschaden"
           }
         }
       }
@@ -301,6 +331,36 @@
         }
       }
     },
+    "Affected Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betroffene Gegenstände"
+          }
+        }
+      }
+    },
+    "Affected items with photos, details and receipts for your insurance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betroffene Gegenstände mit Fotos, Angaben und Belegen für deine Versicherung"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        }
+      }
+    },
     "All Items": {
       "localizations": {
         "de": {
@@ -327,6 +387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle Räume"
+          }
+        }
+      }
+    },
+    "All or selected items with photos, prices and warranty": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle oder ausgewählte Gegenstände mit Fotos, Preisen und Garantie"
           }
         }
       }
@@ -371,6 +441,16 @@
         }
       }
     },
+    "Anything": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irgendetwas"
+          }
+        }
+      }
+    },
     "Apache License 2.0": {
       "localizations": {
         "de": {
@@ -411,6 +491,46 @@
         }
       }
     },
+    "Attach Receipts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belege anhängen"
+          }
+        }
+      }
+    },
+    "Attach Receipts adds the PDF documents of the items, such as receipts, after the report.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Belege anhängen“ fügt die PDF-Dokumente der Gegenstände, etwa Belege, hinter dem Bericht an."
+          }
+        }
+      }
+    },
+    "Attached": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angehängt"
+          }
+        }
+      }
+    },
+    "Average Price": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchschnittspreis"
+          }
+        }
+      }
+    },
     "Brand": {
       "localizations": {
         "de": {
@@ -427,6 +547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marken"
+          }
+        }
+      }
+    },
+    "Burglary or Theft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einbruch oder Diebstahl"
           }
         }
       }
@@ -481,6 +611,16 @@
         }
       }
     },
+    "Choose Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände auswählen"
+          }
+        }
+      }
+    },
     "Choose Symbol": {
       "localizations": {
         "de": {
@@ -511,6 +651,16 @@
         }
       }
     },
+    "Clear": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leeren"
+          }
+        }
+      }
+    },
     "Columns": {
       "localizations": {
         "de": {
@@ -521,12 +671,72 @@
         }
       }
     },
+    "Completeness": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständigkeit"
+          }
+        }
+      }
+    },
     "Could not read the file. Make sure it is a valid UTF-8 CSV.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Die Datei konnte nicht gelesen werden. Prüfe, ob es eine gültige CSV-Datei in UTF-8 ist."
+          }
+        }
+      }
+    },
+    "Create Claim": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schadensmeldung erstellen"
+          }
+        }
+      }
+    },
+    "Create PDF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF erstellen"
+          }
+        }
+      }
+    },
+    "Create Report": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht erstellen"
+          }
+        }
+      }
+    },
+    "Creating Report…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht wird erstellt …"
+          }
+        }
+      }
+    },
+    "Damage Claim": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schadensmeldung"
           }
         }
       }
@@ -547,6 +757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daten"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
           }
         }
       }
@@ -751,6 +971,56 @@
         }
       }
     },
+    "Ended": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufen"
+          }
+        }
+      }
+    },
+    "Ended %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufen am %@"
+          }
+        }
+      }
+    },
+    "Ending Soon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft bald ab"
+          }
+        }
+      }
+    },
+    "Ending Within": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft ab innerhalb von"
+          }
+        }
+      }
+    },
+    "Ending within %lld months": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft ab innerhalb von %lld Monaten"
+          }
+        }
+      }
+    },
     "Everything in its place.": {
       "localizations": {
         "de": {
@@ -861,22 +1131,22 @@
         }
       }
     },
+    "Fire": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feuer"
+          }
+        }
+      }
+    },
     "Forest": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wald"
-          }
-        }
-      }
-    },
-    "Full list with photos, prices and warranty": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vollständige Liste mit Fotos, Preisen und Garantie"
           }
         }
       }
@@ -917,6 +1187,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Raster"
+          }
+        }
+      }
+    },
+    "Group": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe"
+          }
+        }
+      }
+    },
+    "Group By": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppieren nach"
           }
         }
       }
@@ -977,6 +1267,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importiert Gegenstände aus einer CSV-Datei. Räume, Marken, Kategorien und Besitzer werden über den Namen zugeordnet – oder automatisch angelegt, falls es sie noch nicht gibt."
+          }
+        }
+      }
+    },
+    "Incident": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schadensfall"
+          }
+        }
+      }
+    },
+    "Include": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umfang"
           }
         }
       }
@@ -1081,12 +1391,52 @@
         }
       }
     },
+    "Items missing a photo, price, serial number or receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände ohne Foto, Preis, Seriennummer oder Beleg"
+          }
+        }
+      }
+    },
+    "Items with a warranty appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände mit Garantie erscheinen hier."
+          }
+        }
+      }
+    },
+    "Items without a purchase date count in the year they were added.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände ohne Kaufdatum zählen im Jahr, in dem sie hinzugefügt wurden."
+          }
+        }
+      }
+    },
     "Items you assign here appear on this page.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Gegenstände, die du hier zuordnest, erscheinen auf dieser Seite."
+          }
+        }
+      }
+    },
+    "Layout": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestaltung"
           }
         }
       }
@@ -1171,6 +1521,16 @@
         }
       }
     },
+    "Missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlt"
+          }
+        }
+      }
+    },
     "Missing required 'name' column in header.": {
       "localizations": {
         "de": {
@@ -1181,12 +1541,32 @@
         }
       }
     },
+    "Missing: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlt: %@"
+          }
+        }
+      }
+    },
     "More": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Weitere"
+          }
+        }
+      }
+    },
+    "Most Valuable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wertvollste Gegenstände"
           }
         }
       }
@@ -1281,6 +1661,16 @@
         }
       }
     },
+    "No Brand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Marke"
+          }
+        }
+      }
+    },
     "No Brands": {
       "localizations": {
         "de": {
@@ -1297,6 +1687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Kategorien"
+          }
+        }
+      }
+    },
+    "No Category": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Kategorie"
           }
         }
       }
@@ -1331,6 +1731,16 @@
         }
       }
     },
+    "No Owner": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Besitzer"
+          }
+        }
+      }
+    },
     "No Owners": {
       "localizations": {
         "de": {
@@ -1341,12 +1751,32 @@
         }
       }
     },
+    "No Receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Beleg"
+          }
+        }
+      }
+    },
     "No Results": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Keine Treffer"
+          }
+        }
+      }
+    },
+    "No Room": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Raum"
           }
         }
       }
@@ -1367,6 +1797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kein Tracking"
+          }
+        }
+      }
+    },
+    "No Warranties": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Garantien"
           }
         }
       }
@@ -1421,6 +1861,16 @@
         }
       }
     },
+    "Nothing Missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts fehlt"
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "de": {
@@ -1467,6 +1917,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "In neuem Fenster öffnen"
+          }
+        }
+      }
+    },
+    "Opens the item to complete it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet den Gegenstand zum Ergänzen."
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonstiges"
           }
         }
       }
@@ -1543,6 +2013,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos"
           }
         }
       }
@@ -1637,6 +2117,66 @@
         }
       }
     },
+    "Purchase Date": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaufdatum"
+          }
+        }
+      }
+    },
+    "Purchase Date Known": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaufdatum bekannt"
+          }
+        }
+      }
+    },
+    "Purchase and Warranty": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf und Garantie"
+          }
+        }
+      }
+    },
+    "Purchased": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekauft"
+          }
+        }
+      }
+    },
+    "Purchases per Year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käufe pro Jahr"
+          }
+        }
+      }
+    },
+    "Receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg"
+          }
+        }
+      }
+    },
     "Regenerate": {
       "localizations": {
         "de": {
@@ -1693,16 +2233,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto entfernen?"
-          }
-        }
-      }
-    },
-    "Report": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bericht"
           }
         }
       }
@@ -1927,6 +2457,46 @@
         }
       }
     },
+    "Statistics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
+        }
+      }
+    },
+    "Statistics appear once you add items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Statistik erscheint, sobald du Gegenstände hinzufügst."
+          }
+        }
+      }
+    },
+    "Still Covered": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch abgedeckt"
+          }
+        }
+      }
+    },
+    "Storm or Hail": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sturm oder Hagel"
+          }
+        }
+      }
+    },
     "Sunset": {
       "localizations": {
         "de": {
@@ -2017,6 +2587,16 @@
         }
       }
     },
+    "Tap an item to add what is missing.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Gegenstand, um das Fehlende zu ergänzen."
+          }
+        }
+      }
+    },
     "Tap to open PDF": {
       "localizations": {
         "de": {
@@ -2037,6 +2617,16 @@
         }
       }
     },
+    "The claim lists each item with its photo, serial number, purchase date and price.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Schadensmeldung führt jeden Gegenstand mit Foto, Seriennummer, Kaufdatum und Preis auf."
+          }
+        }
+      }
+    },
     "The item may have been deleted.": {
       "localizations": {
         "de": {
@@ -2047,12 +2637,32 @@
         }
       }
     },
+    "The warranty starts on the purchase date, or on the day the item was added if it is unknown.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Garantie beginnt am Kaufdatum oder, wenn es unbekannt ist, am Tag, an dem der Gegenstand hinzugefügt wurde."
+          }
+        }
+      }
+    },
     "Theme": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Theme"
+          }
+        }
+      }
+    },
+    "These items have every detail.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei diesen Gegenständen ist alles angegeben."
           }
         }
       }
@@ -2107,12 +2717,32 @@
         }
       }
     },
+    "Total Value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtwert"
+          }
+        }
+      }
+    },
     "Total value": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Gesamtwert"
+          }
+        }
+      }
+    },
+    "Type of Loss": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schadensart"
           }
         }
       }
@@ -2147,6 +2777,46 @@
         }
       }
     },
+    "Until %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis %@"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert"
+          }
+        }
+      }
+    },
+    "Value by %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert nach %@"
+          }
+        }
+      }
+    },
+    "Value by room, category, owner and brand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert nach Raum, Kategorie, Besitzer und Marke"
+          }
+        }
+      }
+    },
     "Version": {
       "localizations": {
         "de": {
@@ -2177,6 +2847,16 @@
         }
       }
     },
+    "Warranties ending soon, still running and ended": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bald ablaufende, laufende und abgelaufene Garantien"
+          }
+        }
+      }
+    },
     "Warranty": {
       "localizations": {
         "de": {
@@ -2197,6 +2877,16 @@
         }
       }
     },
+    "Warranty Report": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantiebericht"
+          }
+        }
+      }
+    },
     "Warranty Until": {
       "localizations": {
         "de": {
@@ -2207,12 +2897,52 @@
         }
       }
     },
+    "Warranty until %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie bis %@"
+          }
+        }
+      }
+    },
+    "Water Damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wasserschaden"
+          }
+        }
+      }
+    },
+    "What happened?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist passiert?"
+          }
+        }
+      }
+    },
     "What's New": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Neuheiten"
+          }
+        }
+      }
+    },
+    "Year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
           }
         }
       }
@@ -2233,6 +2963,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dein Name und deine Adresse stehen oben in erstellten PDF-Berichten."
+          }
+        }
+      }
+    },
+    "^[%lld document](inflect: true) appended": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%lld Dokument](inflect: true) angehängt"
           }
         }
       }
@@ -2333,15 +3073,22 @@
         }
       }
     },
-    "name,price,remark,serialNumber,warrantyMonths,dateAdded,roomName,brandName,categoryName,ownerName": {
-      "shouldTranslate": false
-    },
     "under warranty": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Garantie aktiv"
+          }
+        }
+      }
+    },
+    "until %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bis %@"
           }
         }
       }

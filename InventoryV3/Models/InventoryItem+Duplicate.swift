@@ -35,6 +35,7 @@ extension InventoryItem {
         copy.price = price
         copy.remark = remark
         copy.warrantyMonths = warrantyMonths
+        copy.purchaseDate = purchaseDate
         copy.imageData = imageData
         copy.pdfData = pdfData
         copy.room = room

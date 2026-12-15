@@ -63,9 +63,18 @@ private struct DetailsSection: View {
             if !item.serialNumber.isEmpty {
                 LabeledContent("Serial Number", value: item.serialNumber)
             }
+            if let purchaseDate = item.purchaseDate {
+                LabeledContent("Purchased", value: purchaseDate.formatted(date: .abbreviated, time: .omitted))
+            }
             if item.warrantyMonths > 0 {
                 LabeledContent("Warranty") {
-                    Text("\(item.warrantyMonths) months")
+                    VStack(alignment: .trailing) {
+                        Text("\(item.warrantyMonths) months")
+                        if let warrantyEnd = item.warrantyEnd {
+                            Text("until \(warrantyEnd, format: .dateTime.day().month().year())")
+                                .font(.caption)
+                        }
+                    }
                 }
             }
             LabeledContent("Added", value: item.dateAdded.formatted(date: .abbreviated, time: .omitted))

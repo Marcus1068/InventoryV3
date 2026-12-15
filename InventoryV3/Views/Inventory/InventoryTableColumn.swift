@@ -28,6 +28,7 @@ enum InventoryTableColumn: String, CaseIterable, Identifiable {
     case category
     case owner
     case price
+    case purchased
     case added
     case warrantyUntil
 
@@ -40,6 +41,7 @@ enum InventoryTableColumn: String, CaseIterable, Identifiable {
         case .category: "Category"
         case .owner: "Owner"
         case .price: "Price"
+        case .purchased: "Purchased"
         case .added: "Added"
         case .warrantyUntil: "Warranty Until"
         }

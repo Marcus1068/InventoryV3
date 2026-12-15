@@ -18,60 +18,33 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import SwiftData
 import SwiftUI
 
+/// The list of reports. Each opens on a page of its own.
 struct ReportsView: View {
-    @State private var showingReport = false
+    @State private var path: [ReportKind] = []
     /// The menu bar's link to this window.
     @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section {
-                    Button {
-                        showingReport = true
-                    } label: {
-                        HStack(spacing: 16) {
-                            Image(systemName: "doc.richtext.fill")
-                                .font(.title2)
-                                .foregroundStyle(.white)
-                                .frame(width: 48, height: 48)
-                                .background(
-                                    LinearGradient(
-                                        colors: [
-                                            Color(red: 0.22, green: 0.10, blue: 0.60),
-                                            Color(red: 0.05, green: 0.32, blue: 0.78)
-                                        ],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
-                                .clipShape(.rect(cornerRadius: 12))
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Inventory Report")
-                                    .bold()
-                                Text("Full list with photos, prices and warranty")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .foregroundStyle(.tertiary)
-                                .font(.caption)
+                    ForEach(ReportKind.allCases) { kind in
+                        NavigationLink(value: kind) {
+                            ReportRow(kind: kind)
                         }
-                        .padding(.vertical, 4)
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .navigationTitle("Reports")
             .themedBackground()
-            .sheet(isPresented: $showingReport) {
-                InventoryReportView()
-                    .presentationSizing(.page)
+            .navigationDestination(for: ReportKind.self) { kind in
+                ReportDestination(kind: kind)
+            }
+            .navigationDestination(for: InventoryItem.self) { item in
+                InventoryDetailView(item: item)
             }
         }
         .onAppear(perform: handlePendingCommand)
@@ -81,11 +54,12 @@ struct ReportsView: View {
     /// Inventory Report… from the File menu.
     private func handlePendingCommand() {
         if commands?.take(where: { $0 == .showReport }) != nil {
-            showingReport = true
+            path = [.inventory]
         }
     }
 }
 
 #Preview {
     ReportsView()
+        .modelContainer(.previewWithSampleData)
 }

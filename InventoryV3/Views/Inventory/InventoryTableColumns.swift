@@ -63,6 +63,17 @@ struct InventoryTableColumns: TableColumnContent {
                 .opensItemWindowOnDoubleClick(item.id)
         }
         .customizationID(InventoryTableColumn.price.rawValue)
+        TableColumn("Purchased", value: \.purchaseDateSortKey) { item in
+            Group {
+                if let purchaseDate = item.purchaseDate {
+                    Text(purchaseDate, format: .dateTime.day().month().year())
+                } else {
+                    Text(verbatim: "")
+                }
+            }
+            .opensItemWindowOnDoubleClick(item.id)
+        }
+        .customizationID(InventoryTableColumn.purchased.rawValue)
         TableColumn("Added", value: \.dateAdded) { item in
             Text(item.dateAdded, format: .dateTime.day().month().year())
                 .opensItemWindowOnDoubleClick(item.id)

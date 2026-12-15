@@ -26,7 +26,7 @@ enum CSVFormat {
     /// Column header written on export and understood on import.
     static let header = [
         "name", "price", "remark", "serialNumber", "warrantyMonths",
-        "dateAdded", "roomName", "brandName", "categoryName", "ownerName"
+        "dateAdded", "roomName", "brandName", "categoryName", "ownerName", "purchaseDate"
     ].joined(separator: ",")
 
     /// Quotes a field if it contains a comma, a double quote or a line break; inner quotes are doubled.

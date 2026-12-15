@@ -31,6 +31,8 @@ struct CSVImportColumns {
     let brandName: Int?
     let categoryName: Int?
     let ownerName: Int?
+    /// Added in 1.3 at the end, so files from older versions still import.
+    let purchaseDate: Int?
 
     /// Returns `nil` when the header has no `name` column.
     init?(header: [String]) {
@@ -45,6 +47,7 @@ struct CSVImportColumns {
         brandName = header.firstIndex(of: "brandName")
         categoryName = header.firstIndex(of: "categoryName")
         ownerName = header.firstIndex(of: "ownerName")
+        purchaseDate = header.firstIndex(of: "purchaseDate")
     }
 
     /// The field at `column`, or an empty string if the column is absent or the row is too short.

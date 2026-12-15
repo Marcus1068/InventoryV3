@@ -28,12 +28,19 @@ extension InventoryItem {
     var categoryName: String { category?.name ?? "" }
     var ownerName: String { owner?.name ?? "" }
 
+    /// The day the warranty starts: the purchase date, or the day the item was added when the
+    /// purchase date is unknown.
+    var warrantyStart: Date { purchaseDate ?? dateAdded }
+
     /// The day the warranty ends, or nil if the item has none.
     var warrantyEnd: Date? {
         guard warrantyMonths > 0 else { return nil }
-        return Calendar.current.date(byAdding: .month, value: warrantyMonths, to: dateAdded)
+        return Calendar.current.date(byAdding: .month, value: warrantyMonths, to: warrantyStart)
     }
 
     /// `warrantyEnd` as a sortable value: `.distantPast` for items without a warranty.
     var warrantyEndSortKey: Date { warrantyEnd ?? .distantPast }
+
+    /// `purchaseDate` as a sortable value: `.distantPast` for items without one.
+    var purchaseDateSortKey: Date { purchaseDate ?? .distantPast }
 }

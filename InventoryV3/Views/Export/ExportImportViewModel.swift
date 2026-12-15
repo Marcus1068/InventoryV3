@@ -53,7 +53,8 @@ final class ExportImportViewModel {
                 item.room?.name     ?? "",
                 item.brand?.name    ?? "",
                 item.category?.name ?? "",
-                item.owner?.name    ?? ""
+                item.owner?.name    ?? "",
+                item.purchaseDate?.formatted(.iso8601) ?? ""
             ]
             .map { CSVFormat.escape($0) }
             .joined(separator: ",")
@@ -148,6 +149,10 @@ final class ExportImportViewModel {
         let date = columns.value(at: columns.dateAdded, in: fields)
         if !date.isEmpty {
             item.dateAdded = (try? Date(date, strategy: .iso8601)) ?? .now
+        }
+        let purchaseDate = columns.value(at: columns.purchaseDate, in: fields)
+        if !purchaseDate.isEmpty {
+            item.purchaseDate = try? Date(purchaseDate, strategy: .iso8601)
         }
         return item
     }

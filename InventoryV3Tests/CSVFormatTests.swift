@@ -105,8 +105,9 @@ struct CSVFormatTests {
     @Test("The export header contains every importable column")
     func headerColumns() throws {
         let header = try #require(CSVFormat.records(in: CSVFormat.header).first)
-        #expect(header.count == 10)
+        #expect(header.count == 11)
         let columns = try #require(CSVImportColumns(header: header))
         #expect(columns.ownerName == 9)
+        #expect(columns.purchaseDate == 10)
     }
 }

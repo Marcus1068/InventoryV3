@@ -41,12 +41,29 @@ final class AddEditInventoryViewModel {
     var remark: String
     var serialNumber: String
     var warrantyMonths: Int
+    /// `nil` when the purchase date is unknown.
+    var purchaseDate: Date?
     var imageData: Data?
     var pdfData: Data?
     var selectedRoom: Room?
     var selectedBrand: Brand?
     var selectedCategory: ItemCategory?
     var selectedOwner: Owner?
+
+    /// The first guess when the purchase date is turned on: the day the item was added.
+    private let suggestedPurchaseDate: Date
+
+    /// Whether the purchase date is known; turning it on starts with the suggested date.
+    var hasPurchaseDate: Bool {
+        get { purchaseDate != nil }
+        set { purchaseDate = newValue ? (purchaseDate ?? suggestedPurchaseDate) : nil }
+    }
+
+    /// The purchase date for the date picker, which needs a value even when the date is unknown.
+    var purchaseDateSelection: Date {
+        get { purchaseDate ?? suggestedPurchaseDate }
+        set { purchaseDate = newValue }
+    }
 
     var canSave: Bool {
         !name.isEmpty
@@ -62,6 +79,9 @@ final class AddEditInventoryViewModel {
         remark = item?.remark ?? ""
         serialNumber = item?.serialNumber ?? ""
         warrantyMonths = item?.warrantyMonths ?? 0
+        // A new item is usually bought today; an existing one keeps what it has.
+        purchaseDate = item == nil ? .now : item?.purchaseDate
+        suggestedPurchaseDate = item?.dateAdded ?? .now
         imageData = item?.imageData
         pdfData = item?.pdfData
         selectedRoom = item?.room
@@ -77,6 +97,7 @@ final class AddEditInventoryViewModel {
         target.remark = remark
         target.serialNumber = serialNumber
         target.warrantyMonths = warrantyMonths
+        target.purchaseDate = purchaseDate
         target.imageData = imageData
         target.pdfData = pdfData
         target.room = selectedRoom
@@ -111,23 +132,6 @@ private struct DetailsSection: View {
             }
             TextField("Remarks", text: $viewModel.remark, axis: .vertical)
                 .lineLimit(3, reservesSpace: true)
-        }
-    }
-}
-
-private struct WarrantySection: View {
-    @Bindable var viewModel: AddEditInventoryViewModel
-
-    var body: some View {
-        Section("Warranty (months)") {
-            Picker("Warranty", selection: $viewModel.warrantyMonths) {
-                Text("None").tag(0)
-                ForEach([6, 12, 24, 36, 48, 60], id: \.self) { months in
-                    Text("\(months)").tag(months)
-                }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
         }
     }
 }
@@ -303,7 +307,7 @@ struct AddEditInventoryView: View {
         NavigationStack {
             Form {
                 DetailsSection(viewModel: viewModel)
-                WarrantySection(viewModel: viewModel)
+                PurchaseWarrantySection(viewModel: viewModel)
                 PhotoSection(
                     viewModel: viewModel,
                     selectedPhotoItem: $selectedPhotoItem,

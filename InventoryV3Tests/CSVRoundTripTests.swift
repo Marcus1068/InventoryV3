@@ -43,6 +43,7 @@ struct CSVRoundTripTests {
     @Test("All exported fields survive an import")
     func fieldsSurvive() throws {
         let date = try Date("2025-11-02T08:30:00Z", strategy: .iso8601)
+        let purchased = try Date("2025-10-28T00:00:00Z", strategy: .iso8601)
         let (result, target) = try roundTrip { context in
             let room = Room()
             room.name = "Living Room"
@@ -55,6 +56,7 @@ struct CSVRoundTripTests {
             item.serialNumber = "SN7EFGH5678"
             item.warrantyMonths = 24
             item.dateAdded = date
+            item.purchaseDate = purchased
             item.room = room
             item.owner = owner
             context.insert(item)
@@ -69,6 +71,7 @@ struct CSVRoundTripTests {
         #expect(item.serialNumber == "SN7EFGH5678")
         #expect(item.warrantyMonths == 24)
         #expect(item.dateAdded == date)
+        #expect(item.purchaseDate == purchased)
         #expect(item.room?.name == "Living Room")
         #expect(item.owner?.name == "Anna")
         #expect(item.brand == nil)

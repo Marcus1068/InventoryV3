@@ -1,0 +1,41 @@
+//
+//  ReportStyle.swift
+//  InventoryV3
+//
+//  Created by Marcus Deuß on 15.12.26.
+//
+// Copyright 2026 Marcus Deuß
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import SwiftUI
+
+/// Colors of the printed reports. Reports are paper-white in dark mode too, so these are fixed.
+enum ReportStyle {
+    static let accent = Color(red: 0.28, green: 0.12, blue: 0.72)
+    static let secondaryText = Color(red: 0.35, green: 0.35, blue: 0.35)
+    static let footerText = Color(red: 0.30, green: 0.30, blue: 0.30)
+    static let stripe = Color(red: 0.96, green: 0.96, blue: 1.00)
+    static let footerBackground = Color(red: 0.95, green: 0.95, blue: 0.98)
+    /// Behind the report page in the preview.
+    static let desk = Color(red: 0.88, green: 0.89, blue: 0.92)
+
+    static let banner = LinearGradient(
+        stops: [
+            .init(color: Color(red: 0.22, green: 0.10, blue: 0.60), location: 0),
+            .init(color: Color(red: 0.05, green: 0.32, blue: 0.78), location: 1)
+        ],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
+}

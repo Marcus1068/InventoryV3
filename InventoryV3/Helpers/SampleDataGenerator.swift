@@ -140,6 +140,7 @@ enum SampleDataGenerator {
         item.warrantyMonths = spec.warrantyMonths
         item.remark = spec.remark
         item.dateAdded = Calendar.current.date(byAdding: .day, value: -spec.daysAgo, to: .now) ?? .now
+        item.purchaseDate = item.dateAdded
         item.imageData = renderedSymbolImage(named: spec.symbol, color: spec.color)
         return item
     }

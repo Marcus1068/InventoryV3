@@ -162,9 +162,7 @@ private struct FormatReferenceSection: View {
     var body: some View {
         Section {
             VStack(alignment: .leading) {
-                Text("""
-                    name,price,remark,serialNumber,warrantyMonths,dateAdded,roomName,brandName,categoryName,ownerName
-                    """)
+                Text(verbatim: CSVFormat.header)
                     .font(.caption)
                     .monospaced()
                     .foregroundStyle(.secondary)
