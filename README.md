@@ -21,6 +21,10 @@ stored in your own iCloud account.
   per-category color.
 - **Search and filters.** Full-text search, room and owner filter chips, and a live item count with
   the total value of all visible items.
+- **Status.** Mark an item as sold (with sale price), disposed of or given away. It leaves the totals
+  and reports but stays visible under the Gone filter.
+- **Lent out.** Note who borrowed an item, since when and when it is due back. Lent items get a badge
+  and their own filter.
 - **Context menu.** Edit, duplicate or delete an item. Deleting asks for confirmation first.
 - **Item details.** Name, price, serial number, purchase date, warranty, remarks, photo and a PDF document such as a
   receipt, with a preview of its first page.
@@ -49,7 +53,8 @@ stored in your own iCloud account.
   and append the receipts. Share it or print it directly.
 - **Warranty report.** Warranties that end soon, are still running or have ended.
 - **Statistics.** Total and average value, value by room, category, owner or brand, the most valuable
-  items and purchases per year, with charts.
+  items and purchases per year, with charts. Compares the inventory value with your sum insured and
+  warns when you are close to it or underinsured.
 - **Completeness.** Items that still miss a photo, price, serial number, purchase date or receipt.
 - **Damage claim.** Describe a loss, pick the affected items and get a PDF with a large photo and all
   details of each item, plus the receipts, for your insurance.
@@ -62,7 +67,11 @@ stored in your own iCloud account.
 - **Contrast.** Every theme color has light, dark and Increase Contrast variants. Accents meet 4.5:1
   contrast, or 7:1 with Increase Contrast, as in Apple's Human Interface Guidelines.
 - **Appearance.** Follow the system, or always use light or dark.
-- **Profile.** Your name and address for PDF reports.
+- **Profile.** Your name and address for PDF reports, and your sum insured.
+- **Reminders.** Local notifications a chosen number of days before a warranty ends, and on the day a
+  lent item is due back. Tapping one opens the item.
+- **Storage.** Shows how much space photos and documents take. Optimize Storage scales photos to 800
+  pixels and stores scanned PDF documents at 150 dpi; documents with text stay as they are.
 - **Data tools.** Load sample data, or delete all data.
 
 ### Platform
@@ -115,7 +124,7 @@ InventoryV3/
 │   ├── Settings/           Settings tab, ThemeManager, themes and appearance
 │   ├── About/              About page (opened from Settings)
 │   └── Launch/             Animated splash screen
-├── Helpers/                Images, thumbnail cache, sample data, camera, symbol picker
+├── Helpers/                Images, thumbnail cache, reminders, storage, sample data, camera, symbol picker
 └── Assets.xcassets/Themes  Theme colors (light, dark, increased contrast)
 InventoryV3Tests/           Swift Testing unit tests
 docs/                       GitHub Pages website
@@ -140,6 +149,8 @@ The project uses SwiftLint with default rules. `swiftlint lint` should report no
 ```
 InventoryItem
  ├── name, price, serialNumber, purchaseDate, warranty (months), remark, dateAdded
+ ├── lentTo, lentDate, returnDate
+ ├── disposalKind, disposalDate, salePrice
  ├── imageData (JPEG, max 800 px)
  ├── pdfData
  ├── room       → Room

@@ -193,46 +193,40 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "calendar",
-                            title: "Purchase Date",
+                            icon: "archivebox",
+                            title: "Sold or Given Away",
                             description: """
-                                Record when you bought an item. The warranty now starts on that day.
+                                Mark items as sold, disposed of or given away. They leave your totals but stay \
+                                in the history.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "slider.horizontal.3",
-                            title: "Report Options",
+                            icon: "person.fill.badge.minus",
+                            title: "Lent Out",
                             description: """
-                                Choose rooms, owners and categories, group the report and attach your receipts.
+                                Note who borrowed an item and when it is due back, and filter for lent items.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "checkmark.shield",
-                            title: "Warranty Report",
+                            icon: "bell",
+                            title: "Reminders",
                             description: """
-                                See which warranties end soon, which are still running and which have ended.
+                                Get a reminder before a warranty ends and on the day a lent item is due back.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "chart.bar",
-                            title: "Statistics",
+                            icon: "umbrella",
+                            title: "Sum Insured",
                             description: """
-                                Value by room, category, owner or brand, your most valuable items and \
-                                purchases per year.
+                                Compare the value of your inventory with your sum insured and see when you are \
+                                underinsured.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "checklist",
-                            title: "Completeness",
+                            icon: "internaldrive",
+                            title: "Optimize Storage",
                             description: """
-                                Find items that still miss a photo, price, serial number, purchase date or receipt.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "exclamationmark.triangle",
-                            title: "Damage Claim",
-                            description: """
-                                Describe a loss, pick the affected items and get a PDF for your insurance.
+                                Photos are stored smaller, and scanned receipts take less room in iCloud.
                                 """
                         )
                     ]

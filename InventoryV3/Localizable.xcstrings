@@ -29,16 +29,16 @@
     },
     "%@ should bring back %@ today.": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@ should bring back %2$@ today."
-          }
-        },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ sollte heute %2$@ zurückbringen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ should bring back %2$@ today."
           }
         }
       }
@@ -677,16 +677,6 @@
         }
       }
     },
-    "Choose rooms, owners and categories, group the report and attach your receipts.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle Räume, Besitzer und Kategorien, gruppiere den Bericht und hänge deine Belege an."
-          }
-        }
-      }
-    },
     "Classify": {
       "localizations": {
         "de": {
@@ -723,6 +713,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spalten"
+          }
+        }
+      }
+    },
+    "Compare the value of your inventory with your sum insured and see when you are underinsured.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleiche den Wert deines Inventars mit deiner Versicherungssumme und erkenne, wann du unterversichert bist."
           }
         }
       }
@@ -893,16 +893,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gegenstand löschen …"
-          }
-        }
-      }
-    },
-    "Describe a loss, pick the affected items and get a PDF for your insurance.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beschreibe einen Schaden, wähle die betroffenen Gegenstände und erhalte ein PDF für deine Versicherung."
           }
         }
       }
@@ -1217,16 +1207,6 @@
         }
       }
     },
-    "Find items that still miss a photo, price, serial number, purchase date or receipt.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finde Gegenstände, denen noch Foto, Preis, Seriennummer, Kaufdatum oder Beleg fehlen."
-          }
-        }
-      }
-    },
     "Fire": {
       "localizations": {
         "de": {
@@ -1263,6 +1243,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CSV wird erstellt …"
+          }
+        }
+      }
+    },
+    "Get a reminder before a warranty ends and on the day a lent item is due back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass dich erinnern, bevor eine Garantie endet und wenn ein verliehener Gegenstand zurückkommen soll."
           }
         }
       }
@@ -1677,6 +1667,16 @@
         }
       }
     },
+    "Mark items as sold, disposed of or given away. They leave your totals but stay in the history.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markiere Gegenstände als verkauft, entsorgt oder verschenkt. Sie zählen nicht mehr zum Gesamtwert, bleiben aber im Verlauf."
+          }
+        }
+      }
+    },
     "Missing": {
       "localizations": {
         "de": {
@@ -2007,6 +2007,16 @@
         }
       }
     },
+    "Note who borrowed an item and when it is due back, and filter for lent items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notiere, wer etwas ausgeliehen hat und bis wann, und filtere nach verliehenen Gegenständen."
+          }
+        }
+      }
+    },
     "Nothing Added": {
       "localizations": {
         "de": {
@@ -2223,6 +2233,16 @@
         }
       }
     },
+    "Photos are stored smaller, and scanned receipts take less room in iCloud.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos werden kleiner gespeichert, und gescannte Belege brauchen weniger Platz in iCloud."
+          }
+        }
+      }
+    },
     "Price": {
       "localizations": {
         "de": {
@@ -2333,16 +2353,6 @@
         }
       }
     },
-    "Record when you bought an item. The warranty now starts on that day.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Halte fest, wann du einen Gegenstand gekauft hast. Die Garantie beginnt jetzt an diesem Tag."
-          }
-        }
-      }
-    },
     "Regenerate": {
       "localizations": {
         "de": {
@@ -2419,16 +2429,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto entfernen?"
-          }
-        }
-      }
-    },
-    "Report Options": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berichtsoptionen"
           }
         }
       }
@@ -2583,16 +2583,6 @@
         }
       }
     },
-    "See which warranties end soon, which are still running and which have ended.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sieh, welche Garantien bald ablaufen, welche noch laufen und welche abgelaufen sind."
-          }
-        }
-      }
-    },
     "Select Brand": {
       "localizations": {
         "de": {
@@ -2729,6 +2719,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verkauft"
+          }
+        }
+      }
+    },
+    "Sold or Given Away": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkauft oder verschenkt"
           }
         }
       }
@@ -2955,16 +2955,16 @@
     },
     "The warranty for %@ ends on %@.": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "The warranty for %1$@ ends on %2$@."
-          }
-        },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Die Garantie für %1$@ endet am %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The warranty for %1$@ ends on %2$@."
           }
         }
       }
@@ -3145,16 +3145,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wert nach Raum, Kategorie, Besitzer und Marke"
-          }
-        }
-      }
-    },
-    "Value by room, category, owner or brand, your most valuable items and purchases per year.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wert nach Raum, Kategorie, Besitzer oder Marke, deine wertvollsten Gegenstände und Käufe pro Jahr."
           }
         }
       }
@@ -3371,16 +3361,16 @@
     },
     "^[%lld document](inflect: true) · %@": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "^[%1$lld document](inflect: true) · %2$@"
-          }
-        },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "^[%1$lld Dokument](inflect: true) · %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "^[%1$lld document](inflect: true) · %2$@"
           }
         }
       }
@@ -3443,16 +3433,16 @@
     },
     "^[%lld photo](inflect: true) · %@": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "^[%1$lld photo](inflect: true) · %2$@"
-          }
-        },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "^[%1$lld Foto](inflect: true) · %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "^[%1$lld photo](inflect: true) · %2$@"
           }
         }
       }

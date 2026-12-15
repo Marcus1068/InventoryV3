@@ -22,6 +22,9 @@ The app stores the information you add:
 
 - **Inventory items:** name, price, serial number, purchase date, warranty, remarks, date added, an
   optional photo and an optional PDF document such as a receipt.
+- **Item status:** whether an item was sold, disposed of or given away, the date and an optional sale
+  price, and, for lent items, the name of the person you lent it to, the date and an optional return
+  date.
 - **Rooms, brands, categories and owners**, including optional photos of rooms and owners.
 
 ### Where this data is stored
@@ -48,6 +51,9 @@ These settings are kept in the app's local settings on each device and are not s
 
 - The **name and address** you enter under Settings → Profile. They are used only to print the
   header of PDF reports.
+- The **sum insured** you enter under Settings → Profile. It is used only to compare it with the value
+  of your inventory.
+- Your **reminder** choices.
 - Your **theme** and **appearance** choice.
 
 ## Camera and Photos
@@ -63,6 +69,11 @@ These settings are kept in the app's local settings on each device and are not s
 The app registers for silent push notifications from Apple so that iCloud can tell it when your data
 changed on another device. These notifications carry no personal content, are not shown to you, and
 are not used for marketing.
+
+If you turn on reminders under Settings → Reminders, the app asks for permission to show
+notifications and schedules **local notifications** on your device: before a warranty ends and on the
+day a lent item is due back. They contain the item's name, the warranty end date and the borrower's
+name. They are created and shown on the device only and are never sent through a server.
 
 ## Export, Import and Reports
 
