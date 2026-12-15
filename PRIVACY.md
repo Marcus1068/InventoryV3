@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Inventory App (InventoryV3)**
-Effective date: December 15, 2026
+Effective date: December 16, 2026
 
 Inventory App helps you keep a record of the things you own. This policy explains what data the app
 handles, where it is stored, and who can access it. In short: **your data is yours.** The developer
@@ -13,15 +13,16 @@ does not collect, receive or see any of it.
 - No analytics, tracking, advertising or third-party SDKs.
 - The app has no servers of its own. Data is stored on your devices and in **your** private iCloud
   database.
-- Nothing is shared with anyone unless you share it yourself, for example by exporting a CSV file or a
-  PDF report.
+- Nothing is shared with anyone unless you share it yourself, for example by exporting a CSV file, a
+  backup or a PDF report.
 
 ## Data You Enter
 
 The app stores the information you add:
 
-- **Inventory items:** name, price, serial number, purchase date, warranty, remarks, date added, an
-  optional photo and an optional PDF document such as a receipt.
+- **Inventory items:** name, price, quantity, serial number, purchase date, warranty, remarks, date
+  added, an optional photo, an optional PDF document such as a receipt, and any further photos and
+  PDF documents you attach, with their titles.
 - **Item status:** whether an item was sold, disposed of or given away, the date and an optional sale
   price, and, for lent items, the name of the person you lent it to, the date and an optional return
   date.
@@ -54,15 +55,25 @@ These settings are kept in the app's local settings on each device and are not s
 - The **sum insured** you enter under Settings → Profile. It is used only to compare it with the value
   of your inventory.
 - Your **reminder** choices.
+- Your **app lock** choice.
 - Your **theme** and **appearance** choice.
 
 ## Camera and Photos
 
-- **Camera:** used only when you choose to take a photo of an item, room or owner.
+- **Camera:** used only when you choose to take a photo of an item, room or owner, or to scan a
+  serial number. Scanning uses Apple's Live Text on the device; the camera image is not stored, and
+  only the text you tap is filled in.
 - **Photo library:** you pick photos with the system photo picker. The app receives only the photos
   you select and has no access to the rest of your library.
 - Photos are downscaled and stored with the item as described above. They are never uploaded
   anywhere else.
+
+## App Lock (Face ID, Touch ID or Passcode)
+
+If you turn on the app lock under Settings → Privacy, the app asks the system to confirm that it is
+you with Face ID, Touch ID or your device passcode (your password on the Mac). The check is done
+entirely by the system. The app receives only whether it succeeded; it never receives your face or
+fingerprint data, or your passcode.
 
 ## Notifications
 
@@ -77,9 +88,12 @@ name. They are created and shown on the device only and are never sent through a
 
 ## Export, Import and Reports
 
-- **CSV export** and **PDF reports** are created on your device. They leave the device only if you
-  share or save them yourself, for example to Files, Mail or AirDrop.
-- **CSV import** reads only the file you choose.
+- **CSV export**, **backups** and **PDF reports** are created on your device. They leave the device
+  only if you share or save them yourself, for example to Files, Mail or AirDrop.
+- A **backup** contains your whole inventory, including photos, receipts and attachments. It is not
+  encrypted by the app, so keep it somewhere safe.
+- **CSV import** and **restoring a backup** read only the file you choose. Restoring replaces the
+  inventory on all devices that share your iCloud account.
 
 ## Data Collection by the Developer
 

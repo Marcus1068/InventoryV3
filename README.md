@@ -1,10 +1,10 @@
 # Inventory App (InventoryV3)
 
 A personal home inventory app for iPhone, iPad and Mac, built with SwiftUI, SwiftData and CloudKit.
-Record what you own, room by room, with photos, prices, warranties and receipts. Everything is
-stored in your own iCloud account.
+Record what you own, room by room, with photos, prices, warranties, receipts and any other documents.
+Everything is stored in your own iCloud account.
 
-**[Website](https://marcus1068.github.io/InventoryV3/)** · **[Privacy Policy](PRIVACY.md)** · **[License](LICENSE)**
+**[Website](https://marcus1068.github.io/InventoryV3/)** ([Deutsch](https://marcus1068.github.io/InventoryV3/index-de.html)) · **[Privacy Policy](PRIVACY.md)** · **[License](LICENSE)**
 
 <p>
   <img src="docs/images/inventory-light.jpg" width="240" alt="Inventory grid in light mode">
@@ -16,24 +16,34 @@ stored in your own iCloud account.
 
 ### Inventory
 - **Photo cards.** Items are grouped by room under pinned section headers. Each card shows the photo,
-  name, brand · category, price, and badges for active warranty and attached document.
+  name, brand · category, price (as "6 × €89.00" for several pieces), and badges for active warranty
+  and attached documents.
 - **Colored placeholders.** Items without a photo get their category's symbol on a stable,
   per-category color.
-- **Search and filters.** Full-text search, room and owner filter chips, and a live item count with
-  the total value of all visible items.
+- **Search and filters.** Search matches every word against name, serial number, remarks, lent to,
+  brand, category, room and owner. Room and owner filter chips, and a live item count with the total
+  value of all visible items.
+- **Quantity.** Several identical pieces are one item. The price is per piece; totals, statistics,
+  reports, the damage claim and CSV use price × quantity.
 - **Status.** Mark an item as sold (with sale price), disposed of or given away. It leaves the totals
   and reports but stays visible under the Gone filter.
 - **Lent out.** Note who borrowed an item, since when and when it is due back. Lent items get a badge
   and their own filter.
 - **Context menu.** Edit, duplicate or delete an item. Deleting asks for confirmation first.
-- **Item details.** Name, price, serial number, purchase date, warranty, remarks, photo and a PDF document such as a
-  receipt, with a preview of its first page.
+- **Item details.** Name, price, quantity, serial number, purchase date, warranty, remarks, photo and a
+  PDF document such as a receipt, with a preview of its first page.
+- **More photos and documents.** Any number of extra photos and PDFs per item, such as the type
+  plate, invoice or manual, with titles and your own order. They open in Quick Look and are copied
+  when an item is duplicated. Extra photos are kept at up to 1600 pixels so type plates stay readable.
+- **Serial number scan.** On iPhones and iPads that support it, Live Text (VisionKit) reads the serial
+  number or barcode from the type plate; labels such as "S/N:" are removed.
 - **Fast scrolling.** Photos are downsampled once in the background and kept in a memory-bounded
   thumbnail cache.
 
 ### iPad and Mac
 - **Sidebar.** Rooms, collections and reports in a sidebar, with item counts per room.
-- **Table and inspector.** A sortable table as an alternative to the cards. Choose its columns under
+- **Table and inspector.** A sortable table as an alternative to the cards, with Price, Quantity and
+  Value columns. Choose its columns under
   View > Columns, and see the selected item in an inspector next to it.
 - **Menus and keyboard shortcuts.** Add, edit, duplicate, print and find items, import and export CSV,
   switch views, show the inspector and open the report from the menu bar or the keyboard. ⌘P prints
@@ -47,6 +57,9 @@ stored in your own iCloud account.
 ### Organize
 - **Manage.** Create, rename and delete rooms (with photos), brands, categories and owners. Names are
   checked for duplicates, ignoring case and surrounding spaces.
+- **Symbols and colors.** About 300 SF Symbols in 14 groups with search in English and German, the
+  groups that fit shown first, and the symbols already in use. New iOS 27 symbols are offered with a
+  fallback on older systems. Rooms, brands and categories can get a symbol color.
 - **Inline creation.** Add new entries straight from the item form.
 
 ### Reports and data exchange
@@ -65,8 +78,11 @@ stored in your own iCloud account.
 - **Completeness.** Items that still miss a photo, price, serial number, purchase date or receipt.
 - **Damage claim.** Describe a loss, pick the affected items and get a PDF with a large photo and all
   details of each item, plus the receipts, for your insurance.
-- **CSV export and import.** Round-trips all fields, including multi-line remarks, and matches existing
-  rooms, brands, categories and owners case-insensitively.
+- **CSV export and import.** Round-trips all fields, including quantity and multi-line remarks, and
+  matches existing rooms, brands, categories and owners case-insensitively.
+- **Complete backup.** One `.inventorybackup` file with every item, photo, receipt and attachment, and
+  all rooms, brands, categories and owners. Restoring replaces the whole inventory after a warning,
+  on all devices that share the iCloud account, and leaves it unchanged if anything fails.
 
 ### Settings and themes
 - **Themes.** Standard, Ocean, Forest, Sunset and Graphite. Each theme sets the accent color, screen
@@ -77,8 +93,12 @@ stored in your own iCloud account.
 - **Profile.** Your name and address for PDF reports, and your sum insured.
 - **Reminders.** Local notifications a chosen number of days before a warranty ends, and on the day a
   lent item is due back. Tapping one opens the item.
-- **Storage.** Shows how much space photos and documents take. Optimize Storage scales photos to 800
-  pixels and stores scanned PDF documents at 150 dpi; documents with text stay as they are.
+- **App lock.** Optional: require Face ID, Touch ID or the passcode (the password on the Mac)
+  immediately, after 1 minute or after 15 minutes in the background. Content is hidden in the app
+  switcher while the lock is on, and changing the setting needs authentication too.
+- **Storage.** Shows how much space photos and documents take, attachments included. Optimize Storage
+  scales item photos to 800 pixels and extra photos to 1600 pixels, and stores scanned PDF documents
+  at 150 dpi; documents with text stay as they are.
 - **Data tools.** Load sample data, or delete all data.
 
 ### Platform
@@ -109,7 +129,12 @@ stored in your own iCloud account.
 - **Swift 6 concurrency.** Strict checking with `MainActor` default isolation. Image decoding runs
   `@concurrent` off the main actor.
 - **Testable logic outside views.**
-  - Filtering: `InventoryFilter`
+  - Filtering and search: `InventoryFilter`
+  - Quantities and price labels: `InventoryItem+Totals`, `ItemPriceText`
+  - Attachments: `AttachmentDraft`, `AttachmentFiles`
+  - Backup and restore: `InventoryBackup`
+  - Scanned serial numbers: `SerialNumberText`
+  - App lock timing: `AppLock`, `AppLockTimeout`
   - Grouping: `RoomGroup`
   - Name matching: `NameMatching`
   - CSV: `CSVFormat`, `CSVRecordParser`
@@ -123,14 +148,15 @@ stored in your own iCloud account.
 
 ```
 InventoryV3/
-├── Models/                 InventoryItem, Room, Brand, ItemCategory, Owner, NameMatching
+├── Models/                 InventoryItem, ItemAttachment, Room, Brand, ItemCategory, Owner, NameMatching
 ├── Views/
-│   ├── Inventory/          Grid, cards, rows, filters, detail and edit views
+│   ├── Inventory/          Grid, cards, rows, filters, detail and edit views, attachments, scanning
 │   ├── Manage/             Rooms, Brands, Categories, Owners
 │   ├── Reports/            Inventory, warranty, statistics, completeness and damage claim reports
 │   ├── Printing/           Item data sheets and printing of receipts and photos
-│   ├── Export/             CSV import and export
+│   ├── Export/             CSV import and export, backup and restore
 │   ├── Settings/           Settings tab, ThemeManager, themes and appearance
+│   ├── AppLock/            Face ID / Touch ID lock
 │   ├── About/              About page (opened from Settings)
 │   └── Launch/             Animated splash screen
 ├── Helpers/                Images, thumbnail cache, reminders, storage, sample data, camera, symbol picker
@@ -157,23 +183,27 @@ The project uses SwiftLint with default rules. `swiftlint lint` should report no
 
 ```
 InventoryItem
- ├── name, price, serialNumber, purchaseDate, warranty (months), remark, dateAdded
+ ├── name, price (per piece), quantity, serialNumber, remark, dateAdded
+ ├── purchaseDate, warranty (months)
  ├── lentTo, lentDate, returnDate
  ├── disposalKind, disposalDate, salePrice
  ├── imageData (JPEG, max 800 px)
  ├── pdfData
+ ├── attachments → [ItemAttachment]  (cascade delete)
  ├── room       → Room
  ├── brand      → Brand
  ├── category   → ItemCategory
  └── owner      → Owner
 
-Room         — name, sfSymbol, photoData
-Brand        — name, sfSymbol
-ItemCategory — name, sfSymbol
-Owner        — name, imageData
+ItemAttachment — kind (photo or document), title, data, dateAdded, sortIndex
+Room           — name, sfSymbol, symbolColor, photoData
+Brand          — name, sfSymbol, symbolColor
+ItemCategory   — name, sfSymbol, symbolColor
+Owner          — name, imageData
 ```
 
-All relationships are optional and use `deleteRule: .nullify`, as CloudKit requires.
+All relationships are optional, as CloudKit requires. Rooms, brands, categories and owners use
+`deleteRule: .nullify`; attachments are deleted with their item.
 
 ## Privacy
 
