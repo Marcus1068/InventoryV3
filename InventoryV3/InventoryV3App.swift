@@ -65,6 +65,9 @@ struct InventoryV3App: App {
             #if targetEnvironment(macCatalyst)
             .managesMacWindowFrame()
             #endif
+            .task {
+                await SpotlightIndexer.shared.keepIndexed(container: sharedModelContainer)
+            }
         }
         #if targetEnvironment(macCatalyst)
         .defaultSize(width: 1280, height: 800)

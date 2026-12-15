@@ -34,6 +34,14 @@ account**, so it is available on all your devices signed in with the same Apple 
 - Data in iCloud is governed by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 - If you turn off iCloud for the app, your data stays on the device only.
 
+### Spotlight search
+
+So that you can find items with the system search, the app adds each item's name, photo, price,
+serial number and the names of its room, brand, category and owner to the Spotlight index of the
+device. This index stays on the device and is updated whenever the inventory changes; deleted
+items are removed from it. You can turn this off under Settings → Siri (iPhone and iPad) or
+System Settings → Spotlight (Mac).
+
 ### Settings stored on the device only
 
 These settings are kept in the app's local settings on each device and are not synced:

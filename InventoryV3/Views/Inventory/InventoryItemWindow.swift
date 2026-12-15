@@ -21,11 +21,14 @@
 import SwiftData
 import SwiftUI
 
-/// A window of its own for one item, opened by double-clicking it in the inventory table.
+/// One item on its own: in a window, opened by double-clicking it in the inventory, or in a
+/// sheet, opened from Spotlight on iPhone and iPad, which `onDone` closes.
 struct InventoryItemWindow: View {
     @Query private var matches: [InventoryItem]
+    private let onDone: (() -> Void)?
 
-    init(itemID: InventoryItem.ID?) {
+    init(itemID: InventoryItem.ID?, onDone: (() -> Void)? = nil) {
+        self.onDone = onDone
         // A restored window without an id matches nothing and shows the placeholder.
         let id = itemID ?? UUID()
         _matches = Query(filter: #Predicate<InventoryItem> { $0.id == id })
@@ -33,14 +36,23 @@ struct InventoryItemWindow: View {
 
     var body: some View {
         NavigationStack {
-            if let item = matches.first {
-                InventoryDetailView(item: item)
-            } else {
-                ContentUnavailableView(
-                    "Item Not Found",
-                    systemImage: "questionmark.square.dashed",
-                    description: Text("The item may have been deleted.")
-                )
+            Group {
+                if let item = matches.first {
+                    InventoryDetailView(item: item)
+                } else {
+                    ContentUnavailableView(
+                        "Item Not Found",
+                        systemImage: "questionmark.square.dashed",
+                        description: Text("The item may have been deleted.")
+                    )
+                }
+            }
+            .toolbar {
+                if let onDone {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done", action: onDone)
+                    }
+                }
             }
         }
     }

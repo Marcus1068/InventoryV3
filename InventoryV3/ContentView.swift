@@ -18,6 +18,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import CoreSpotlight
 import SwiftUI
 import SwiftData
 
@@ -26,6 +27,9 @@ import SwiftData
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var commands = WindowCommandCenter()
+    @Environment(\.openWindow) private var openWindow
+    /// The item picked in Spotlight, shown in a sheet on iPhone and iPad.
+    @State private var spotlightItemID: InventoryItem.ID?
 
     var body: some View {
         Group {
@@ -37,6 +41,29 @@ struct ContentView: View {
         }
         .environment(commands)
         .focusedSceneValue(\.windowCommands, commands)
+        .onContinueUserActivity(CSSearchableItemActionType, perform: openSpotlightResult)
+        .sheet(isPresented: isShowingSpotlightItem) {
+            InventoryItemWindow(itemID: spotlightItemID, onDone: { spotlightItemID = nil })
+        }
+    }
+
+    private var isShowingSpotlightItem: Binding<Bool> {
+        Binding(
+            get: { spotlightItemID != nil },
+            set: { if !$0 { spotlightItemID = nil } }
+        )
+    }
+
+    /// Opens the item picked in Spotlight: in a window of its own on the Mac, in a sheet
+    /// on iPhone and iPad.
+    private func openSpotlightResult(_ activity: NSUserActivity) {
+        guard let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
+              let itemID = SpotlightItemContent.itemID(from: identifier) else { return }
+        #if targetEnvironment(macCatalyst)
+        openWindow(value: itemID)
+        #else
+        spotlightItemID = itemID
+        #endif
     }
 }
 
