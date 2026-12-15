@@ -193,34 +193,40 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "square.grid.2x2",
-                            title: "Collection Cards",
+                            icon: "sidebar.left",
+                            title: "Sidebar and Table",
                             description: """
-                                Rooms, brands, categories and owners are shown as cards with a cover, the number of \
-                                items, their total value and a preview of the items.
+                                On iPad and Mac, a sidebar leads to rooms, collections and reports. Switch to a \
+                                sortable table, choose its columns and see the selected item in the inspector.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "rectangle.stack",
-                            title: "Detail Pages",
+                            icon: "menubar.rectangle",
+                            title: "Menus and Shortcuts",
                             description: """
-                                Tap a card to see all items assigned to it, together with their total value and how \
-                                many are under warranty.
+                                Menus and keyboard shortcuts for adding, finding and switching views. Open an item \
+                                in a window of its own.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "person.crop.circle",
-                            title: "Owner Monograms",
+                            icon: "hand.draw",
+                            title: "Drag to Rooms",
                             description: """
-                                Owners without a photo show their initials on a colored background.
+                                Drag an item onto a room in the sidebar to move it there.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "contextualmenu.and.cursorarrow",
-                            title: "Card Actions",
+                            icon: "magnifyingglass",
+                            title: "Spotlight Search",
                             description: """
-                                Touch and hold a card to edit or delete it. Items assigned to it stay in your \
-                                inventory.
+                                Find items from the system search by name, room, brand, owner or serial number.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "printer",
+                            title: "Print Reports",
+                            description: """
+                                Print the inventory report straight from its preview.
                                 """
                         )
                     ]

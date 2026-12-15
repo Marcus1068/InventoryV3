@@ -451,16 +451,6 @@
         }
       }
     },
-    "Card Actions": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kartenaktionen"
-          }
-        }
-      }
-    },
     "Catalog": {
       "localizations": {
         "de": {
@@ -517,16 +507,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zuordnung"
-          }
-        }
-      }
-    },
-    "Collection Cards": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sammlungskarten"
           }
         }
       }
@@ -631,16 +611,6 @@
         }
       }
     },
-    "Detail Pages": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detailseiten"
-          }
-        }
-      }
-    },
     "Details": {
       "localizations": {
         "de": {
@@ -667,6 +637,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fertig"
+          }
+        }
+      }
+    },
+    "Drag an item onto a room in the sidebar to move it there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehe einen Gegenstand auf einen Raum in der Seitenleiste, um ihn dorthin zu verschieben."
+          }
+        }
+      }
+    },
+    "Drag to Rooms": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Räume ziehen"
           }
         }
       }
@@ -857,6 +847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gegenstand suchen"
+          }
+        }
+      }
+    },
+    "Find items from the system search by name, room, brand, owner or serial number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finde Gegenstände in der Systemsuche nach Name, Raum, Marke, Besitzer oder Seriennummer."
           }
         }
       }
@@ -1151,6 +1151,26 @@
         }
       }
     },
+    "Menus and Shortcuts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüs und Tastenkürzel"
+          }
+        }
+      }
+    },
+    "Menus and keyboard shortcuts for adding, finding and switching views. Open an item in a window of its own.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüs und Tastenkürzel zum Hinzufügen, Suchen und Wechseln der Ansicht. Öffne einen Gegenstand in einem eigenen Fenster."
+          }
+        }
+      }
+    },
     "Missing required 'name' column in header.": {
       "localizations": {
         "de": {
@@ -1421,6 +1441,16 @@
         }
       }
     },
+    "On iPad and Mac, a sidebar leads to rooms, collections and reports. Switch to a sortable table, choose its columns and see the selected item in the inspector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf iPad und Mac führt eine Seitenleiste zu Räumen, Sammlungen und Berichten. Wechsle zu einer sortierbaren Tabelle, wähle ihre Spalten und sieh den ausgewählten Gegenstand im Inspektor."
+          }
+        }
+      }
+    },
     "Only 'name' is required. Omit columns you don't need. Dates use ISO 8601 format.": {
       "localizations": {
         "de": {
@@ -1461,32 +1491,12 @@
         }
       }
     },
-    "Owner Monograms": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Initialen für Besitzer"
-          }
-        }
-      }
-    },
     "Owners": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Besitzer"
-          }
-        }
-      }
-    },
-    "Owners without a photo show their initials on a colored background.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Besitzer ohne Foto zeigen ihre Initialen auf farbigem Hintergrund."
           }
         }
       }
@@ -1563,6 +1573,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preis"
+          }
+        }
+      }
+    },
+    "Print Reports": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichte drucken"
+          }
+        }
+      }
+    },
+    "Print the inventory report straight from its preview.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drucke den Inventarbericht direkt aus der Vorschau."
           }
         }
       }
@@ -1703,16 +1733,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Räume"
-          }
-        }
-      }
-    },
-    "Rooms, brands, categories and owners are shown as cards with a cover, the number of items, their total value and a preview of the items.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Räume, Marken, Kategorien und Besitzer erscheinen als Karten mit Titelbild, Anzahl der Gegenstände, deren Gesamtwert und einer Vorschau der Gegenstände."
           }
         }
       }
@@ -1877,6 +1897,26 @@
         }
       }
     },
+    "Sidebar and Table": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seitenleiste und Tabelle"
+          }
+        }
+      }
+    },
+    "Spotlight Search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight-Suche"
+          }
+        }
+      }
+    },
     "Standard": {
       "localizations": {
         "de": {
@@ -1977,16 +2017,6 @@
         }
       }
     },
-    "Tap a card to see all items assigned to it, together with their total value and how many are under warranty.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tippe auf eine Karte, um alle zugeordneten Gegenstände zu sehen, zusammen mit ihrem Gesamtwert und wie viele noch Garantie haben."
-          }
-        }
-      }
-    },
     "Tap to open PDF": {
       "localizations": {
         "de": {
@@ -2083,16 +2113,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gesamtwert"
-          }
-        }
-      }
-    },
-    "Touch and hold a card to edit or delete it. Items assigned to it stay in your inventory.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Halte eine Karte gedrückt, um sie zu bearbeiten oder zu löschen. Zugeordnete Gegenstände bleiben in deinem Inventar."
           }
         }
       }

@@ -27,6 +27,17 @@ stored in your own iCloud account.
 - **Fast scrolling.** Photos are downsampled once in the background and kept in a memory-bounded
   thumbnail cache.
 
+### iPad and Mac
+- **Sidebar.** Rooms, collections and reports in a sidebar, with item counts per room.
+- **Table and inspector.** A sortable table as an alternative to the cards. Choose its columns under
+  View > Columns, and see the selected item in an inspector next to it.
+- **Menus and keyboard shortcuts.** Add, edit, duplicate and find items, import and export CSV,
+  switch views, show the inspector and open the report from the menu bar or the keyboard.
+- **Windows.** Open any item in a window of its own; on the Mac, double-click it. Settings and About
+  open in windows of their own on the Mac, and each window remembers its size and position.
+- **Drag and drop.** Drag an item onto a room in the sidebar to move it there.
+- **Status bar.** On the Mac, the item count and total value are shown at the bottom of the window.
+
 ### Organize
 - **Manage.** Create, rename and delete rooms (with photos), brands, categories and owners. Names are
   checked for duplicates, ignoring case and surrounding spaces.
@@ -34,7 +45,7 @@ stored in your own iCloud account.
 
 ### Reports and data exchange
 - **PDF report.** A printable A4 inventory report with photos, prices, warranty status, and your name
-  and address.
+  and address. Share it or print it directly.
 - **CSV export and import.** Round-trips all fields, including multi-line remarks, and matches existing
   rooms, brands, categories and owners case-insensitively.
 
@@ -49,6 +60,7 @@ stored in your own iCloud account.
 
 ### Platform
 - **iCloud sync.** CloudKit keeps all devices up to date.
+- **Spotlight.** Items can be found from the system search and open in the app.
 - **Adaptive layout.** Built for iPhone, iPad, Mac (Catalyst), resizable windows and foldable
   iPhones. Column count follows the available width.
 - **Accessibility.** Full Dynamic Type support. At accessibility text sizes cards become full-width
