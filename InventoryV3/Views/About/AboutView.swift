@@ -193,39 +193,56 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "printer",
-                            title: "Print Data Sheets",
+                            icon: "square.stack.3d.up",
+                            title: "Quantity",
                             description: """
-                                Print one page with an item's photo and every detail, followed by its receipt \
-                                if you like.
+                                Store several identical pieces as one item. The price is per piece, totals count \
+                                them all.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "doc.richtext",
-                            title: "Print Receipts and Photos",
+                            icon: "photo.on.rectangle.angled",
+                            title: "More Photos & Documents",
                             description: """
-                                Print a stored receipt or an item's photo straight from the item.
+                                Add any number of photos and PDFs to an item – type plates, invoices, manuals.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "doc.plaintext",
-                            title: "Your Paper Size",
+                            icon: "text.viewfinder",
+                            title: "Scan Serial Numbers",
                             description: """
-                                Reports and data sheets print on A4 or US Letter, depending on your region.
+                                Point the camera at the type plate and tap the serial number to fill it in.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "macwindow",
-                            title: "Resizable Windows",
+                            icon: "magnifyingglass",
+                            title: "Search Everything",
                             description: """
-                                On the Mac, windows can be resized freely, and the sidebar keeps its width.
+                                Search finds items by serial number, remarks, brand, category, room and owner too.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "questionmark.bubble",
-                            title: "Help & Support",
+                            icon: "externaldrive.badge.checkmark",
+                            title: "Full Backup",
                             description: """
-                                Answers to common questions in English and German, one tap away under Help.
+                                Save everything, including photos and documents, to one file and restore it when \
+                                needed.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "faceid",
+                            title: "App Lock",
+                            description: """
+                                Keep your inventory private with Face ID, Touch ID or your passcode. Turn it on in \
+                                Settings.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "paintpalette",
+                            title: "More Symbols and Colours",
+                            description: """
+                                Hundreds of symbols in groups, with search, and a colour of your choice for rooms, \
+                                brands and categories.
                                 """
                         )
                     ]

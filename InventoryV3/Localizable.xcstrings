@@ -359,6 +359,16 @@
         }
       }
     },
+    "Add any number of photos and PDFs to an item – type plates, invoices, manuals.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge einem Gegenstand beliebig viele Fotos und PDFs hinzu – Typenschilder, Rechnungen, Anleitungen."
+          }
+        }
+      }
+    },
     "Added": {
       "localizations": {
         "de": {
@@ -555,16 +565,6 @@
         }
       }
     },
-    "Answers to common questions in English and German, one tap away under Help.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antworten auf häufige Fragen auf Deutsch und Englisch, mit einem Tipp unter Hilfe erreichbar."
-          }
-        }
-      }
-    },
     "Answers to common questions, and how to report a problem.": {
       "localizations": {
         "de": {
@@ -591,6 +591,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apache-Lizenz 2.0"
+          }
+        }
+      }
+    },
+    "App Lock": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Sperre"
           }
         }
       }
@@ -1475,6 +1485,16 @@
         }
       }
     },
+    "Full Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komplette Sicherung"
+          }
+        }
+      }
+    },
     "Furniture & Lighting": {
       "localizations": {
         "de": {
@@ -1651,6 +1671,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verbirgt dein Inventar, bis du es entsperrst – beim Start der App und nachdem sie im Hintergrund war."
+          }
+        }
+      }
+    },
+    "Hundreds of symbols in groups, with search, and a colour of your choice for rooms, brands and categories.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hunderte Symbole in Gruppen, mit Suche, und eine Farbe deiner Wahl für Räume, Marken und Kategorien."
           }
         }
       }
@@ -1935,6 +1965,16 @@
         }
       }
     },
+    "Keep your inventory private with Face ID, Touch ID or your passcode. Turn it on in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schütze dein Inventar mit Face ID, Touch ID oder deinem Code. Einschalten kannst du sie in den Einstellungen."
+          }
+        }
+      }
+    },
     "Kitchen & Household": {
       "localizations": {
         "de": {
@@ -2111,6 +2151,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weitere Fotos & Dokumente"
+          }
+        }
+      }
+    },
+    "More Symbols and Colours": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Symbole und Farben"
           }
         }
       }
@@ -2455,16 +2505,6 @@
         }
       }
     },
-    "On the Mac, windows can be resized freely, and the sidebar keeps its width.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auf dem Mac lassen sich Fenster frei in der Größe ändern, und die Seitenleiste behält ihre Breite."
-          }
-        }
-      }
-    },
     "One file with every item, photo, receipt and attachment, and all rooms, brands, categories and owners. Keep it somewhere safe, apart from iCloud.": {
       "localizations": {
         "de": {
@@ -2721,6 +2761,16 @@
         }
       }
     },
+    "Point the camera at the type plate and tap the serial number to fill it in.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richte die Kamera auf das Typenschild und tippe auf die Seriennummer, um sie zu übernehmen."
+          }
+        }
+      }
+    },
     "Point the camera at the type plate, then tap the serial number.": {
       "localizations": {
         "de": {
@@ -2751,52 +2801,12 @@
         }
       }
     },
-    "Print Data Sheets": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenblätter drucken"
-          }
-        }
-      }
-    },
     "Print Data Sheet…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Datenblatt drucken …"
-          }
-        }
-      }
-    },
-    "Print Receipts and Photos": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Belege und Fotos drucken"
-          }
-        }
-      }
-    },
-    "Print a stored receipt or an item's photo straight from the item.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Den gespeicherten Beleg oder das Foto direkt beim Gegenstand drucken."
-          }
-        }
-      }
-    },
-    "Print one page with an item's photo and every detail, followed by its receipt if you like.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine Seite mit Foto und allen Angaben eines Gegenstands drucken, auf Wunsch gefolgt vom Beleg."
           }
         }
       }
@@ -3061,32 +3071,12 @@
         }
       }
     },
-    "Reports and data sheets print on A4 or US Letter, depending on your region.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berichte und Datenblätter werden je nach Region auf A4 oder US Letter gedruckt."
-          }
-        }
-      }
-    },
     "Require %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ verlangen"
-          }
-        }
-      }
-    },
-    "Resizable Windows": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veränderbare Fenster"
           }
         }
       }
@@ -3221,6 +3211,16 @@
         }
       }
     },
+    "Save everything, including photos and documents, to one file and restore it when needed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere alles, auch Fotos und Dokumente, in einer Datei und stelle es bei Bedarf wieder her."
+          }
+        }
+      }
+    },
     "Saved %@.": {
       "localizations": {
         "de": {
@@ -3251,12 +3251,42 @@
         }
       }
     },
+    "Scan Serial Numbers": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seriennummern scannen"
+          }
+        }
+      }
+    },
+    "Search Everything": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles durchsuchen"
+          }
+        }
+      }
+    },
     "Search Symbols": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Symbole suchen"
+          }
+        }
+      }
+    },
+    "Search finds items by serial number, remarks, brand, category, room and owner too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Suche findet Gegenstände auch über Seriennummer, Bemerkungen, Marke, Kategorie, Raum und Besitzer."
           }
         }
       }
@@ -3487,6 +3517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speicher"
+          }
+        }
+      }
+    },
+    "Store several identical pieces as one item. The price is per piece, totals count them all.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfasse mehrere gleiche Stücke als einen Gegenstand. Der Preis gilt pro Stück, die Summen zählen alle."
           }
         }
       }
@@ -4169,16 +4209,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du kannst am Rückgabetag erinnert werden. Schalte die Erinnerungen in den Einstellungen ein."
-          }
-        }
-      }
-    },
-    "Your Paper Size": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Papierformat"
           }
         }
       }
