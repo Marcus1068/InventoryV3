@@ -18,60 +18,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
+/// Categories in Manage, as cards with their items. See `ManagedCollectionList`.
 struct CategoriesListView: View {
     @Query(sort: \ItemCategory.name) private var categories: [ItemCategory]
-    @Environment(\.modelContext) private var modelContext
-
-    @State private var showingAddCategory = false
-    @State private var editingCategory: ItemCategory?
 
     var body: some View {
-        List {
-            ForEach(categories) { category in
-                Button {
-                    editingCategory = category
-                } label: {
-                    Label(category.name, systemImage: category.sfSymbol)
-                }
-                .buttonStyle(.plain)
-            }
-            .onDelete { indexSet in
-                for index in indexSet {
-                    modelContext.delete(categories[index])
-                }
-            }
-        }
-        .navigationTitle("Categories")
-        .themedBackground()
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                EditButton()
-            }
-            ToolbarItem(placement: .primaryAction) {
-                Button("Add Category", systemImage: "plus") {
-                    showingAddCategory = true
-                }
-            }
-        }
-        .sheet(isPresented: $showingAddCategory) {
-            AddEditCategoryView(category: nil)
-        }
-        .sheet(item: $editingCategory) { category in
+        ManagedCollectionList(
+            models: categories,
+            title: "Categories",
+            addTitle: "Add Category",
+            emptyTitle: "No Categories",
+            emptySymbol: "square.grid.2x2",
+            emptyDescription: "Tap + to add a category."
+        ) { category in
             AddEditCategoryView(category: category)
-        }
-        .overlay {
-            if categories.isEmpty {
-                ContentUnavailableView("No Categories", systemImage: "square.grid.2x2",
-                    description: Text("Tap + to add a category."))
-            }
         }
     }
 }
 
 #Preview {
-    CategoriesListView()
-        .modelContainer(for: [InventoryItem.self, Room.self, Brand.self, ItemCategory.self, Owner.self], inMemory: true)
+    NavigationStack {
+        CategoriesListView()
+    }
+    .modelContainer(.previewWithSampleData)
 }

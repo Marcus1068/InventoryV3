@@ -18,60 +18,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
+/// Brands in Manage, as cards with their items. See `ManagedCollectionList`.
 struct BrandsListView: View {
     @Query(sort: \Brand.name) private var brands: [Brand]
-    @Environment(\.modelContext) private var modelContext
-
-    @State private var showingAddBrand = false
-    @State private var editingBrand: Brand?
 
     var body: some View {
-        List {
-            ForEach(brands) { brand in
-                Button {
-                    editingBrand = brand
-                } label: {
-                    Label(brand.name, systemImage: brand.sfSymbol)
-                }
-                .buttonStyle(.plain)
-            }
-            .onDelete { indexSet in
-                for index in indexSet {
-                    modelContext.delete(brands[index])
-                }
-            }
-        }
-        .navigationTitle("Brands")
-        .themedBackground()
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                EditButton()
-            }
-            ToolbarItem(placement: .primaryAction) {
-                Button("Add Brand", systemImage: "plus") {
-                    showingAddBrand = true
-                }
-            }
-        }
-        .sheet(isPresented: $showingAddBrand) {
-            AddEditBrandView(brand: nil)
-        }
-        .sheet(item: $editingBrand) { brand in
+        ManagedCollectionList(
+            models: brands,
+            title: "Brands",
+            addTitle: "Add Brand",
+            emptyTitle: "No Brands",
+            emptySymbol: "tag",
+            emptyDescription: "Tap + to add a brand."
+        ) { brand in
             AddEditBrandView(brand: brand)
-        }
-        .overlay {
-            if brands.isEmpty {
-                ContentUnavailableView("No Brands", systemImage: "tag",
-                    description: Text("Tap + to add a brand."))
-            }
         }
     }
 }
 
 #Preview {
-    BrandsListView()
-        .modelContainer(for: [InventoryItem.self, Room.self, Brand.self, ItemCategory.self, Owner.self], inMemory: true)
+    NavigationStack {
+        BrandsListView()
+    }
+    .modelContainer(.previewWithSampleData)
 }

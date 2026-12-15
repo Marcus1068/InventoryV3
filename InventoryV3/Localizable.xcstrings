@@ -545,6 +545,16 @@
         }
       }
     },
+    "Delete %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ löschen?"
+          }
+        }
+      }
+    },
     "Delete All Data": {
       "localizations": {
         "de": {
@@ -885,12 +895,42 @@
         }
       }
     },
+    "Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände"
+          }
+        }
+      }
+    },
     "Items are shown as cards with their photo, brand, category and price. Badges mark active warranties and attached documents.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Gegenstände erscheinen als Karten mit Foto, Marke, Kategorie und Preis. Symbole kennzeichnen laufende Garantien und angehängte Dokumente."
+          }
+        }
+      }
+    },
+    "Items assigned to it stay in your inventory.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugeordnete Gegenstände bleiben in deinem Inventar."
+          }
+        }
+      }
+    },
+    "Items you assign here appear on this page.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände, die du hier zuordnest, erscheinen auf dieser Seite."
           }
         }
       }
@@ -1737,6 +1777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dadurch werden alle Gegenstände, Räume, Marken, Kategorien und Besitzer endgültig gelöscht. Das kann nicht widerrufen werden."
+          }
+        }
+      }
+    },
+    "Total value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtwert"
           }
         }
       }

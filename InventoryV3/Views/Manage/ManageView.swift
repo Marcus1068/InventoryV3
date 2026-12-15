@@ -48,18 +48,12 @@ struct ManageView: View {
             .navigationTitle("Manage")
             .themedBackground()
         } detail: {
-            switch selectedDestination {
-            case .rooms:
-                RoomsListView()
-            case .brands:
-                BrandsListView()
-            case .categories:
-                CategoriesListView()
-            case .owners:
-                OwnersListView()
-            case nil:
-                ContentUnavailableView("Select a Category", systemImage: "folder")
+            // A stack of its own, so a card can push its detail page. The id starts a fresh
+            // stack when another list is picked in the sidebar.
+            NavigationStack {
+                ManageDetail(destination: selectedDestination)
             }
+            .id(selectedDestination)
         }
     }
 }

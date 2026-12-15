@@ -37,33 +37,3 @@ struct InventoryItemThumbnail: View {
         }
     }
 }
-
-/// Shows a photo from `ThumbnailCache`: immediately when cached, otherwise a neutral fill
-/// while it is decoded in the background.
-private struct CachedPhoto: View {
-    let data: Data
-
-    @State private var loaded: (key: String, image: UIImage)?
-
-    var body: some View {
-        let key = ImageFingerprint.key(for: data)
-        let image = ThumbnailCache.shared.cachedThumbnail(forKey: key)
-            ?? (loaded?.key == key ? loaded?.image : nil)
-        Group {
-            if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Rectangle()
-                    .fill(.quaternary)
-            }
-        }
-        .accessibilityHidden(true)
-        .task(id: key) {
-            guard ThumbnailCache.shared.cachedThumbnail(forKey: key) == nil,
-                  let image = await ThumbnailCache.shared.thumbnail(for: data, key: key) else { return }
-            loaded = (key, image)
-        }
-    }
-}
