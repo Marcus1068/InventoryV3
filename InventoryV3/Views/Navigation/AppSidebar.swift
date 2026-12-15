@@ -40,6 +40,10 @@ struct AppSidebar: View {
                         Text(verbatim: room.name)
                     } icon: {
                         Image(systemName: room.sfSymbol)
+                            .foregroundStyle(
+                                SymbolColor.color(named: room.symbolColor).map { AnyShapeStyle($0) }
+                                    ?? AnyShapeStyle(.tint)
+                            )
                     }
                     .badge(room.items?.inStock.count ?? 0)
                     .tag(SidebarDestination.room(room.persistentModelID))

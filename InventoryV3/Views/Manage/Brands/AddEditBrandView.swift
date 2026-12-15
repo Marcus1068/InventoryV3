@@ -30,6 +30,7 @@ struct AddEditBrandView: View {
 
     @State private var name: String
     @State private var sfSymbol: String
+    @State private var symbolColor: String?
 
     @Query(sort: \Brand.name) private var existingBrands: [Brand]
 
@@ -46,6 +47,7 @@ struct AddEditBrandView: View {
         self.onCreated = onCreated
         _name = State(initialValue: brand?.name ?? "")
         _sfSymbol = State(initialValue: brand?.sfSymbol ?? "tag")
+        _symbolColor = State(initialValue: brand?.symbolColor)
     }
 
     var body: some View {
@@ -59,13 +61,16 @@ struct AddEditBrandView: View {
                             .foregroundStyle(.red)
                     }
                     NavigationLink {
-                        SFSymbolPicker(selection: $sfSymbol)
+                        SFSymbolPicker(selection: $sfSymbol, color: $symbolColor, context: .brand)
                     } label: {
                         HStack {
                             Text("Symbol")
                             Spacer()
                             Image(systemName: sfSymbol)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(
+                                    SymbolColor.color(named: symbolColor).map { AnyShapeStyle($0) }
+                                        ?? AnyShapeStyle(.secondary)
+                                )
                         }
                     }
                 }
@@ -89,10 +94,12 @@ struct AddEditBrandView: View {
         if let brand {
             brand.name = NameMatching.cleaned(name)
             brand.sfSymbol = sfSymbol
+            brand.symbolColor = symbolColor
         } else {
             let newBrand = Brand()
             newBrand.name = NameMatching.cleaned(name)
             newBrand.sfSymbol = sfSymbol
+            newBrand.symbolColor = symbolColor
             modelContext.insert(newBrand)
             onCreated?(newBrand)
         }

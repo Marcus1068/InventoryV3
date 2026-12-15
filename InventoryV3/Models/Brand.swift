@@ -25,6 +25,8 @@ import SwiftData
 final class Brand {
     var name: String = ""
     var sfSymbol: String = "tag"
+    /// The colour of the symbol, a `SymbolColor` raw value; `nil` picks one from the name. Added in 1.6.
+    var symbolColor: String?
 
     @Relationship(deleteRule: .nullify) var items: [InventoryItem]?
 

@@ -32,7 +32,10 @@ struct InventoryItemThumbnail: View {
             let presentation = InventoryItemPresentation(item: item)
             InventoryItemPlaceholder(
                 symbolName: presentation.placeholderSymbol,
-                color: PlaceholderPalette.color(for: presentation.placeholderColorKey)
+                color: PlaceholderPalette.color(
+                    for: presentation.placeholderColorKey,
+                    chosen: presentation.placeholderColorName
+                )
             )
         }
     }

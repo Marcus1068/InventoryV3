@@ -27,11 +27,13 @@ import SwiftUI
 struct SymbolValue: View {
     let name: String
     let systemImage: String
+    /// The colour chosen for the symbol; `nil` uses the tint.
+    var color: Color?
 
     var body: some View {
         HStack {
             Image(systemName: systemImage)
-                .foregroundStyle(.tint)
+                .foregroundStyle(color.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.tint))
                 .accessibilityHidden(true)
             Text(verbatim: name)
         }

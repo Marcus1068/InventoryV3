@@ -31,11 +31,14 @@ protocol ManagedCollection: NamedModel {
     var coverImageData: Data? { get }
     /// Letters drawn on the cover instead of the symbol, for models named after people.
     var coverMonogram: String? { get }
+    /// The colour chosen for the symbol, a `SymbolColor` raw value; `nil` for the automatic colour.
+    var symbolColor: String? { get }
 }
 
 extension ManagedCollection {
     var coverImageData: Data? { nil }
     var coverMonogram: String? { nil }
+    var symbolColor: String? { nil }
 }
 
 extension Room: ManagedCollection {

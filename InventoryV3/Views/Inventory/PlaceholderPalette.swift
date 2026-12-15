@@ -41,4 +41,9 @@ enum PlaceholderPalette {
     static func color(for key: String) -> Color {
         index(for: key).map { colors[$0] } ?? .gray
     }
+
+    /// The colour the user chose (a `SymbolColor` raw value), otherwise the one for `key`.
+    static func color(for key: String, chosen: String?) -> Color {
+        SymbolColor.color(named: chosen) ?? color(for: key)
+    }
 }

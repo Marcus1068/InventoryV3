@@ -90,6 +90,7 @@ struct InventoryItemPresentationTests {
         let item = makeItem()
         #expect(InventoryItemPresentation(item: item).placeholderSymbol == "shippingbox")
         #expect(InventoryItemPresentation(item: item).placeholderColorKey.isEmpty)
+        #expect(InventoryItemPresentation(item: item).placeholderColorName == nil)
 
         let category = ItemCategory()
         category.name = "Tools"
@@ -97,6 +98,9 @@ struct InventoryItemPresentationTests {
         item.category = category
         #expect(InventoryItemPresentation(item: item).placeholderSymbol == "hammer")
         #expect(InventoryItemPresentation(item: item).placeholderColorKey == "Tools")
+        #expect(InventoryItemPresentation(item: item).placeholderColorName == nil)
+        category.symbolColor = SymbolColor.mint.rawValue
+        #expect(InventoryItemPresentation(item: item).placeholderColorName == "mint")
     }
 
     @Test("The accessibility label reads all visible information in one sentence")

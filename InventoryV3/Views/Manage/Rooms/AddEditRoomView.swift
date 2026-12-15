@@ -31,6 +31,7 @@ struct AddEditRoomView: View {
 
     @State private var name: String
     @State private var sfSymbol: String
+    @State private var symbolColor: String?
     @State private var photoData: Data?
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var showingCamera = false
@@ -50,6 +51,7 @@ struct AddEditRoomView: View {
         self.onCreated = onCreated
         _name = State(initialValue: room?.name ?? "")
         _sfSymbol = State(initialValue: room?.sfSymbol ?? "house")
+        _symbolColor = State(initialValue: room?.symbolColor)
         _photoData = State(initialValue: room?.photoData)
     }
 
@@ -64,13 +66,16 @@ struct AddEditRoomView: View {
                             .foregroundStyle(.red)
                     }
                     NavigationLink {
-                        SFSymbolPicker(selection: $sfSymbol)
+                        SFSymbolPicker(selection: $sfSymbol, color: $symbolColor, context: .room)
                     } label: {
                         HStack {
                             Text("Symbol")
                             Spacer()
                             Image(systemName: sfSymbol)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(
+                                    SymbolColor.color(named: symbolColor).map { AnyShapeStyle($0) }
+                                        ?? AnyShapeStyle(.secondary)
+                                )
                         }
                     }
                 }
@@ -132,11 +137,13 @@ struct AddEditRoomView: View {
         if let room {
             room.name = NameMatching.cleaned(name)
             room.sfSymbol = sfSymbol
+            room.symbolColor = symbolColor
             room.photoData = photoData
         } else {
             let newRoom = Room()
             newRoom.name = NameMatching.cleaned(name)
             newRoom.sfSymbol = sfSymbol
+            newRoom.symbolColor = symbolColor
             newRoom.photoData = photoData
             modelContext.insert(newRoom)
             onCreated?(newRoom)

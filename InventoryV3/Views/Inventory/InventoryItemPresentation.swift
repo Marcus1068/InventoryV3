@@ -42,6 +42,8 @@ struct InventoryItemPresentation {
     let placeholderSymbol: String
     /// Key that picks the placeholder colour (the category name).
     let placeholderColorKey: String
+    /// The colour chosen for the category, which wins over the one from the key.
+    let placeholderColorName: String?
 
     static var currencyCode: String { Locale.current.currency?.identifier ?? "USD" }
 
@@ -60,6 +62,7 @@ struct InventoryItemPresentation {
         disposal = item.disposal
         placeholderSymbol = item.category?.sfSymbol ?? "shippingbox"
         placeholderColorKey = item.category?.name ?? ""
+        placeholderColorName = item.category?.symbolColor
     }
 
     /// Whether the warranty is still running at `date`.

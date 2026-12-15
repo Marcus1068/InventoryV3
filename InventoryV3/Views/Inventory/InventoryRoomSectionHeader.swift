@@ -77,7 +77,9 @@ private struct RoomHeaderIcon: View {
                 .accessibilityHidden(true)
         } else {
             Image(systemName: room?.sfSymbol ?? "house")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(
+                    SymbolColor.color(named: room?.symbolColor).map { AnyShapeStyle($0) } ?? AnyShapeStyle(.secondary)
+                )
                 .accessibilityHidden(true)
         }
     }

@@ -19,6 +19,7 @@
 // limitations under the License.
 
 import Testing
+import SwiftUI
 @testable import InventoryV3
 
 @Suite("Placeholder palette")
@@ -44,5 +45,25 @@ struct PlaceholderPaletteTests {
         let indices = SampleDataCatalog.categories.compactMap { PlaceholderPalette.index(for: $0.name) }
         #expect(indices.count == SampleDataCatalog.categories.count)
         #expect(Set(indices).count >= SampleDataCatalog.categories.count - 1)
+    }
+
+    @Test("A chosen colour wins over the one from the name; unknown or missing names fall back")
+    func chosenColor() {
+        #expect(PlaceholderPalette.color(for: "Electronics", chosen: "teal") == .teal)
+        let automatic = PlaceholderPalette.color(for: "Electronics")
+        #expect(PlaceholderPalette.color(for: "Electronics", chosen: nil) == automatic)
+        #expect(PlaceholderPalette.color(for: "Electronics", chosen: "plaid") == automatic)
+        #expect(PlaceholderPalette.color(for: "", chosen: "red") == .red)
+    }
+
+    @Test("Stored colour names stay the same, because they are saved and synced")
+    func storedNames() {
+        #expect(SymbolColor.allCases.map(\.rawValue) == [
+            "red", "orange", "yellow", "green", "mint", "teal", "cyan",
+            "blue", "indigo", "purple", "pink", "brown", "gray"
+        ])
+        for color in SymbolColor.allCases {
+            #expect(SymbolColor.color(named: color.rawValue) == color.color)
+        }
     }
 }

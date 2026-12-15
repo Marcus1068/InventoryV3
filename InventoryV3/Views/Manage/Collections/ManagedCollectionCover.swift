@@ -27,7 +27,7 @@ struct ManagedCollectionCover<Model: ManagedCollection>: View {
     let model: Model
 
     var body: some View {
-        let color = PlaceholderPalette.color(for: model.name)
+        let color = PlaceholderPalette.color(for: model.name, chosen: model.symbolColor)
         if let data = model.coverImageData {
             CachedPhoto(data: data)
         } else if let monogram = model.coverMonogram {

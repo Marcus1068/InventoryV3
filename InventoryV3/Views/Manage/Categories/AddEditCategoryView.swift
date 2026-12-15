@@ -30,6 +30,7 @@ struct AddEditCategoryView: View {
 
     @State private var name: String
     @State private var sfSymbol: String
+    @State private var symbolColor: String?
 
     @Query(sort: \ItemCategory.name) private var existingCategories: [ItemCategory]
 
@@ -46,6 +47,7 @@ struct AddEditCategoryView: View {
         self.onCreated = onCreated
         _name = State(initialValue: category?.name ?? "")
         _sfSymbol = State(initialValue: category?.sfSymbol ?? "square.grid.2x2")
+        _symbolColor = State(initialValue: category?.symbolColor)
     }
 
     var body: some View {
@@ -59,13 +61,16 @@ struct AddEditCategoryView: View {
                             .foregroundStyle(.red)
                     }
                     NavigationLink {
-                        SFSymbolPicker(selection: $sfSymbol)
+                        SFSymbolPicker(selection: $sfSymbol, color: $symbolColor, context: .category)
                     } label: {
                         HStack {
                             Text("Symbol")
                             Spacer()
                             Image(systemName: sfSymbol)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(
+                                    SymbolColor.color(named: symbolColor).map { AnyShapeStyle($0) }
+                                        ?? AnyShapeStyle(.secondary)
+                                )
                         }
                     }
                 }
@@ -89,10 +94,12 @@ struct AddEditCategoryView: View {
         if let category {
             category.name = NameMatching.cleaned(name)
             category.sfSymbol = sfSymbol
+            category.symbolColor = symbolColor
         } else {
             let newCategory = ItemCategory()
             newCategory.name = NameMatching.cleaned(name)
             newCategory.sfSymbol = sfSymbol
+            newCategory.symbolColor = symbolColor
             modelContext.insert(newCategory)
             onCreated?(newCategory)
         }
