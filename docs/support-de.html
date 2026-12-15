@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Inventory App</title>
+  <link rel="alternate" hreflang="en" href="support.html">
+  <meta name="description" content="Hilfe zur Inventory App: Antworten auf häufige Fragen und wie du ein Problem meldest.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="images/app-icon.png">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5f5f66;
+      --accent: #0066cc;
+      --on-accent: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --accent: #4da3ff;
+        --on-accent: #000000;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; gap: 1rem; }
+    nav .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    nav .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; font-size: 0.9rem; }
+    nav ul a { color: var(--muted); text-decoration: none; }
+    nav ul a:hover, nav ul a:focus-visible { color: var(--text); }
+    @media (max-width: 600px) { nav ul li.optional { display: none; } }
+
+    /* Hero */
+    .hero { text-align: center; padding: 5rem 0 3rem; }
+    .hero img.icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: var(--shadow); }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 1.5rem 0 0.75rem; }
+    .hero p.lead { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--muted); max-width: 40rem; margin: 0 auto 2rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .button {
+      display: inline-block; padding: 0.8rem 1.4rem; border-radius: 999px;
+      font-weight: 600; text-decoration: none; border: 1px solid transparent;
+    }
+    .button.primary { background: var(--accent); color: var(--on-accent); }
+    .button.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .platforms { margin-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.015em; text-align: center; margin: 0 0 0.5rem; }
+    section p.sub { text-align: center; color: var(--muted); max-width: 40rem; margin: 0 auto 2.5rem; font-size: 1.1rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .card .emoji { font-size: 1.8rem; line-height: 1; }
+    .card h3 { margin: 0.75rem 0 0.35rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+
+    /* Support */
+    .hero.small { padding: 4rem 0 1rem; }
+    .faq { max-width: 46rem; margin: 0 auto; display: grid; gap: 0.75rem; }
+    .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.25rem; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .faq details p, .faq details ul { color: var(--muted); margin: 0.75rem 0 0; }
+    .faq details ul { padding-left: 1.25rem; }
+    .contact { max-width: 46rem; margin: 0 auto; }
+    .contact ul { color: var(--muted); padding-left: 1.25rem; }
+    .note { color: var(--muted); font-size: 0.9rem; }
+    table { border-collapse: collapse; margin: 0 auto; }
+    th, td { text-align: left; padding: 0.5rem 1.25rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.85rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/app-icon.png" alt="">Inventory App</a>
+      <ul>
+        <li><a href="#faq">Fragen</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li class="optional"><a href="index.html#privacy">Datenschutz</a></li>
+        <li><a href="support.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero small wrap">
+      <img class="icon" src="images/app-icon.png" alt="Symbol der Inventory App">
+      <h1>Wie können wir helfen?</h1>
+      <p class="lead">Antworten auf häufige Fragen zur Inventory App, und wie du ein Problem meldest oder eine Idee vorschlägst.</p>
+      <div class="buttons">
+        <a class="button primary" href="https://github.com/Marcus1068/InventoryV3/issues/new">Problem melden</a>
+        <a class="button secondary" href="#faq">Häufige Fragen</a>
+      </div>
+    </header>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Häufige Fragen</h2>
+        <p class="sub">Auf dem iPad und dem Mac findest du die unten genannten Tabs in der Seitenleiste.</p>
+        <div class="faq">
+          <details>
+            <summary>Meine Gegenstände erscheinen nicht auf meinen anderen Geräten.</summary>
+            <p>Die Inventory App synchronisiert über deine private iCloud-Datenbank. Prüfe, ob</p>
+            <ul>
+              <li>alle Geräte mit demselben Apple Account angemeldet sind,</li>
+              <li>iCloud auf jedem Gerät in den iCloud-Einstellungen für die Inventory App eingeschaltet ist,</li>
+              <li>die Geräte online sind und noch iCloud-Speicher frei haben.</li>
+            </ul>
+            <p>Änderungen kommen meist innerhalb einer Minute an. Große Fotos und Belege können länger dauern.</p>
+          </details>
+          <details>
+            <summary>Wie sichere ich mein Inventar oder ziehe es um?</summary>
+            <p>Dein Inventar liegt in iCloud. Ein neues Gerät mit demselben Apple Account bekommt es also automatisch. Für eine eigene Kopie öffne den Tab <strong>Export</strong> und exportiere eine CSV-Datei. Du kannst sie in jeder Tabellenkalkulation öffnen und später wieder importieren. Die CSV-Datei enthält alle Angaben deiner Gegenstände, aber nicht ihre Fotos und Belege.</p>
+          </details>
+          <details>
+            <summary>Wie drucke ich einen Gegenstand, seinen Beleg oder sein Foto?</summary>
+            <p>Öffne den Gegenstand und tippe auf <strong>Drucken</strong>, oder halte einen Gegenstand gedrückt (auf dem Mac: Rechtsklick) und wähle <strong>Drucken</strong>. Du kannst ein Datenblatt mit Foto und allen Angaben drucken, das Datenblatt mit dem Beleg dahinter, oder nur den Beleg bzw. das Foto. Auf dem Mac druckt ⌘P das Datenblatt des ausgewählten Gegenstands.</p>
+          </details>
+          <details>
+            <summary>Wie erstelle ich einen Bericht für meine Versicherung?</summary>
+            <p>Öffne den Tab <strong>Berichte</strong>. Der Inventarbericht listet deine Gegenstände mit Fotos und Preisen auf. Die Schadensmeldung beschreibt einen Schaden und fügt die betroffenen Gegenstände mit ihren Belegen hinzu. Jeden Bericht kannst du drucken oder als PDF teilen. Deinen Namen und deine Adresse für die Berichte sowie deine Versicherungssumme trägst du in den <strong>Einstellungen</strong> unter Profil ein.</p>
+          </details>
+          <details>
+            <summary>Warum werden meine Berichte auf A4 oder auf US Letter gedruckt?</summary>
+            <p>Berichte und Datenblätter verwenden das Papierformat der Region, auf die dein Gerät eingestellt ist: US Letter in den USA, Kanada und anderen Letter-Ländern, sonst A4.</p>
+          </details>
+          <details>
+            <summary>Ich bekomme keine Garantie- oder Rückgabe-Erinnerungen.</summary>
+            <p>Schalte die Erinnerungen in den <strong>Einstellungen</strong> unter Erinnerungen ein und erlaube Mitteilungen für die Inventory App, wenn du gefragt wirst. Hast du das vorher abgelehnt, zeigt die App einen Knopf, der dich zu den Systemeinstellungen bringt. Eine Garantie-Erinnerung braucht eine Garantiedauer; die Garantie zählt ab dem Kaufdatum oder ab dem Tag, an dem du den Gegenstand angelegt hast. Eine Rückgabe-Erinnerung braucht ein Rückgabedatum.</p>
+          </details>
+          <details>
+            <summary>Die App belegt viel iCloud-Speicher.</summary>
+            <p>Wähle in den <strong>Einstellungen</strong> unter Speicher <strong>Speicher optimieren</strong>. Fotos werden dann auf 800 Pixel verkleinert und gescannte Belege mit 150 dpi gespeichert. Dokumente mit Text bleiben unverändert.</p>
+          </details>
+          <details>
+            <summary>Wie lösche ich alle meine Daten?</summary>
+            <p>Wähle in den <strong>Einstellungen</strong> unter Daten <strong>Alle Daten löschen</strong>. Das löscht endgültig alle Gegenstände, Räume, Marken, Kategorien und Besitzer und lässt sich nicht rückgängig machen. Da deine Daten über iCloud synchronisiert werden, verschwinden sie auch von deinen anderen Geräten. Exportiere vorher eine CSV-Datei, wenn du eine Kopie behalten möchtest.</p>
+          </details>
+          <details>
+            <summary>Was passiert mit meinen Daten? Sammelt die App etwas?</summary>
+            <p>Nein. Es gibt keine eigenen Server, kein Tracking, keine Analyse und keine Werbung. Deine Daten bleiben auf deinen Geräten und in deiner privaten iCloud. Details stehen in der <a href="https://github.com/Marcus1068/InventoryV3/blob/main/PRIVACY.md">Datenschutzerklärung</a> (auf Englisch).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <h2>Noch Fragen?</h2>
+        <p class="sub">Melde ein Problem oder schlage eine Idee auf GitHub vor. Bitte gib dabei an:</p>
+        <ul>
+          <li>die Version der App, zu finden in den Einstellungen unter „Über“,</li>
+          <li>dein Gerät und seine iOS-, iPadOS- oder macOS-Version,</li>
+          <li>was du getan hast, was du erwartet hast und was stattdessen passiert ist.</li>
+        </ul>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/Marcus1068/InventoryV3/issues/new">Issue auf GitHub eröffnen</a>
+          <a class="button secondary" href="https://github.com/Marcus1068/InventoryV3/issues">Bekannte Probleme ansehen</a>
+        </div>
+        <p class="note">Issues auf GitHub sind öffentlich. Bitte veröffentliche dort keine persönlichen Daten, Belege oder Fotos deiner Sachen. Du kannst gern auf Deutsch schreiben.</p>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="wrap">
+        <h2>Voraussetzungen</h2>
+        <table>
+          <tr><th scope="row">iPhone und iPad</th><td>iOS / iPadOS 26.2 oder neuer</td></tr>
+          <tr><th scope="row">Mac</th><td>macOS 26 oder neuer</td></tr>
+          <tr><th scope="row">Synchronisierung</th><td>Ein Apple Account mit iCloud</td></tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Marcus Deuß · Lizenziert unter der <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></span>
+      <span>
+        <a href="index.html">Startseite</a> ·
+        <a href="https://github.com/Marcus1068/InventoryV3/blob/main/PRIVACY.md">Datenschutz</a> ·
+        <a href="https://github.com/Marcus1068/InventoryV3">Quellcode</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -26,6 +26,15 @@ enum AppLinks {
     // swiftlint:disable force_unwrapping
     static let website = URL(string: "https://marcus1068.github.io/InventoryV3/")!
     static let privacyPolicy = URL(string: "https://marcus1068.github.io/InventoryV3/#privacy")!
-    static let support = URL(string: "https://marcus1068.github.io/InventoryV3/support.html")!
+    static let englishSupport = URL(string: "https://marcus1068.github.io/InventoryV3/support.html")!
+    static let germanSupport = URL(string: "https://marcus1068.github.io/InventoryV3/support-de.html")!
     // swiftlint:enable force_unwrapping
+
+    /// The support page in the language the app is shown in.
+    static var support: URL { support(forLanguage: Bundle.main.preferredLocalizations.first) }
+
+    /// The German support page for German, the English one for every other language.
+    static func support(forLanguage languageCode: String?) -> URL {
+        languageCode?.hasPrefix("de") == true ? germanSupport : englishSupport
+    }
 }
