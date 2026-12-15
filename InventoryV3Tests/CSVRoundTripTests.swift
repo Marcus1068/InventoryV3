@@ -52,6 +52,7 @@ struct CSVRoundTripTests {
             let item = InventoryItem()
             item.name = "Sony Bravia 55\""
             item.price = 899.99
+            item.quantity = 3
             item.remark = "OLED, bedroom TV"
             item.serialNumber = "SN7EFGH5678"
             item.warrantyMonths = 24
@@ -67,6 +68,7 @@ struct CSVRoundTripTests {
         let item = try #require(try target.items().first)
         #expect(item.name == "Sony Bravia 55\"")
         #expect(item.price == 899.99)
+        #expect(item.quantity == 3)
         #expect(item.remark == "OLED, bedroom TV")
         #expect(item.serialNumber == "SN7EFGH5678")
         #expect(item.warrantyMonths == 24)

@@ -30,8 +30,10 @@ struct InventoryItemPresentation {
     let subtitleParts: [String]
     /// The brand alone (or the category if there is no brand), for when `subtitle` does not fit.
     let shortSubtitle: String?
-    /// `nil` when the item has no price.
+    /// The price of one piece; `nil` when the item has no price.
     let price: Double?
+    /// How many pieces the item stands for, at least 1.
+    let quantity: Int
     /// End of the warranty; `nil` when the item has none.
     let warrantyEnd: Date?
     let hasDocument: Bool
@@ -56,8 +58,9 @@ struct InventoryItemPresentation {
         shortSubtitle = parts.first
         subtitleParts = parts
         price = item.price > 0 ? item.price : nil
+        quantity = item.pieces
         warrantyEnd = item.warrantyEnd
-        hasDocument = item.pdfData != nil
+        hasDocument = item.hasAnyDocument
         lentTo = item.isLent ? item.lentTo : nil
         disposal = item.disposal
         placeholderSymbol = item.category?.displaySymbolName ?? "shippingbox"
@@ -75,7 +78,8 @@ struct InventoryItemPresentation {
     func accessibilityLabel(at date: Date = .now) -> String {
         var parts = [title]
         if let subtitle { parts.append(subtitle) }
-        if let price { parts.append(price.formatted(.currency(code: Self.currencyCode))) }
+        if quantity > 1 { parts.append(String(localized: "\(quantity) pieces")) }
+        if let price { parts.append(ItemPriceText.priceLabel(price, quantity: quantity)) }
         if hasActiveWarranty(at: date) { parts.append(String(localized: "under warranty")) }
         if hasDocument { parts.append(String(localized: "document attached")) }
         if let lentTo { parts.append(String(localized: "lent to \(lentTo)")) }

@@ -34,15 +34,36 @@ struct InventoryFilter {
     }
 
     /// The items matching every set criterion, in their original order.
-    /// The search matches item names, ignoring case and diacritics.
     func apply(to items: [InventoryItem]) -> [InventoryItem] {
         items.filter(matches)
     }
 
     func matches(_ item: InventoryItem) -> Bool {
-        let matchesSearch = searchText.isEmpty || item.name.localizedStandardContains(searchText)
+        let matchesSearch = Self.matches(item, search: searchText)
         let matchesRoom = room == nil || item.room == room
         let matchesOwner = owner == nil || item.owner == owner
         return matchesSearch && matchesRoom && matchesOwner && scope.includes(item)
+    }
+
+    /// Whether `item` matches `search`, ignoring case and diacritics. Every word of the search
+    /// must appear in the name, serial number, notes, brand, category, room, owner or the person
+    /// the item is lent to, so "bosch keller" finds a Bosch item in the basement called "Keller".
+    static func matches(_ item: InventoryItem, search: String) -> Bool {
+        let words = search.split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return true }
+        let fields = searchableFields(of: item)
+        return words.allSatisfy { word in
+            fields.contains { $0.localizedStandardContains(word) }
+        }
+    }
+
+    /// The texts of `item` the search looks at.
+    static func searchableFields(of item: InventoryItem) -> [String] {
+        [
+            item.name, item.serialNumber, item.remark, item.lentTo,
+            item.brand?.name, item.category?.name, item.room?.name, item.owner?.name
+        ]
+        .compactMap { $0 }
+        .filter { !$0.isEmpty }
     }
 }

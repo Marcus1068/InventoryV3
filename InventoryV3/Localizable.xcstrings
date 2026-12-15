@@ -156,6 +156,16 @@
         }
       }
     },
+    "%lld pieces": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Stück"
+          }
+        }
+      }
+    },
     "%lld selected": {
       "localizations": {
         "de": {
@@ -259,6 +269,16 @@
         }
       }
     },
+    "Add Documents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumente hinzufügen"
+          }
+        }
+      }
+    },
     "Add Item": {
       "localizations": {
         "de": {
@@ -315,6 +335,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Besitzer hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos hinzufügen"
           }
         }
       }
@@ -391,6 +421,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Betroffene Gegenstände mit Fotos, Angaben und Belegen für deine Versicherung"
+          }
+        }
+      }
+    },
+    "After 1 Minute": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach 1 Minute"
+          }
+        }
+      }
+    },
+    "After 15 Minutes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach 15 Minuten"
           }
         }
       }
@@ -625,6 +675,26 @@
         }
       }
     },
+    "Back Up Everything…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles sichern …"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung"
+          }
+        }
+      }
+    },
     "Blue": {
       "localizations": {
         "de": {
@@ -725,6 +795,16 @@
         }
       }
     },
+    "Change the app lock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Sperre ändern."
+          }
+        }
+      }
+    },
     "Choose Items": {
       "localizations": {
         "de": {
@@ -821,6 +901,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vollständigkeit"
+          }
+        }
+      }
+    },
+    "Could not read the file.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei konnte nicht gelesen werden."
           }
         }
       }
@@ -1315,6 +1405,16 @@
         }
       }
     },
+    "Face ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID"
+          }
+        }
+      }
+    },
     "Failed to open the file.": {
       "localizations": {
         "de": {
@@ -1545,6 +1645,26 @@
         }
       }
     },
+    "Hides your inventory until you unlock it, when the app starts and after it was in the background.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbirgt dein Inventar, bis du es entsperrst – beim Start der App und nachdem sie im Hintergrund war."
+          }
+        }
+      }
+    },
+    "Immediately": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sofort"
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "de": {
@@ -1671,6 +1791,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Website von Inventory App"
+          }
+        }
+      }
+    },
+    "Inventory Backup %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventar-Sicherung %@"
+          }
+        }
+      }
+    },
+    "Inventory Is Locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventar ist gesperrt"
           }
         }
       }
@@ -1961,6 +2101,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weitere"
+          }
+        }
+      }
+    },
+    "More Photos & Documents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Fotos & Dokumente"
           }
         }
       }
@@ -2295,12 +2445,32 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        }
+      }
+    },
     "On the Mac, windows can be resized freely, and the sidebar keeps its width.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Auf dem Mac lassen sich Fenster frei in der Größe ändern, und die Seitenleiste behält ihre Breite."
+          }
+        }
+      }
+    },
+    "One file with every item, photo, receipt and attachment, and all rooms, brands, categories and owners. Keep it somewhere safe, apart from iCloud.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Datei mit allen Gegenständen, Fotos, Belegen und Anhängen sowie allen Räumen, Marken, Kategorien und Besitzern. Bewahre sie sicher auf, getrennt von iCloud."
           }
         }
       }
@@ -2331,6 +2501,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffnet den Gegenstand zum Ergänzen."
+          }
+        }
+      }
+    },
+    "Optic ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optic ID"
           }
         }
       }
@@ -2441,6 +2621,16 @@
         }
       }
     },
+    "Passcode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code"
+          }
+        }
+      }
+    },
     "People": {
       "localizations": {
         "de": {
@@ -2527,6 +2717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink"
+          }
+        }
+      }
+    },
+    "Point the camera at the type plate, then tap the serial number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richte die Kamera auf das Typenschild und tippe dann auf die Seriennummer."
           }
         }
       }
@@ -2701,6 +2901,16 @@
         }
       }
     },
+    "Quantity": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menge"
+          }
+        }
+      }
+    },
     "Receipt": {
       "localizations": {
         "de": {
@@ -2821,6 +3031,26 @@
         }
       }
     },
+    "Replace": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzen"
+          }
+        }
+      }
+    },
+    "Replace Your Inventory?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventar ersetzen?"
+          }
+        }
+      }
+    },
     "Reports": {
       "localizations": {
         "de": {
@@ -2841,12 +3071,32 @@
         }
       }
     },
+    "Require %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verlangen"
+          }
+        }
+      }
+    },
     "Resizable Windows": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Veränderbare Fenster"
+          }
+        }
+      }
+    },
+    "Restore from Backup…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Sicherung wiederherstellen …"
           }
         }
       }
@@ -2991,6 +3241,16 @@
         }
       }
     },
+    "Scan Serial Number": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seriennummer scannen"
+          }
+        }
+      }
+    },
     "Search Symbols": {
       "localizations": {
         "de": {
@@ -3077,6 +3337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seriennummer"
+          }
+        }
+      }
+    },
+    "Set up a passcode on this device to lock the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richte auf diesem Gerät einen Code ein, um die App sperren zu können."
           }
         }
       }
@@ -3381,12 +3651,58 @@
         }
       }
     },
+    "The backup could not be made.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung konnte nicht erstellt werden."
+          }
+        }
+      }
+    },
+    "The backup could not be restored. Your inventory was not changed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung konnte nicht wiederhergestellt werden. Dein Inventar wurde nicht verändert."
+          }
+        }
+      }
+    },
+    "The backup from %@ holds ^[%lld item](inflect: true). It replaces every item, room, brand, category and owner — on all devices that share this iCloud account. This cannot be undone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung vom %1$@ enthält ^[%2$lld Gegenstand](inflect: true). Sie ersetzt alle Gegenstände, Räume, Marken, Kategorien und Besitzer – auf allen Geräten mit diesem iCloud-Account. Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The backup from %1$@ holds ^[%2$lld item](inflect: true). It replaces every item, room, brand, category and owner — on all devices that share this iCloud account. This cannot be undone."
+          }
+        }
+      }
+    },
     "The claim lists each item with its photo, serial number, purchase date and price.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Die Schadensmeldung führt jeden Gegenstand mit Foto, Seriennummer, Kaufdatum und Preis auf."
+          }
+        }
+      }
+    },
+    "The file is not an inventory backup, or it is damaged.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist keine Inventar-Sicherung oder sie ist beschädigt."
           }
         }
       }
@@ -3467,6 +3783,16 @@
         }
       }
     },
+    "This backup was made by a newer version of the app. Update the app to restore it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sicherung stammt von einer neueren App-Version. Aktualisiere die App, um sie wiederherzustellen."
+          }
+        }
+      }
+    },
     "This item, its photo and its document will be deleted. This cannot be undone.": {
       "localizations": {
         "de": {
@@ -3493,6 +3819,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dadurch werden alle Gegenstände, Räume, Marken, Kategorien und Besitzer endgültig gelöscht. Das kann nicht widerrufen werden."
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
           }
         }
       }
@@ -3527,12 +3863,32 @@
         }
       }
     },
+    "Touch ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch ID"
+          }
+        }
+      }
+    },
     "Type of Loss": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Schadensart"
+          }
+        }
+      }
+    },
+    "Type plates, invoices, manuals – anything that helps with a claim.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typenschilder, Rechnungen, Anleitungen – alles, was im Schadensfall hilft."
           }
         }
       }
@@ -3553,6 +3909,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garantie aktiv"
+          }
+        }
+      }
+    },
+    "Unlock with %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %@ entsperren"
+          }
+        }
+      }
+    },
+    "Unlock your inventory.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre dein Inventar."
           }
         }
       }
@@ -3757,6 +4133,16 @@
         }
       }
     },
+    "Working…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird bearbeitet …"
+          }
+        }
+      }
+    },
     "Year": {
       "localizations": {
         "de": {
@@ -3889,6 +4275,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "^[%lld Gegenstand](inflect: true) importiert"
+          }
+        }
+      }
+    },
+    "^[%lld item](inflect: true) restored": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%lld Gegenstand](inflect: true) wiederhergestellt"
           }
         }
       }

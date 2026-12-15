@@ -50,6 +50,9 @@ final class StorageOptimizer {
                 saved += data.count - smaller.count
                 item.pdfData = smaller
             }
+            for attachment in item.sortedAttachments {
+                saved += await shrink(attachment)
+            }
             done += 1
             progress = done / steps
         }
@@ -65,6 +68,19 @@ final class StorageOptimizer {
         }
         try? context.save()
         savedBytes = saved
+    }
+
+    /// Stores a smaller copy of a further photo or document; returns the bytes saved. Photos
+    /// keep a larger size than the main photo, so type plates stay readable.
+    private func shrink(_ attachment: ItemAttachment) async -> Int {
+        guard let data = attachment.data else { return 0 }
+        let smaller = switch attachment.attachmentKind {
+        case .photo: await MediaCompressor.smallerPhoto(data, maxDimension: Int(ImageHelper.attachmentDimension))
+        case .document: await MediaCompressor.smallerPDF(data)
+        }
+        guard let smaller else { return 0 }
+        attachment.data = smaller
+        return data.count - smaller.count
     }
 
     /// Stores a smaller copy of the photo through `store`; returns the bytes saved.

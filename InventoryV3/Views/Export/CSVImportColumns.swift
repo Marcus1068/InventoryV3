@@ -42,6 +42,8 @@ struct CSVImportColumns {
     let disposal: Int?
     let disposalDate: Int?
     let salePrice: Int?
+    /// Added in 1.6; a missing or empty field means one piece.
+    let quantity: Int?
 
     /// Returns `nil` when the header has no `name` column.
     init?(header: [String]) {
@@ -63,6 +65,7 @@ struct CSVImportColumns {
         disposal = header.firstIndex(of: "disposal")
         disposalDate = header.firstIndex(of: "disposalDate")
         salePrice = header.firstIndex(of: "salePrice")
+        quantity = header.firstIndex(of: "quantity")
     }
 
     /// The ISO 8601 date at `column`; `nil` when the field is empty or not a date.

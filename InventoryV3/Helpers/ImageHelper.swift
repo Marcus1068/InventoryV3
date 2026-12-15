@@ -21,6 +21,10 @@
 import UIKit
 
 enum ImageHelper {
+    /// The longest side of further photos: larger than the main photo, so a type plate or an
+    /// invoice stays readable.
+    static let attachmentDimension: CGFloat = 1600
+
     /// Scales the longest side to ≤ maxDimension pixels and returns JPEG data.
     static func downscaled(_ image: UIImage, maxDimension: CGFloat = 800) -> Data? {
         let size = image.size

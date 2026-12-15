@@ -18,9 +18,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+extension InventoryItem {
+    /// How many pieces the item stands for; at least 1, even if a sync delivered less.
+    var pieces: Int { max(quantity, 1) }
+
+    /// The value of all pieces: the price times the quantity.
+    var totalValue: Double { price * Double(pieces) }
+}
+
 extension Sequence<InventoryItem> {
-    /// The sum of all item prices.
+    /// The sum of the values of all items, each counted with its quantity.
     var totalPrice: Double {
-        reduce(0) { $0 + $1.price }
+        reduce(0) { $0 + $1.totalValue }
+    }
+
+    /// How many pieces the items stand for.
+    var totalPieces: Int {
+        reduce(0) { $0 + $1.pieces }
     }
 }

@@ -31,9 +31,25 @@
         }
       }
     },
-    "Inventory Items" : {
-
+    "Inventory Backup" : {
+      "comment" : "Exported type description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventar-Sicherung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Inventory Backup"
+          }
+        }
+      }
     },
+    "Inventory Items" : {},
     "NSCameraUsageDescription" : {
       "comment" : "Privacy - Camera Usage Description",
       "extractionState" : "extracted_with_value",
@@ -42,6 +58,24 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Take photos of your items, rooms and owners to store them in your inventory."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Privacy - Face ID Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperre dein Inventar mit Face ID, wenn die App-Sperre aktiv ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unlock your inventory with Face ID when the app lock is on."
           }
         }
       }

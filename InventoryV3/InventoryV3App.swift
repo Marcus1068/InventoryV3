@@ -26,6 +26,8 @@ import UserNotifications
 struct InventoryV3App: App {
     @State private var showSplash = true
     @State private var themeManager = ThemeManager()
+    @State private var appLock = AppLock()
+    @Environment(\.scenePhase) private var scenePhase
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -33,7 +35,8 @@ struct InventoryV3App: App {
             Room.self,
             Brand.self,
             ItemCategory.self,
-            Owner.self
+            Owner.self,
+            ItemAttachment.self
         ])
         let configuration = ModelConfiguration(
             schema: schema,
@@ -68,6 +71,8 @@ struct InventoryV3App: App {
                 #endif
             }
             .themed(by: themeManager)
+            .appLockCover(appLock)
+            .environment(appLock)
             #if targetEnvironment(macCatalyst)
             .managesMacWindowFrame()
             #endif
@@ -87,12 +92,21 @@ struct InventoryV3App: App {
         .commands {
             InventoryCommands()
         }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background: appLock.didEnterBackground()
+            case .active: appLock.didBecomeActive()
+            default: break
+            }
+        }
 
         #if targetEnvironment(macCatalyst)
         // Settings and About in windows of their own, as Mac apps have them.
         WindowGroup(for: AuxiliaryWindow.self) { $window in
             AuxiliaryWindowView(window: window)
                 .themed(by: themeManager)
+                .appLockCover(appLock)
+                .environment(appLock)
                 .macInitialWindowSize(width: 560, height: 720)
         }
         .windowResizability(.contentMinSize)
@@ -103,6 +117,8 @@ struct InventoryV3App: App {
         WindowGroup("Item", for: InventoryItem.ID.self) { $itemID in
             InventoryItemWindow(itemID: itemID)
                 .themed(by: themeManager)
+                .appLockCover(appLock)
+                .environment(appLock)
                 #if targetEnvironment(macCatalyst)
                 .macInitialWindowSize(width: 520, height: 720)
                 #endif

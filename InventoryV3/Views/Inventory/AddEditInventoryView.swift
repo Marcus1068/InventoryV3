@@ -37,10 +37,23 @@ private enum AddRelatedSheet: Identifiable {
 private struct DetailsSection: View {
     @Bindable var viewModel: AddEditInventoryViewModel
 
+    @State private var showingScanner = false
+
     var body: some View {
         Section("Item Details") {
             TextField("Name", text: $viewModel.name)
-            TextField("Serial Number", text: $viewModel.serialNumber)
+            HStack {
+                TextField("Serial Number", text: $viewModel.serialNumber)
+                #if !targetEnvironment(macCatalyst)
+                if SerialNumberScanner.isAvailable {
+                    Button("Scan Serial Number", systemImage: "text.viewfinder") {
+                        showingScanner = true
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                }
+                #endif
+            }
             HStack {
                 Text("Price")
                 Spacer()
@@ -52,9 +65,26 @@ private struct DetailsSection: View {
                 .multilineTextAlignment(.trailing)
                 .keyboardType(.decimalPad)
             }
+            Stepper(value: $viewModel.quantity, in: 1...9999) {
+                LabeledContent("Quantity", value: viewModel.quantity, format: .number)
+            }
+            if viewModel.quantity > 1 {
+                LabeledContent("Total Value") {
+                    Text(
+                        viewModel.price * Double(viewModel.quantity),
+                        format: .currency(code: InventoryItemPresentation.currencyCode)
+                    )
+                    .monospacedDigit()
+                }
+            }
             TextField("Remarks", text: $viewModel.remark, axis: .vertical)
                 .lineLimit(3, reservesSpace: true)
         }
+        #if !targetEnvironment(macCatalyst)
+        .fullScreenCover(isPresented: $showingScanner) {
+            SerialNumberScanSheet { viewModel.serialNumber = $0 }
+        }
+        #endif
     }
 }
 
@@ -217,6 +247,9 @@ struct AddEditInventoryView: View {
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var showingCamera = false
     @State private var showingFilePicker = false
+    /// Whether the file importer and camera add further attachments rather than the receipt
+    /// and main photo; one importer serves both, as a view takes only one.
+    @State private var addsAttachments = false
     @State private var showingRemoveImageAlert = false
     @State private var addRelatedSheet: AddRelatedSheet?
 
@@ -237,6 +270,17 @@ struct AddEditInventoryView: View {
                     showingRemoveImageAlert: $showingRemoveImageAlert
                 )
                 DocumentSection(viewModel: viewModel, showingFilePicker: $showingFilePicker)
+                AttachmentsEditSection(
+                    viewModel: viewModel,
+                    onTakePhoto: {
+                        addsAttachments = true
+                        showingCamera = true
+                    },
+                    onAddDocuments: {
+                        addsAttachments = true
+                        showingFilePicker = true
+                    }
+                )
                 ClassifySection(
                     viewModel: viewModel,
                     rooms: rooms,
@@ -265,25 +309,39 @@ struct AddEditInventoryView: View {
             #if !targetEnvironment(macCatalyst)
             .sheet(isPresented: $showingCamera) {
                 CameraPickerView { image in
-                    if let data = ImageHelper.downscaled(image) {
+                    if addsAttachments {
+                        if let data = ImageHelper.downscaled(image, maxDimension: ImageHelper.attachmentDimension) {
+                            viewModel.addAttachment(.photo, data: data)
+                        }
+                    } else if let data = ImageHelper.downscaled(image) {
                         viewModel.imageData = data
                     }
+                    addsAttachments = false
                 }
             }
             #endif
             .fileImporter(
                 isPresented: $showingFilePicker,
-                allowedContentTypes: [.pdf]
+                allowedContentTypes: [.pdf],
+                allowsMultipleSelection: addsAttachments
             ) { result in
-                if case .success(let url) = result {
-                    guard url.startAccessingSecurityScopedResource() else { return }
+                let forAttachments = addsAttachments
+                addsAttachments = false
+                guard case .success(let urls) = result else { return }
+                for url in urls {
+                    guard url.startAccessingSecurityScopedResource() else { continue }
                     defer { url.stopAccessingSecurityScopedResource() }
-                    guard let data = try? Data(contentsOf: url) else { return }
-                    viewModel.pdfData = data
-                    // Scanned receipts are often several megabytes; store a smaller copy if possible.
-                    Task {
-                        if let smaller = await MediaCompressor.smallerPDF(data), viewModel.pdfData == data {
-                            viewModel.pdfData = smaller
+                    guard let data = try? Data(contentsOf: url) else { continue }
+                    if forAttachments {
+                        let title = url.deletingPathExtension().lastPathComponent
+                        viewModel.addAttachment(.document, data: data, title: title)
+                    } else {
+                        viewModel.pdfData = data
+                        // Scanned receipts are often several megabytes; store a smaller copy if possible.
+                        Task {
+                            if let smaller = await MediaCompressor.smallerPDF(data), viewModel.pdfData == data {
+                                viewModel.pdfData = smaller
+                            }
                         }
                     }
                 }

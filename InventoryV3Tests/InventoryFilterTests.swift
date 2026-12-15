@@ -68,6 +68,30 @@ struct InventoryFilterTests {
         #expect(names(filter) == expected)
     }
 
+    @Test("Search looks at serial number, notes, brand, category, room, owner and borrower")
+    func searchOtherFields() {
+        items[0].serialNumber = "C02XK1ABJGH5"
+        items[1].remark = "Hängt an der Wand"
+        items[3].lentTo = "Nachbar Jens"
+        let brand = Brand()
+        brand.name = "Bosch"
+        items[3].brand = brand
+        #expect(names(InventoryFilter(searchText: "c02xk1")) == ["MacBook Pro"])
+        #expect(names(InventoryFilter(searchText: "hangt")) == ["Monitor"])
+        #expect(names(InventoryFilter(searchText: "jens")) == ["Toaster"])
+        #expect(names(InventoryFilter(searchText: "bosch")) == ["Toaster"])
+        #expect(names(InventoryFilter(searchText: "kitchen")) == ["Kühlschrank"])
+        #expect(names(InventoryFilter(searchText: "Anna")) == ["MacBook Pro", "Kühlschrank"])
+    }
+
+    @Test("Every word of the search must match, in any field")
+    func searchWords() {
+        #expect(names(InventoryFilter(searchText: "office tom")) == ["Monitor"])
+        #expect(names(InventoryFilter(searchText: "  anna   kitchen ")) == ["Kühlschrank"])
+        #expect(names(InventoryFilter(searchText: "office kitchen")).isEmpty)
+        #expect(names(InventoryFilter(searchText: "   ")).count == items.count)
+    }
+
     @Test("The room filter keeps only items in that room")
     func roomFilter() {
         let filter = InventoryFilter(room: office)

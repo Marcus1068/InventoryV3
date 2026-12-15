@@ -37,7 +37,7 @@ struct SpotlightItemContent: Equatable {
             .compactMap { $0 }
             .filter { !$0.isEmpty }
         let price = item.price > 0
-            ? [item.price.formatted(.currency(code: InventoryItemPresentation.currencyCode))]
+            ? [ItemPriceText.valueLabel(for: item)]
             : []
         details = (names + price).joined(separator: " · ")
 

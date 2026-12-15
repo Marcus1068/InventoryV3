@@ -25,7 +25,10 @@ import SwiftData
 final class InventoryItem {
     var id: UUID = UUID()
     var name: String = ""
+    /// The price of one piece.
     var price: Double = 0.0
+    /// How many pieces the item stands for, e.g. 6 chairs; added in 1.6. Read `pieces`.
+    var quantity: Int = 1
     var remark: String = ""
     var serialNumber: String = ""
     var warrantyMonths: Int = 0
@@ -53,6 +56,8 @@ final class InventoryItem {
     @Relationship(deleteRule: .nullify, inverse: \Brand.items) var brand: Brand?
     @Relationship(deleteRule: .nullify, inverse: \ItemCategory.items) var category: ItemCategory?
     @Relationship(deleteRule: .nullify, inverse: \Owner.items) var owner: Owner?
+    /// Further photos and documents; added in 1.6. Read `sortedAttachments`.
+    @Relationship(deleteRule: .cascade, inverse: \ItemAttachment.item) var attachments: [ItemAttachment]?
 
     init() {}
 }

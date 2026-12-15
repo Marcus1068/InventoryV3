@@ -44,7 +44,7 @@ struct ItemDataSheetHeader: View {
                         .font(.subheadline)
                         .foregroundStyle(ReportStyle.secondaryText)
                 }
-                Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+                Text(verbatim: ItemPriceText.valueLabel(for: item))
                     .font(.title3)
                     .bold()
                     .foregroundStyle(ReportStyle.accent)

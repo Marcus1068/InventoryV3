@@ -26,6 +26,7 @@ import SwiftData
 final class AddEditInventoryViewModel {
     var name: String
     var price: Double
+    var quantity: Int
     var remark: String
     var serialNumber: String
     var warrantyMonths: Int
@@ -39,6 +40,8 @@ final class AddEditInventoryViewModel {
     var selectedOwner: Owner?
     /// Lending and disposal.
     var status: ItemStatusDraft
+    /// Further photos and documents, written on Save.
+    var attachments: [AttachmentDraft]
 
     /// The first guess when the purchase date is turned on: the day the item was added.
     private let suggestedPurchaseDate: Date
@@ -66,6 +69,7 @@ final class AddEditInventoryViewModel {
     init(item: InventoryItem?) {
         name = item?.name ?? ""
         price = item?.price ?? 0.0
+        quantity = item?.pieces ?? 1
         remark = item?.remark ?? ""
         serialNumber = item?.serialNumber ?? ""
         warrantyMonths = item?.warrantyMonths ?? 0
@@ -79,12 +83,20 @@ final class AddEditInventoryViewModel {
         selectedCategory = item?.category
         selectedOwner = item?.owner
         status = ItemStatusDraft(item: item)
+        attachments = item?.sortedAttachments.map { AttachmentDraft(attachment: $0) } ?? []
+    }
+
+    /// Adds a further photo or document at the end, titled for a document after its file.
+    func addAttachment(_ kind: AttachmentKind, data: Data, title: String = "") {
+        guard !data.isEmpty else { return }
+        attachments.append(AttachmentDraft(kind: kind, title: title, data: data))
     }
 
     func save(item: InventoryItem?, context: ModelContext) {
         let target = item ?? InventoryItem()
         target.name = name
         target.price = price
+        target.quantity = max(quantity, 1)
         target.remark = remark
         target.serialNumber = serialNumber
         target.warrantyMonths = warrantyMonths
@@ -99,6 +111,7 @@ final class AddEditInventoryViewModel {
         if item == nil {
             context.insert(target)
         }
+        target.applyAttachments(attachments, in: context)
         // Saved now, not on the next autosave, so it survives a quit and reminders update at once.
         try? context.save()
     }

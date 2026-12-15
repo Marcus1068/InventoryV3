@@ -185,6 +185,9 @@ struct ExportImportView: View {
     @State private var viewModel = ExportImportViewModel()
     @State private var showingImporter = false
     @State private var showingExporter = false
+    @State private var backup = BackupViewModel()
+    @State private var showingBackupExporter = false
+    @State private var showingBackupImporter = false
     /// The menu bar's link to this window.
     @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
 
@@ -193,10 +196,26 @@ struct ExportImportView: View {
             Form {
                 ExportSection(items: items, viewModel: viewModel, showingExporter: $showingExporter)
                 ImportSection(viewModel: viewModel, showingImporter: $showingImporter)
+                BackupSection(
+                    viewModel: backup,
+                    itemCount: items.count,
+                    onBackup: {
+                        Task {
+                            await backup.makeBackup(context: modelContext)
+                            showingBackupExporter = backup.document != nil
+                        }
+                    },
+                    onRestore: { showingBackupImporter = true }
+                )
                 FormatReferenceSection()
             }
             .navigationTitle("Export & Import")
             .themedBackground()
+            .modifier(BackupFileHandling(
+                viewModel: backup,
+                showingExporter: $showingBackupExporter,
+                showingImporter: $showingBackupImporter
+            ))
             .fileExporter(
                 isPresented: $showingExporter,
                 document: CSVDocument(content: viewModel.csvContent ?? ""),

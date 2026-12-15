@@ -51,7 +51,7 @@ struct DamageClaimView: View {
                 }
                 ForEach(items) { item in
                     ReportListRow(item: item, detail: item.roomName) {
-                        Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+                        Text(verbatim: ItemPriceText.valueLabel(for: item))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }

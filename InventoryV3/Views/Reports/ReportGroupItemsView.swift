@@ -27,10 +27,10 @@ struct ReportGroupItemsView: View {
     var body: some View {
         List {
             Section {
-                ForEach(group.items.sorted { $0.price > $1.price }) { item in
+                ForEach(group.items.sorted { $0.totalValue > $1.totalValue }) { item in
                     NavigationLink(value: item) {
                         ReportListRow(item: item) {
-                            Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+                            Text(verbatim: ItemPriceText.valueLabel(for: item))
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
                         }

@@ -18,6 +18,24 @@
 			<key>UTTypeIdentifier</key>
 			<string>de.marcus-deuss.InventoryV3.items</string>
 		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Inventory Backup</string>
+			<key>UTTypeIdentifier</key>
+			<string>de.marcus-deuss.InventoryV3.backup</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>inventorybackup</string>
+				</array>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

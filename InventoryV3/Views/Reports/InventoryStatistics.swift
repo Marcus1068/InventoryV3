@@ -51,8 +51,9 @@ struct InventoryStatistics {
         itemCount = items.count
         totalValue = items.totalPrice
         let priced = items.filter { $0.price > 0 }
-        averagePrice = priced.isEmpty ? 0 : priced.totalPrice / Double(priced.count)
-        mostValuable = Array(priced.sorted { $0.price > $1.price }.prefix(topCount))
+        // Per piece, so six chairs count as six prices, not one.
+        averagePrice = priced.isEmpty ? 0 : priced.totalPrice / Double(priced.totalPieces)
+        mostValuable = Array(priced.sorted { $0.totalValue > $1.totalValue }.prefix(topCount))
         purchasesPerYear = Dictionary(grouping: items) { calendar.component(.year, from: $0.warrantyStart) }
             .map { YearTotal(year: $0.key, count: $0.value.count, value: $0.value.totalPrice) }
             .sorted { $0.year < $1.year }

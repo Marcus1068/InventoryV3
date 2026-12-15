@@ -43,7 +43,7 @@ final class ExportImportViewModel {
     /// Builds the CSV document for `items`, starting with `CSVFormat.header`.
     func buildCSV(from items: [InventoryItem]) -> String {
         let rows = items.map { item in
-            [
+            let fields: [String] = [
                 item.name,
                 String(item.price),
                 item.remark,
@@ -60,10 +60,10 @@ final class ExportImportViewModel {
                 item.returnDate?.formatted(.iso8601) ?? "",
                 item.disposalKind ?? "",
                 item.disposalDate?.formatted(.iso8601) ?? "",
-                item.salePrice.map { String($0) } ?? ""
+                item.salePrice.map { String($0) } ?? "",
+                String(item.pieces)
             ]
-            .map { CSVFormat.escape($0) }
-            .joined(separator: ",")
+            return fields.map { CSVFormat.escape($0) }.joined(separator: ",")
         }
         return ([CSVFormat.header] + rows).joined(separator: "\n")
     }
@@ -163,6 +163,7 @@ final class ExportImportViewModel {
         item.disposal = ItemDisposal(rawValue: columns.value(at: columns.disposal, in: fields))
         item.disposalDate = columns.date(at: columns.disposalDate, in: fields)
         item.salePrice = columns.number(at: columns.salePrice, in: fields)
+        item.quantity = max(Int(columns.value(at: columns.quantity, in: fields)) ?? 1, 1)
         return item
     }
 

@@ -79,6 +79,8 @@ struct SettingsView: View {
 
                 ReminderSettingsSection()
 
+                AppLockSettingsSection()
+
                 StorageSection()
 
                 DataManagementSection()

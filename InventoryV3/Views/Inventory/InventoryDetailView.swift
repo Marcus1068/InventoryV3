@@ -58,7 +58,13 @@ private struct DetailsSection: View {
         Section("Details") {
             LabeledContent("Name", value: item.name.isEmpty ? "—" : item.name)
             LabeledContent("Price") {
-                Text(item.price, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))
+                Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+            }
+            if item.pieces > 1 {
+                LabeledContent("Quantity", value: item.pieces, format: .number)
+                LabeledContent("Total Value") {
+                    Text(item.totalValue, format: .currency(code: InventoryItemPresentation.currencyCode))
+                }
             }
             if !item.serialNumber.isEmpty {
                 LabeledContent("Serial Number", value: item.serialNumber)
@@ -200,6 +206,7 @@ struct InventoryDetailView: View {
             if let pdfData = item.pdfData {
                 DocumentSection(pdfData: pdfData)
             }
+            AttachmentsSection(item: item)
         }
         .navigationTitle(item.name.isEmpty ? "Item" : item.name)
         .themedBackground()

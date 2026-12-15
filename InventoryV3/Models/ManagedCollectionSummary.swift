@@ -29,7 +29,7 @@ struct ManagedCollectionSummary {
     let itemCount: Int
     let totalValue: Double
     let activeWarrantyCount: Int
-    /// The most valuable items, for the thumbnail strip: highest price first, then by name.
+    /// The most valuable items, for the thumbnail strip: highest value first, then by name.
     let previewItems: [InventoryItem]
 
     /// Items not in `previewItems`, shown as "+n".
@@ -42,7 +42,7 @@ struct ManagedCollectionSummary {
         totalValue = items.totalPrice
         activeWarrantyCount = items.count { InventoryItemPresentation(item: $0).hasActiveWarranty(at: date) }
         let byValue = items.sorted { lhs, rhs in
-            if lhs.price != rhs.price { return lhs.price > rhs.price }
+            if lhs.totalValue != rhs.totalValue { return lhs.totalValue > rhs.totalValue }
             return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
         }
         previewItems = Array(byValue.prefix(Self.previewLimit))

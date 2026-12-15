@@ -33,7 +33,7 @@ struct DamageClaimItemDetails: View {
                     Text(item.name.isEmpty ? String(localized: "Unnamed") : item.name)
                         .bold()
                     Spacer()
-                    Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+                    Text(verbatim: ItemPriceText.valueLabel(for: item))
                         .bold()
                 }
                 .font(.subheadline)

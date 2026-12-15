@@ -88,7 +88,7 @@ struct StatisticsReportView: View {
                     ForEach(statistics.mostValuable) { item in
                         NavigationLink(value: item) {
                             ReportListRow(item: item, detail: item.roomName) {
-                                Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+                                Text(verbatim: ItemPriceText.valueLabel(for: item))
                                     .monospacedDigit()
                                     .foregroundStyle(.secondary)
                             }

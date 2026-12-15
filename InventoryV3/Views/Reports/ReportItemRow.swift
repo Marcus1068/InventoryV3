@@ -52,7 +52,7 @@ struct ReportItemRow: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
+                Text(verbatim: ItemPriceText.valueLabel(for: item))
                     .bold()
                     .font(.subheadline)
                 if let note {

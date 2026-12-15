@@ -54,7 +54,8 @@ struct InventoryTableColumnTests {
     @Test("Customization ids stay stable, as saved layouts refer to them")
     func stableIDs() {
         #expect(InventoryTableColumn.allCases.map(\.rawValue) == [
-            "room", "brand", "category", "owner", "price", "purchased", "added", "warrantyUntil"
+            "room", "brand", "category", "owner", "price", "quantity", "value", "purchased", "added",
+            "warrantyUntil"
         ])
     }
 }

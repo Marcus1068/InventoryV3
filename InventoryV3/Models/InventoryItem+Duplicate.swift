@@ -33,11 +33,22 @@ extension InventoryItem {
         context.insert(copy)
         copy.name = String(localized: "\(name) Copy")
         copy.price = price
+        copy.quantity = quantity
         copy.remark = remark
         copy.warrantyMonths = warrantyMonths
         copy.purchaseDate = purchaseDate
         copy.imageData = imageData
         copy.pdfData = pdfData
+        copy.attachments = sortedAttachments.map { original in
+            let attachment = ItemAttachment()
+            attachment.kind = original.kind
+            attachment.title = original.title
+            attachment.data = original.data
+            attachment.dateAdded = original.dateAdded
+            attachment.sortIndex = original.sortIndex
+            context.insert(attachment)
+            return attachment
+        }
         copy.room = room
         copy.brand = brand
         copy.category = category

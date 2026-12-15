@@ -57,12 +57,8 @@ struct InventoryTableColumns: TableColumnContent {
                 .opensItemWindowOnDoubleClick(item.id)
         }
         .customizationID(InventoryTableColumn.owner.rawValue)
-        TableColumn("Price", value: \.price) { item in
-            Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
-                .monospacedDigit()
-                .opensItemWindowOnDoubleClick(item.id)
-        }
-        .customizationID(InventoryTableColumn.price.rawValue)
+        // Its own type: a column builder takes at most ten columns.
+        InventoryPriceColumns()
         TableColumn("Purchased", value: \.purchaseDateSortKey) { item in
             Group {
                 if let purchaseDate = item.purchaseDate {

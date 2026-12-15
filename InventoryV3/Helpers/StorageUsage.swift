@@ -29,12 +29,18 @@ struct StorageUsage: Equatable {
 
     var totalBytes: Int { photoBytes + documentBytes }
 
-    /// Counts item photos, room photos and owner pictures as photos, and item PDFs as documents.
+    /// Counts item photos, room photos, owner pictures and further photos as photos, and item
+    /// PDFs and further documents as documents.
     init(items: [InventoryItem], rooms: [Room] = [], owners: [Owner] = []) {
+        let attachments = items.flatMap(\.sortedAttachments)
+        let attached = { (kind: AttachmentKind) in
+            attachments.filter { $0.attachmentKind == kind }.compactMap(\.data)
+        }
         let photos = items.compactMap(\.imageData) + rooms.compactMap(\.photoData) + owners.compactMap(\.imageData)
+            + attached(.photo)
         photoCount = photos.count
         photoBytes = photos.reduce(0) { $0 + $1.count }
-        let documents = items.compactMap(\.pdfData)
+        let documents = items.compactMap(\.pdfData) + attached(.document)
         documentCount = documents.count
         documentBytes = documents.reduce(0) { $0 + $1.count }
     }

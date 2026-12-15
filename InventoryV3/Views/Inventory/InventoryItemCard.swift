@@ -46,7 +46,8 @@ struct InventoryItemCard: View {
                     title: presentation.title,
                     subtitle: presentation.subtitle,
                     shortSubtitle: presentation.shortSubtitle,
-                    price: presentation.price
+                    price: presentation.price,
+                    quantity: presentation.quantity
                 )
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -65,6 +66,7 @@ private struct CardTextLayout: View {
     let subtitle: String?
     var shortSubtitle: String?
     let price: Double?
+    var quantity = 1
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -81,18 +83,20 @@ private struct CardTextLayout: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             }
-            InventoryItemPriceText(price: price)
+            InventoryItemPriceText(price: price, quantity: quantity)
         }
     }
 }
 
-/// The price in bold, or an invisible placeholder of the same height when there is none.
+/// The price in bold, as "6 × €89.00" for several pieces, or an invisible placeholder of the
+/// same height when there is none.
 struct InventoryItemPriceText: View {
     let price: Double?
+    var quantity = 1
 
     var body: some View {
         if let price {
-            Text(price, format: .currency(code: InventoryItemPresentation.currencyCode))
+            Text(verbatim: ItemPriceText.priceLabel(price, quantity: quantity))
                 .font(.subheadline)
                 .bold()
                 .monospacedDigit()

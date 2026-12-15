@@ -59,7 +59,7 @@ struct InventoryItemRow: View {
                     .foregroundStyle(.secondary)
                 }
                 if presentation.price != nil {
-                    InventoryItemPriceText(price: presentation.price)
+                    InventoryItemPriceText(price: presentation.price, quantity: presentation.quantity)
                 }
                 InventoryItemBadges(presentation: presentation, compact: false)
             }
