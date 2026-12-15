@@ -22,7 +22,7 @@ import SwiftData
 import SwiftUI
 
 /// The inventory as a table with sortable columns, for regular width.
-/// On the Mac, double-click (or Return) opens the selected items in their own windows.
+/// On the Mac, double-click opens an item in its own window.
 struct InventoryTable: View {
     let items: [InventoryItem]
     /// One selected row. Multiple selection comes with the Mac selection work; on iOS a set
@@ -38,31 +38,43 @@ struct InventoryTable: View {
         Table(items.sorted(using: sortOrder), selection: $selection, sortOrder: $sortOrder) {
             TableColumn("Name", value: \.name, comparator: .localizedStandard) { item in
                 InventoryTableNameCell(item: item)
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             .width(min: 160, ideal: 220)
             TableColumn("Room", value: \.roomName, comparator: .localizedStandard) { item in
                 Text(verbatim: item.roomName)
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             TableColumn("Brand", value: \.brandName, comparator: .localizedStandard) { item in
                 Text(verbatim: item.brandName)
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             TableColumn("Category", value: \.categoryName, comparator: .localizedStandard) { item in
                 Text(verbatim: item.categoryName)
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             TableColumn("Owner", value: \.ownerName, comparator: .localizedStandard) { item in
                 Text(verbatim: item.ownerName)
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             TableColumn("Price", value: \.price) { item in
                 Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
                     .monospacedDigit()
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             TableColumn("Added", value: \.dateAdded) { item in
                 Text(item.dateAdded, format: .dateTime.day().month().year())
+                    .opensItemWindowOnDoubleClick(item.id)
             }
             TableColumn("Warranty Until", value: \.warrantyEndSortKey) { item in
-                if let warrantyEnd = item.warrantyEnd {
-                    Text(warrantyEnd, format: .dateTime.day().month().year())
+                Group {
+                    if let warrantyEnd = item.warrantyEnd {
+                        Text(warrantyEnd, format: .dateTime.day().month().year())
+                    } else {
+                        Text(verbatim: "")
+                    }
                 }
+                .opensItemWindowOnDoubleClick(item.id)
             }
         }
         .contextMenu(
@@ -75,24 +87,8 @@ struct InventoryTable: View {
                     Divider()
                     InventoryItemContextMenu(item: item, onEdit: onEdit, onDelete: onDelete)
                 }
-            },
-            primaryAction: primaryAction
-        )
-    }
-
-    /// Double-click or Return on the Mac: open each item in its own window, like the Finder.
-    /// None on iPhone and iPad, where it would run on a plain tap instead of selecting the row;
-    /// "Open in New Window" stays in the context menu there.
-    private var primaryAction: ((Set<InventoryItem.ID>) -> Void)? {
-        #if targetEnvironment(macCatalyst)
-        return { ids in
-            for id in ids {
-                openWindow(value: id)
             }
-        }
-        #else
-        return nil
-        #endif
+        )
     }
 
     private func item(for id: InventoryItem.ID?) -> InventoryItem? {

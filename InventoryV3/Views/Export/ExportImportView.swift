@@ -187,6 +187,8 @@ struct ExportImportView: View {
     @State private var viewModel = ExportImportViewModel()
     @State private var showingImporter = false
     @State private var showingExporter = false
+    /// The menu bar's link to this window.
+    @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
 
     var body: some View {
         NavigationStack {
@@ -218,6 +220,25 @@ struct ExportImportView: View {
                     viewModel.importError = String(localized: "Failed to open the file.")
                 }
             }
+        }
+        .onAppear(perform: handlePendingCommand)
+        .onChange(of: commands?.pendingCommand) { handlePendingCommand() }
+    }
+
+    /// Import CSV… and Export CSV… from the File menu.
+    private func handlePendingCommand() {
+        let command = commands?.take { $0 == .importCSV || $0 == .exportCSV }
+        switch command {
+        case .importCSV:
+            showingImporter = true
+        case .exportCSV:
+            guard !items.isEmpty else { return }
+            Task {
+                await viewModel.exportCSV(items: items)
+                showingExporter = true
+            }
+        default:
+            break
         }
     }
 }

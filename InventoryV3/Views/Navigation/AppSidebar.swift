@@ -61,8 +61,11 @@ struct AppSidebar: View {
                     .tag(SidebarDestination.reports)
                 Label("Export & Import", systemImage: "tablecells")
                     .tag(SidebarDestination.dataTransfer)
+                // On the Mac, settings open in a window of their own (Command-comma).
+                #if !targetEnvironment(macCatalyst)
                 Label("Settings", systemImage: "gear")
                     .tag(SidebarDestination.settings)
+                #endif
             }
         }
         .themedBackground()

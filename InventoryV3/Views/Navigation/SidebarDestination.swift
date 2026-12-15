@@ -30,6 +30,14 @@ enum SidebarDestination: Hashable, Codable {
     case dataTransfer
     case settings
 
+    /// Whether the destination is an inventory page: all items or one room.
+    var isInventory: Bool {
+        switch self {
+        case .allItems, .room: true
+        default: false
+        }
+    }
+
     /// The destination encoded for `@SceneStorage`, which cannot store enums with payloads.
     var storageData: Data? {
         try? JSONEncoder().encode(self)

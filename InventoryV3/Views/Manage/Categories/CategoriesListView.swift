@@ -28,6 +28,7 @@ struct CategoriesListView: View {
     var body: some View {
         ManagedCollectionList(
             models: categories,
+            destination: .categories,
             title: "Categories",
             addTitle: "Add Category",
             emptyTitle: "No Categories",

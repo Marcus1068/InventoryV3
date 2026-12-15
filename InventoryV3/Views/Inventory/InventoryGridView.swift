@@ -21,150 +21,6 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - Filter chip
-
-private struct FilterChip: View {
-    let label: Text
-
-    /// A chip with a localized title, such as "All Rooms".
-    init(_ titleKey: LocalizedStringKey, isSelected: Bool, action: @escaping () -> Void) {
-        self.init(label: Text(titleKey), isSelected: isSelected, action: action)
-    }
-
-    /// A chip showing user data verbatim, such as a room name.
-    init(verbatim title: String, isSelected: Bool, action: @escaping () -> Void) {
-        self.init(label: Text(verbatim: title), isSelected: isSelected, action: action)
-    }
-
-    private init(label: Text, isSelected: Bool, action: @escaping () -> Void) {
-        self.label = label
-        self.isSelected = isSelected
-        self.action = action
-    }
-    let isSelected: Bool
-    let action: () -> Void
-
-    @Environment(\.theme) private var theme
-
-    var body: some View {
-        Button(action: action) {
-            label
-                .font(.subheadline)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(
-                    isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary.opacity(0.15)),
-                    in: .capsule
-                )
-                .foregroundStyle(isSelected ? theme.onAccent : .primary)
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-// MARK: - Filter bar (rooms + owners)
-
-private struct InventoryFilterBar: View {
-    let rooms: [Room]
-    let owners: [Owner]
-    @Binding var selectedRoom: Room?
-    @Binding var selectedOwner: Owner?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            if !rooms.isEmpty {
-                ScrollView(.horizontal) {
-                    HStack {
-                        FilterChip("All Rooms", isSelected: selectedRoom == nil) {
-                            selectedRoom = nil
-                        }
-                        ForEach(rooms) { room in
-                            FilterChip(verbatim: room.name, isSelected: selectedRoom == room) {
-                                selectedRoom = selectedRoom == room ? nil : room
-                            }
-                        }
-                    }
-                    .padding(.horizontal)
-                    .padding(.vertical, 6)
-                }
-                .scrollIndicators(.hidden)
-            }
-
-            if !owners.isEmpty {
-                ScrollView(.horizontal) {
-                    HStack {
-                        FilterChip("All Owners", isSelected: selectedOwner == nil) {
-                            selectedOwner = nil
-                        }
-                        ForEach(owners) { owner in
-                            FilterChip(verbatim: owner.name, isSelected: selectedOwner == owner) {
-                                selectedOwner = selectedOwner == owner ? nil : owner
-                            }
-                        }
-                    }
-                    .padding(.horizontal)
-                    .padding(.vertical, 6)
-                }
-                .scrollIndicators(.hidden)
-            }
-
-            Divider()
-        }
-        // Horizontal scroll views extend into the safe area along their axis. With an asymmetric
-        // safe area (an iPhone Duo or a rotated iPhone, where the status bar or camera sits at the
-        // side) the chips would run under it. Clip them to the bar, which respects the safe area.
-        .clipped()
-    }
-}
-
-// MARK: - Item count banner
-
-private struct ItemCountBanner: View {
-    let total: Int
-    let filtered: Int
-    let isFiltered: Bool
-    let filteredPrice: Double
-    let totalPrice: Double
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var currencyCode: String {
-        Locale.current.currency?.identifier ?? "USD"
-    }
-
-    var body: some View {
-        // At accessibility sizes the parts go on separate lines instead of hyphenating mid-word.
-        let isStacked = dynamicTypeSize.isAccessibilitySize
-        let layout = isStacked
-            ? AnyLayout(VStackLayout(alignment: .leading))
-            : AnyLayout(HStackLayout())
-        layout {
-            if isFiltered {
-                Text("\(filtered) of ^[\(total) item](inflect: true)")
-            } else {
-                Text("^[\(total) item](inflect: true)")
-            }
-            if !isStacked {
-                Text("·")
-                    .foregroundStyle(.tertiary)
-            }
-            Text("Overall sum:")
-            Text(isFiltered ? filteredPrice : totalPrice, format: .currency(code: currencyCode))
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            if !isStacked {
-                Spacer()
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .font(.subheadline)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal)
-        .padding(.vertical, 6)
-    }
-}
-
 // MARK: - Grid view
 
 struct InventoryGridView: View {
@@ -184,6 +40,8 @@ struct InventoryGridView: View {
 
     /// The window-wide inspector; only present next to the app sidebar.
     @Environment(InventoryInspection.self) private var inspection: InventoryInspection?
+    /// The menu bar's link to this window.
+    @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
 
     @SceneStorage("inventoryLayout") private var layoutMode = InventoryLayoutMode.grid
 
@@ -192,6 +50,7 @@ struct InventoryGridView: View {
     @State private var showingAddItem = false
     @State private var itemToEdit: InventoryItem?
     @State private var itemToDelete: InventoryItem?
+    @FocusState private var isSearchFocused: Bool
 
     init(room: Room? = nil, usesSidebar: Bool = false) {
         scopeRoom = room
@@ -281,7 +140,7 @@ struct InventoryGridView: View {
                     }
 
                     if !usesSidebar && !items.isEmpty {
-                        ItemCountBanner(
+                        InventoryItemCountBanner(
                             total: items.count,
                             filtered: filteredItems.count,
                             isFiltered: filter.isActive,
@@ -300,6 +159,7 @@ struct InventoryGridView: View {
             .navigationSubtitle(usesSidebar ? summary : Text(verbatim: ""))
             .themedBackground()
             .searchable(text: $filter.searchText, prompt: "Search items")
+            .searchFocused($isSearchFocused)
             .toolbar {
                 if dynamicTypeSize.isAccessibilitySize && (!filterRooms.isEmpty || !owners.isEmpty) {
                     ToolbarItem(placement: .primaryAction) {
@@ -351,21 +211,61 @@ struct InventoryGridView: View {
                 Text("This item, its photo and its document will be deleted. This cannot be undone.")
             }
         }
-        .onAppear(perform: updateInspection)
-        .onChange(of: selection) { updateInspection() }
-        .onChange(of: showsTable) { updateInspection() }
-        .onChange(of: filteredItems) { updateInspection() }
+        .onAppear {
+            updateWindowState()
+            handlePendingCommand()
+        }
+        .onChange(of: selection) { updateWindowState() }
+        .onChange(of: showsTable) { updateWindowState() }
+        .onChange(of: filteredItems) { updateWindowState() }
+        .onChange(of: commands?.pendingCommand) { handlePendingCommand() }
         .onDisappear {
             inspection?.isAvailable = false
             inspection?.selectedItems = []
+            commands?.isInventoryVisible = false
+            commands?.layoutMode = nil
+            commands?.selectedItem = nil
         }
     }
 
-    /// Hands the table selection to the window-wide inspector.
-    private func updateInspection() {
-        guard let inspection else { return }
-        inspection.isAvailable = showsTable
-        inspection.selectedItems = showsTable ? selectedItems : []
+    /// Hands the table selection to the window-wide inspector and the menu bar.
+    private func updateWindowState() {
+        let shownSelection = showsTable ? selectedItems : []
+        inspection?.isAvailable = showsTable
+        inspection?.selectedItems = shownSelection
+        commands?.isInventoryVisible = true
+        commands?.layoutMode = usesSidebar ? layoutMode : nil
+        commands?.selectedItem = shownSelection.first
+    }
+
+    /// Carries out a menu command meant for the inventory.
+    private func handlePendingCommand() {
+        guard let command = commands?.take(where: { Self.handles($0) }) else { return }
+        switch command {
+        case .addItem:
+            showingAddItem = true
+        case .editItem:
+            itemToEdit = selectedItems.first
+        case .duplicateItem:
+            selectedItems.first?.duplicate(in: modelContext)
+        case .deleteItem:
+            itemToDelete = selectedItems.first
+        case .setLayout(let mode):
+            layoutMode = mode
+            updateWindowState()
+        case .focusSearch:
+            isSearchFocused = true
+        default:
+            break
+        }
+    }
+
+    /// The menu commands the inventory carries out itself.
+    private static func handles(_ command: WindowCommand) -> Bool {
+        switch command {
+        case .addItem, .editItem, .duplicateItem, .deleteItem, .setLayout, .focusSearch: true
+        default: false
+        }
     }
 }
 

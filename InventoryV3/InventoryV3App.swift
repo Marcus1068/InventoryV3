@@ -46,7 +46,7 @@ struct InventoryV3App: App {
     }()
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: AppWindow.main) {
             ZStack {
                 ContentView()
                 #if !targetEnvironment(macCatalyst)
@@ -70,6 +70,19 @@ struct InventoryV3App: App {
         .defaultSize(width: 1280, height: 800)
         #endif
         .modelContainer(sharedModelContainer)
+        .commands {
+            InventoryCommands()
+        }
+
+        #if targetEnvironment(macCatalyst)
+        // Settings and About in windows of their own, as Mac apps have them.
+        WindowGroup(for: AuxiliaryWindow.self) { $window in
+            AuxiliaryWindowView(window: window)
+                .themed(by: themeManager)
+        }
+        .defaultSize(width: 560, height: 720)
+        .modelContainer(sharedModelContainer)
+        #endif
 
         // One item in a window of its own, opened from the inventory table.
         WindowGroup("Item", for: InventoryItem.ID.self) { $itemID in

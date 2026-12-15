@@ -28,6 +28,7 @@ struct SidebarRootView: View {
     @SceneStorage("showsInventoryInspector") private var showsInspector = true
     @State private var selection: SidebarDestination? = .allItems
     @State private var inspection = InventoryInspection()
+    @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
 
     var body: some View {
         NavigationSplitView {
@@ -49,12 +50,44 @@ struct SidebarRootView: View {
                 selection = restored
             }
             inspection.isShown = showsInspector
+            commands?.usesSidebar = true
+            commands?.inspection = inspection
+        }
+        .onDisappear {
+            commands?.usesSidebar = false
+            commands?.inspection = nil
+        }
+        .onChange(of: commands?.pendingCommand) { _, command in
+            if let command {
+                showPage(for: command)
+            }
         }
         .onChange(of: selection) { _, newSelection in
             storedSelection = newSelection?.storageData
         }
         .onChange(of: inspection.isShown) { _, isShown in
             showsInspector = isShown
+        }
+    }
+
+    /// Brings up the page that carries out a menu command; that page then takes the command.
+    private func showPage(for command: WindowCommand) {
+        switch command {
+        case .addItem, .focusSearch:
+            if !(selection?.isInventory ?? false) {
+                selection = .allItems
+            }
+        case .addCollection(let list):
+            selection = .manage(list)
+        case .importCSV, .exportCSV:
+            selection = .dataTransfer
+        case .showReport:
+            selection = .reports
+        case .showSettings:
+            _ = commands?.take { $0 == .showSettings }
+            selection = .settings
+        case .editItem, .duplicateItem, .deleteItem, .setLayout:
+            break
         }
     }
 }

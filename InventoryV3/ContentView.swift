@@ -25,13 +25,18 @@ import SwiftData
 /// An iPhone Duo or a resized window switches between the two while the app runs.
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var commands = WindowCommandCenter()
 
     var body: some View {
-        if horizontalSizeClass == .compact {
-            TabRootView()
-        } else {
-            SidebarRootView()
+        Group {
+            if horizontalSizeClass == .compact {
+                TabRootView()
+            } else {
+                SidebarRootView()
+            }
         }
+        .environment(commands)
+        .focusedSceneValue(\.windowCommands, commands)
     }
 }
 

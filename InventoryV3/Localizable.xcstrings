@@ -98,16 +98,16 @@
     },
     "%lld of ^[%lld item](inflect: true) · %@": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld of ^[%2$lld item](inflect: true) · %3$@"
-          }
-        },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld von ^[%2$lld Gegenstand](inflect: true) · %3$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of ^[%2$lld item](inflect: true) · %3$@"
           }
         }
       }
@@ -151,6 +151,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Über"
+          }
+        }
+      }
+    },
+    "About Inventory App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Inventory App"
           }
         }
       }
@@ -601,6 +611,16 @@
         }
       }
     },
+    "Delete Item…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstand löschen …"
+          }
+        }
+      }
+    },
     "Detail Pages": {
       "localizations": {
         "de": {
@@ -647,6 +667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duplizieren"
+          }
+        }
+      }
+    },
+    "Duplicate Item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstand duplizieren"
           }
         }
       }
@@ -751,6 +781,16 @@
         }
       }
     },
+    "Export CSV…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV exportieren …"
+          }
+        }
+      }
+    },
     "Export to CSV": {
       "localizations": {
         "de": {
@@ -797,6 +837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filter"
+          }
+        }
+      }
+    },
+    "Find Item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstand suchen"
           }
         }
       }
@@ -861,12 +911,32 @@
         }
       }
     },
+    "Hide Inspector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informationen ausblenden"
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Import"
+          }
+        }
+      }
+    },
+    "Import CSV…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV importieren …"
           }
         }
       }
@@ -921,12 +991,32 @@
         }
       }
     },
+    "Inventory App Website": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website von Inventory App"
+          }
+        }
+      }
+    },
     "Inventory Report": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Inventarbericht"
+          }
+        }
+      }
+    },
+    "Inventory Report…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventarbericht …"
           }
         }
       }
@@ -1077,6 +1167,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu"
+          }
+        }
+      }
+    },
+    "New Brand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Marke"
+          }
+        }
+      }
+    },
+    "New Category": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Kategorie"
+          }
+        }
+      }
+    },
+    "New Item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Gegenstand"
+          }
+        }
+      }
+    },
+    "New Owner": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Besitzer"
+          }
+        }
+      }
+    },
+    "New Room": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Raum"
+          }
+        }
+      }
+    },
+    "New Window": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Fenster"
           }
         }
       }
@@ -1407,6 +1567,16 @@
         }
       }
     },
+    "Privacy Policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "de": {
@@ -1657,12 +1827,32 @@
         }
       }
     },
+    "Settings…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen …"
+          }
+        }
+      }
+    },
     "Share PDF": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "PDF teilen"
+          }
+        }
+      }
+    },
+    "Show Inspector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informationen einblenden"
           }
         }
       }
@@ -2049,16 +2239,36 @@
     },
     "^[%lld item](inflect: true) · %@": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%1$lld Gegenstand](inflect: true) · %2$@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "new",
             "value": "^[%1$lld item](inflect: true) · %2$@"
           }
-        },
+        }
+      }
+    },
+    "as Grid": {
+      "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "^[%1$lld Gegenstand](inflect: true) · %2$@"
+            "value": "als Raster"
+          }
+        }
+      }
+    },
+    "as List": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "als Liste"
           }
         }
       }

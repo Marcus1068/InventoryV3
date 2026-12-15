@@ -28,6 +28,7 @@ struct OwnersListView: View {
     var body: some View {
         ManagedCollectionList(
             models: owners,
+            destination: .owners,
             title: "Owners",
             addTitle: "Add Owner",
             emptyTitle: "No Owners",

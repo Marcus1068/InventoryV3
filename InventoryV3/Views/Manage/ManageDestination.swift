@@ -36,6 +36,16 @@ enum ManageDestination: String, Hashable, Codable, CaseIterable, Identifiable {
         }
     }
 
+    /// The menu item that adds one, e.g. "New Room".
+    var newTitle: LocalizedStringResource {
+        switch self {
+        case .rooms: "New Room"
+        case .brands: "New Brand"
+        case .categories: "New Category"
+        case .owners: "New Owner"
+        }
+    }
+
     var symbolName: String {
         switch self {
         case .rooms: "house"

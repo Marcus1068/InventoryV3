@@ -22,6 +22,8 @@ import SwiftUI
 
 struct ReportsView: View {
     @State private var showingReport = false
+    /// The menu bar's link to this window.
+    @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
 
     var body: some View {
         NavigationStack {
@@ -71,6 +73,15 @@ struct ReportsView: View {
                 InventoryReportView()
                     .presentationSizing(.page)
             }
+        }
+        .onAppear(perform: handlePendingCommand)
+        .onChange(of: commands?.pendingCommand) { handlePendingCommand() }
+    }
+
+    /// Inventory Report… from the File menu.
+    private func handlePendingCommand() {
+        if commands?.take(where: { $0 == .showReport }) != nil {
+            showingReport = true
         }
     }
 }
