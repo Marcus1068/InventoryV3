@@ -74,6 +74,38 @@ struct SymbolCatalogTests {
         #expect(missing.isEmpty, "Not in the catalog: \(missing)")
     }
 
+    @Test("Symbols newer than iOS 26.2 name the release that added them")
+    func releases() throws {
+        // The system's own list of when each symbol arrived, by year: 2026 is iOS 27.0.
+        let url = URL(filePath: "/System/Library/CoreServices/CoreGlyphs.bundle/Contents/Resources/")
+            .appending(path: "name_availability.plist")
+        let data = try Data(contentsOf: url)
+        let plist = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+        let years = try #require(plist["symbols"] as? [String: String])
+        let releases: [String: SymbolRelease] = ["2026": .v27, "2026.2": .v27x2, "2026.3": .v27x3]
+        for entry in SymbolGroup.allCases.flatMap(\.entries) {
+            let year = try #require(years[entry.name], "\(entry.name) is not a system symbol")
+            let isNew = year.compare("2025.1", options: .numeric) == .orderedDescending
+            if isNew {
+                #expect(entry.since == releases[year], "\(entry.name) came with \(year)")
+            } else {
+                #expect(entry.since == nil, "\(entry.name) is old enough for iOS 26.2")
+            }
+        }
+    }
+
+    @Test("Symbols this system lacks are left out of the picker")
+    func unavailableHidden() {
+        let all = SymbolCatalog.groups(for: .category, matching: "", isAvailable: { _ in true })
+        let old = SymbolCatalog.groups(for: .category, matching: "", isAvailable: { $0.since == nil })
+        let sports = { (groups: [(group: SymbolGroup, entries: [SymbolEntry])]) in
+            groups.first { $0.group == .sports }?.entries.map(\.name) ?? []
+        }
+        #expect(sports(all).contains("kettlebell"))
+        #expect(!sports(old).contains("kettlebell"))
+        #expect(sports(old).contains("dumbbell"))
+    }
+
     @Test("The most used symbols come first, at most the limit")
     func mostUsed() {
         let used = SymbolCatalog.mostUsed(["tv", "house", "tv", "", "sofa", "house", "tv"], limit: 2)

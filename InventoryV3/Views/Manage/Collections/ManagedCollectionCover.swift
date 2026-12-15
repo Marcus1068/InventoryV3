@@ -43,7 +43,7 @@ struct ManagedCollectionCover<Model: ManagedCollection>: View {
                 }
                 .accessibilityHidden(true)
         } else {
-            InventoryItemPlaceholder(symbolName: model.symbolName, color: color)
+            InventoryItemPlaceholder(symbolName: model.displaySymbolName, color: color)
         }
     }
 }

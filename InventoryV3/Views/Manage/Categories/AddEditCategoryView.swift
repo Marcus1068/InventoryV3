@@ -66,7 +66,7 @@ struct AddEditCategoryView: View {
                         HStack {
                             Text("Symbol")
                             Spacer()
-                            Image(systemName: sfSymbol)
+                            Image(systemName: SystemSymbol.name(sfSymbol, fallback: "square.grid.2x2"))
                                 .foregroundStyle(
                                     SymbolColor.color(named: symbolColor).map { AnyShapeStyle($0) }
                                         ?? AnyShapeStyle(.secondary)

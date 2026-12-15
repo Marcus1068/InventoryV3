@@ -35,7 +35,7 @@ struct DamageClaimPhoto: View {
             } else {
                 ZStack {
                     ReportStyle.accent.opacity(0.10)
-                    Image(systemName: item.category?.sfSymbol ?? "square.grid.2x2")
+                    Image(systemName: item.category?.displaySymbolName ?? "square.grid.2x2")
                         .font(.largeTitle)
                         .foregroundStyle(ReportStyle.accent)
                 }

@@ -40,7 +40,7 @@ struct ReportItemRow: View {
                     .foregroundStyle(.primary)
                 HStack(spacing: 4) {
                     if let category = item.category {
-                        Label(category.name, systemImage: category.sfSymbol)
+                        Label(category.name, systemImage: category.displaySymbolName)
                     }
                     if let brand = item.brand {
                         Text(verbatim: "·")
@@ -81,7 +81,7 @@ private struct ReportItemThumbnail: View {
             } else {
                 ZStack {
                     ReportStyle.accent.opacity(0.10)
-                    Image(systemName: item.category?.sfSymbol ?? "square.grid.2x2")
+                    Image(systemName: item.category?.displaySymbolName ?? "square.grid.2x2")
                         .foregroundStyle(ReportStyle.accent)
                         .font(.subheadline)
                 }

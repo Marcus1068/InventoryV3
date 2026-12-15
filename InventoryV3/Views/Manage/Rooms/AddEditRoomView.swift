@@ -71,7 +71,7 @@ struct AddEditRoomView: View {
                         HStack {
                             Text("Symbol")
                             Spacer()
-                            Image(systemName: sfSymbol)
+                            Image(systemName: SystemSymbol.name(sfSymbol, fallback: "house"))
                                 .foregroundStyle(
                                     SymbolColor.color(named: symbolColor).map { AnyShapeStyle($0) }
                                         ?? AnyShapeStyle(.secondary)

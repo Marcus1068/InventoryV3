@@ -60,7 +60,7 @@ struct InventoryItemPresentation {
         hasDocument = item.pdfData != nil
         lentTo = item.isLent ? item.lentTo : nil
         disposal = item.disposal
-        placeholderSymbol = item.category?.sfSymbol ?? "shippingbox"
+        placeholderSymbol = item.category?.displaySymbolName ?? "shippingbox"
         placeholderColorKey = item.category?.name ?? ""
         placeholderColorName = item.category?.symbolColor
     }

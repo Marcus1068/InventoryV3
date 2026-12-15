@@ -27,6 +27,8 @@ protocol ManagedCollection: NamedModel {
     var items: [InventoryItem]? { get }
     /// Symbol for the cover when there is no picture.
     var symbolName: String { get }
+    /// Symbol drawn when this system lacks the chosen one, e.g. one picked on a newer release.
+    static var fallbackSymbolName: String { get }
     /// The picture on the cover, if the model has one.
     var coverImageData: Data? { get }
     /// Letters drawn on the cover instead of the symbol, for models named after people.
@@ -39,15 +41,18 @@ extension ManagedCollection {
     var coverImageData: Data? { nil }
     var coverMonogram: String? { nil }
     var symbolColor: String? { nil }
+    static var fallbackSymbolName: String { "square.grid.2x2" }
 }
 
 extension Room: ManagedCollection {
     var symbolName: String { sfSymbol }
+    static var fallbackSymbolName: String { "house" }
     var coverImageData: Data? { photoData }
 }
 
 extension Brand: ManagedCollection {
     var symbolName: String { sfSymbol }
+    static var fallbackSymbolName: String { "tag" }
 }
 
 extension ItemCategory: ManagedCollection {

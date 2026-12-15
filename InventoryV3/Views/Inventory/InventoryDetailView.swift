@@ -39,7 +39,7 @@ private struct PhotoSection: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             } else {
-                Image(systemName: item.category?.sfSymbol ?? "square.grid.2x2")
+                Image(systemName: item.category?.displaySymbolName ?? "square.grid.2x2")
                     .font(.system(size: 64))
                     .foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, minHeight: 140)
@@ -108,7 +108,7 @@ private struct ClassifySection: View {
                         }
                         SymbolValue(
                             name: room.name,
-                            systemImage: room.sfSymbol,
+                            systemImage: room.displaySymbolName,
                             color: SymbolColor.color(named: room.symbolColor)
                         )
                     }
@@ -118,7 +118,7 @@ private struct ClassifySection: View {
                 LabeledContent("Brand") {
                     SymbolValue(
                         name: brand.name,
-                        systemImage: brand.sfSymbol,
+                        systemImage: brand.displaySymbolName,
                         color: SymbolColor.color(named: brand.symbolColor)
                     )
                 }
@@ -127,7 +127,7 @@ private struct ClassifySection: View {
                 LabeledContent("Category") {
                     SymbolValue(
                         name: category.name,
-                        systemImage: category.sfSymbol,
+                        systemImage: category.displaySymbolName,
                         color: SymbolColor.color(named: category.symbolColor)
                     )
                 }

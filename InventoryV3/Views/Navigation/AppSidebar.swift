@@ -39,7 +39,7 @@ struct AppSidebar: View {
                     Label {
                         Text(verbatim: room.name)
                     } icon: {
-                        Image(systemName: room.sfSymbol)
+                        Image(systemName: room.displaySymbolName)
                             .foregroundStyle(
                                 SymbolColor.color(named: room.symbolColor).map { AnyShapeStyle($0) }
                                     ?? AnyShapeStyle(.tint)

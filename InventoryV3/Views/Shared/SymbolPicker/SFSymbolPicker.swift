@@ -41,7 +41,7 @@ struct SFSymbolPicker: View {
         case .brand: brands.map(\.sfSymbol)
         case .category: categories.map(\.sfSymbol)
         }
-        return SymbolCatalog.mostUsed(symbols)
+        return SymbolCatalog.mostUsed(symbols.filter { SystemSymbol.exists($0) })
     }
 
     var body: some View {

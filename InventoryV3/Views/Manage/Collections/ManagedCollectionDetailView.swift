@@ -53,7 +53,7 @@ struct ManagedCollectionDetailView<Model: ManagedCollection, Editor: View>: View
                     if items.isEmpty {
                         ContentUnavailableView(
                             "No Items",
-                            systemImage: model.symbolName,
+                            systemImage: model.displaySymbolName,
                             description: Text("Items you assign here appear on this page.")
                         )
                     } else {

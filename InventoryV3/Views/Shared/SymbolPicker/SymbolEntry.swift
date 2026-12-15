@@ -26,11 +26,17 @@ nonisolated struct SymbolEntry: Hashable, Sendable {
     let name: String
     /// Extra search words, in German and English, beyond the words in the name.
     let keywords: String
+    /// The release that added the symbol, if it is newer than the deployment target.
+    let since: SymbolRelease?
 
-    init(_ name: String, _ keywords: String = "") {
+    init(_ name: String, _ keywords: String = "", since: SymbolRelease? = nil) {
         self.name = name
         self.keywords = keywords
+        self.since = since
     }
+
+    /// Whether this device can draw the symbol.
+    var isAvailable: Bool { since?.isAvailable ?? true }
 
     /// The words of the symbol name, such as "cup and saucer" for "cup.and.saucer".
     var nameWords: String { name.replacing(".", with: " ") }

@@ -163,21 +163,21 @@ private struct ClassifySection: View {
             Picker("Room", selection: $viewModel.selectedRoom) {
                 Text("Select Room").tag(Optional<Room>.none)
                 ForEach(rooms) { room in
-                    Label(room.name, systemImage: room.sfSymbol).tag(Optional(room))
+                    Label(room.name, systemImage: room.displaySymbolName).tag(Optional(room))
                 }
             }
             addNewButton("Add New Room…") { addRelatedSheet = .room }
             Picker("Brand", selection: $viewModel.selectedBrand) {
                 Text("Select Brand").tag(Optional<Brand>.none)
                 ForEach(brands) { brand in
-                    Label(brand.name, systemImage: brand.sfSymbol).tag(Optional(brand))
+                    Label(brand.name, systemImage: brand.displaySymbolName).tag(Optional(brand))
                 }
             }
             addNewButton("Add New Brand…") { addRelatedSheet = .brand }
             Picker("Category", selection: $viewModel.selectedCategory) {
                 Text("Select Category").tag(Optional<ItemCategory>.none)
                 ForEach(categories) { category in
-                    Label(category.name, systemImage: category.sfSymbol).tag(Optional(category))
+                    Label(category.name, systemImage: category.displaySymbolName).tag(Optional(category))
                 }
             }
             addNewButton("Add New Category…") { addRelatedSheet = .category }

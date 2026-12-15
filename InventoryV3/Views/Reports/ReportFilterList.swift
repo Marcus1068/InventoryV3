@@ -48,7 +48,7 @@ struct ReportFilterList<Model: ManagedCollection>: View {
                     } label: {
                         ReportFilterRow(
                             title: Text(verbatim: model.name),
-                            symbolName: model.symbolName,
+                            symbolName: model.displaySymbolName,
                             isSelected: selection.contains(id)
                         )
                     }

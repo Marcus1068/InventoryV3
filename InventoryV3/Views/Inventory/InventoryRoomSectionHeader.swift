@@ -76,7 +76,7 @@ private struct RoomHeaderIcon: View {
                 .clipShape(.circle)
                 .accessibilityHidden(true)
         } else {
-            Image(systemName: room?.sfSymbol ?? "house")
+            Image(systemName: room?.displaySymbolName ?? "house")
                 .foregroundStyle(
                     SymbolColor.color(named: room?.symbolColor).map { AnyShapeStyle($0) } ?? AnyShapeStyle(.secondary)
                 )

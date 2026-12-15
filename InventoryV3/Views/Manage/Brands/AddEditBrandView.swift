@@ -66,7 +66,7 @@ struct AddEditBrandView: View {
                         HStack {
                             Text("Symbol")
                             Spacer()
-                            Image(systemName: sfSymbol)
+                            Image(systemName: SystemSymbol.name(sfSymbol, fallback: "tag"))
                                 .foregroundStyle(
                                     SymbolColor.color(named: symbolColor).map { AnyShapeStyle($0) }
                                         ?? AnyShapeStyle(.secondary)
