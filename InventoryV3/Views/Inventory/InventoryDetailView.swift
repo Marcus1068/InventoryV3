@@ -106,18 +106,18 @@ private struct ClassifySection: View {
                                 .frame(width: 32, height: 32)
                                 .clipShape(.rect(cornerRadius: 6))
                         }
-                        Label(room.name, systemImage: room.sfSymbol)
+                        SymbolValue(name: room.name, systemImage: room.sfSymbol)
                     }
                 }
             }
             if let brand = item.brand {
                 LabeledContent("Brand") {
-                    Label(brand.name, systemImage: brand.sfSymbol)
+                    SymbolValue(name: brand.name, systemImage: brand.sfSymbol)
                 }
             }
             if let category = item.category {
                 LabeledContent("Category") {
-                    Label(category.name, systemImage: category.sfSymbol)
+                    SymbolValue(name: category.name, systemImage: category.sfSymbol)
                 }
             }
             if let owner = item.owner {

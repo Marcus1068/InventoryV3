@@ -18,21 +18,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import SwiftData
 import SwiftUI
 
 /// Who has the item, or where it went, in the item details. Shows nothing for an item at home.
 struct ItemStatusDetails: View {
     let item: InventoryItem
 
+    @Environment(\.modelContext) private var modelContext
+
     var body: some View {
         if let disposal = item.disposal {
             Section("Status") {
                 LabeledContent("Status") {
-                    Label {
-                        Text(disposal.title)
-                    } icon: {
-                        Image(systemName: disposal.symbolName)
-                    }
+                    SymbolValue(name: String(localized: disposal.title), systemImage: disposal.symbolName)
                 }
                 if let date = item.disposalDate {
                     LabeledContent("Date", value: date.formatted(date: .abbreviated, time: .omitted))
@@ -59,6 +58,8 @@ struct ItemStatusDetails: View {
                     withAnimation {
                         item.markReturned()
                     }
+                    // Saved right away so the change survives a quit and the return reminder is removed.
+                    try? modelContext.save()
                 }
             }
         }
