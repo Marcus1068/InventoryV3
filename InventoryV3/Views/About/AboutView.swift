@@ -220,6 +220,13 @@ struct AboutView: View {
                             description: """
                                 On the Mac, windows can be resized freely, and the sidebar keeps its width.
                                 """
+                        ),
+                        WhatsNewFeature(
+                            icon: "questionmark.bubble",
+                            title: "Help & Support",
+                            description: """
+                                Answers to common questions in English and German, one tap away under Help.
+                                """
                         )
                     ]
                 )
