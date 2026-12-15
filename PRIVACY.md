@@ -20,8 +20,8 @@ does not collect, receive or see any of it.
 
 The app stores the information you add:
 
-- **Inventory items:** name, price, serial number, warranty, remarks, date added, an optional photo
-  and an optional PDF document such as a receipt.
+- **Inventory items:** name, price, serial number, purchase date, warranty, remarks, date added, an
+  optional photo and an optional PDF document such as a receipt.
 - **Rooms, brands, categories and owners**, including optional photos of rooms and owners.
 
 ### Where this data is stored
