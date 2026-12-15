@@ -30,6 +30,7 @@ private struct ThemedRoot: ViewModifier {
             .environment(manager)
             .environment(\.theme, manager.theme)
             .tint(manager.theme.accent)
+            .macWindowTint(manager.theme.accent)
             .preferredColorScheme(manager.appearance.colorScheme)
     }
 }

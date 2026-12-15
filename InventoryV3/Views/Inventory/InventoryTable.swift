@@ -33,9 +33,28 @@ struct InventoryTable: View {
 
     @Environment(\.openWindow) private var openWindow
     @State private var sortOrder = [KeyPathComparator(\InventoryItem.name, comparator: .localizedStandard)]
+    /// Holds the hidden columns, which View > Columns changes.
+    @Environment(WindowCommandCenter.self) private var commands: WindowCommandCenter?
+    @State private var fallbackCommands = WindowCommandCenter()
+    // App-wide, like the Finder's column choice, so new windows and relaunches keep it.
+    @AppStorage("inventoryTableColumns") private var storedColumns: Data?
+
+    private var center: WindowCommandCenter { commands ?? fallbackCommands }
+
+    private var columnCustomization: Binding<TableColumnCustomization<InventoryItem>> {
+        Binding(
+            get: { center.tableColumns },
+            set: { center.tableColumns = $0 }
+        )
+    }
 
     var body: some View {
-        Table(of: InventoryItem.self, selection: $selection, sortOrder: $sortOrder) {
+        Table(
+            of: InventoryItem.self,
+            selection: $selection,
+            sortOrder: $sortOrder,
+            columnCustomization: columnCustomization
+        ) {
             InventoryTableColumns()
         } rows: {
             ForEach(items.sorted(using: sortOrder)) { item in
@@ -52,6 +71,18 @@ struct InventoryTable: View {
                 Divider()
                 InventoryItemContextMenu(item: item, onEdit: onEdit, onDelete: onDelete)
             }
+        }
+        .onAppear {
+            if let restored = TableColumnCustomization<InventoryItem>(storageData: storedColumns) {
+                center.tableColumns = restored
+            }
+            center.isTableVisible = true
+        }
+        .onDisappear {
+            center.isTableVisible = false
+        }
+        .onChange(of: center.tableColumns) { _, customization in
+            storedColumns = customization.storageData
         }
     }
 }

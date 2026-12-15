@@ -20,6 +20,7 @@
 
 import Foundation
 import Observation
+import SwiftUI
 
 /// Connects the menu bar with one main window. The window's views report what they show,
 /// which decides the menu items that are enabled; menu items send a `WindowCommand` that
@@ -39,6 +40,10 @@ final class WindowCommandCenter {
     var selectedItem: InventoryItem?
     /// The window's inspector, next to the sidebar.
     var inspection: InventoryInspection?
+    /// Whether the inventory table is on screen, so View > Columns applies to it.
+    var isTableVisible = false
+    /// The hidden columns of the window's inventory table.
+    var tableColumns = TableColumnCustomization<InventoryItem>()
 
     var canAddItem: Bool { usesSidebar || isInventoryVisible }
     var canNavigate: Bool { usesSidebar }

@@ -152,6 +152,15 @@ struct InventoryCommands: Commands {
             }
             .keyboardShortcut("i", modifiers: [.command, .option])
             .disabled(!(commands?.canToggleInspector ?? false))
+
+            Menu("Columns") {
+                ForEach(InventoryTableColumn.allCases) { column in
+                    Toggle(isOn: columnBinding(column)) {
+                        Text(column.title)
+                    }
+                }
+            }
+            .disabled(!(commands?.isTableVisible ?? false))
         }
 
         SidebarCommands()
@@ -164,5 +173,13 @@ struct InventoryCommands: Commands {
                 openURL(AppLinks.privacyPolicy)
             }
         }
+    }
+
+    /// Shows or hides a column of the inventory table in the window in front.
+    private func columnBinding(_ column: InventoryTableColumn) -> Binding<Bool> {
+        Binding(
+            get: { commands?.tableColumns.isShown(column) ?? true },
+            set: { commands?.tableColumns.setShown(column, $0) }
+        )
     }
 }

@@ -103,12 +103,32 @@ struct InventoryGridView: View {
     }
 
     /// "12 items · €4,380.00", or "3 of 12 items · …" while searching or filtering.
-    private var summary: Text {
+    private var summary: AttributedString {
         let sum = filteredItems.totalPrice.formatted(.currency(code: InventoryItemPresentation.currencyCode))
         if filter.isActive {
-            return Text("\(filteredItems.count) of ^[\(scopeItems.count) item](inflect: true) · \(sum)")
+            return AttributedString(
+                localized: "\(filteredItems.count) of ^[\(scopeItems.count) item](inflect: true) · \(sum)"
+            )
         }
-        return Text("^[\(scopeItems.count) item](inflect: true) · \(sum)")
+        return AttributedString(localized: "^[\(scopeItems.count) item](inflect: true) · \(sum)")
+    }
+
+    /// The summary next to the sidebar: below the title on iPad, in a status bar on the Mac,
+    /// where the subtitle is not shown. On iPhone the banner below the filters shows it.
+    private var subtitle: AttributedString {
+        #if targetEnvironment(macCatalyst)
+        AttributedString()
+        #else
+        usesSidebar ? summary : AttributedString()
+        #endif
+    }
+
+    private var showsStatusBar: Bool {
+        #if targetEnvironment(macCatalyst)
+        usesSidebar && !items.isEmpty
+        #else
+        false
+        #endif
     }
 
     var body: some View {
@@ -171,7 +191,12 @@ struct InventoryGridView: View {
             }
             .navigationTitle(title)
             // Only next to the sidebar; on iPhone the banner below the filters shows the same.
-            .navigationSubtitle(usesSidebar ? summary : Text(verbatim: ""))
+            .navigationSubtitle(Text(subtitle))
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if showsStatusBar {
+                    InventoryStatusBar(summary: summary)
+                }
+            }
             .themedBackground()
             .searchable(text: $filter.searchText, prompt: "Search items")
             .searchFocused($isSearchFocused)

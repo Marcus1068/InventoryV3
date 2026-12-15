@@ -531,6 +531,16 @@
         }
       }
     },
+    "Columns": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spalten"
+          }
+        }
+      }
+    },
     "Could not read the file. Make sure it is a valid UTF-8 CSV.": {
       "localizations": {
         "de": {

@@ -21,7 +21,8 @@
 import SwiftUI
 
 /// The sortable columns of the inventory table. Double-clicking any cell opens the item
-/// in its own window on the Mac.
+/// in its own window on the Mac. Columns are hidden from View > Columns; each has a stable
+/// customization id, as the saved layout refers to it.
 struct InventoryTableColumns: TableColumnContent {
     typealias TableRowValue = InventoryItem
     typealias TableColumnSortComparator = KeyPathComparator<InventoryItem>
@@ -33,31 +34,40 @@ struct InventoryTableColumns: TableColumnContent {
                 .opensItemWindowOnDoubleClick(item.id)
         }
         .width(min: 160, ideal: 220)
+        .customizationID("name")
+        // The name identifies the row, so it cannot be hidden.
+        .disabledCustomizationBehavior(.visibility)
         TableColumn("Room", value: \.roomName, comparator: .localizedStandard) { item in
             Text(verbatim: item.roomName)
                 .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.room.rawValue)
         TableColumn("Brand", value: \.brandName, comparator: .localizedStandard) { item in
             Text(verbatim: item.brandName)
                 .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.brand.rawValue)
         TableColumn("Category", value: \.categoryName, comparator: .localizedStandard) { item in
             Text(verbatim: item.categoryName)
                 .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.category.rawValue)
         TableColumn("Owner", value: \.ownerName, comparator: .localizedStandard) { item in
             Text(verbatim: item.ownerName)
                 .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.owner.rawValue)
         TableColumn("Price", value: \.price) { item in
             Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
                 .monospacedDigit()
                 .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.price.rawValue)
         TableColumn("Added", value: \.dateAdded) { item in
             Text(item.dateAdded, format: .dateTime.day().month().year())
                 .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.added.rawValue)
         TableColumn("Warranty Until", value: \.warrantyEndSortKey) { item in
             Group {
                 if let warrantyEnd = item.warrantyEnd {
@@ -68,5 +78,6 @@ struct InventoryTableColumns: TableColumnContent {
             }
             .opensItemWindowOnDoubleClick(item.id)
         }
+        .customizationID(InventoryTableColumn.warrantyUntil.rawValue)
     }
 }
