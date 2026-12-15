@@ -67,6 +67,19 @@ struct InventoryGridView: View {
 
     private var showsTable: Bool { usesSidebar && layoutMode == .list }
 
+    /// On the Mac a click on a tile selects it for the inspector, as in the Finder;
+    /// on iPad a tap opens the item.
+    private var selectsInGrid: Bool {
+        #if targetEnvironment(macCatalyst)
+        usesSidebar
+        #else
+        false
+        #endif
+    }
+
+    /// Whether the selection is shown in the inspector next to the sidebar.
+    private var showsInspector: Bool { showsTable || selectsInGrid }
+
     /// With the sidebar, rooms are picked there instead of in the filter bar.
     private var filterRooms: [Room] { usesSidebar ? [] : rooms }
 
@@ -119,6 +132,8 @@ struct InventoryGridView: View {
                 } else {
                     InventoryGroupedGrid(
                         groups: RoomGroup.grouping(filteredItems),
+                        selectsInPlace: selectsInGrid,
+                        selection: $selection,
                         onEdit: { itemToEdit = $0 },
                         onDelete: { itemToDelete = $0 }
                     )
@@ -176,7 +191,7 @@ struct InventoryGridView: View {
                         showingAddItem = true
                     }
                 }
-                if showsTable {
+                if showsInspector {
                     ToolbarItem(placement: .primaryAction) {
                         Button("Inspector", systemImage: "sidebar.right") {
                             inspection?.isShown.toggle()
@@ -216,7 +231,7 @@ struct InventoryGridView: View {
             handlePendingCommand()
         }
         .onChange(of: selection) { updateWindowState() }
-        .onChange(of: showsTable) { updateWindowState() }
+        .onChange(of: showsInspector) { updateWindowState() }
         .onChange(of: filteredItems) { updateWindowState() }
         .onChange(of: commands?.pendingCommand) { handlePendingCommand() }
         .onDisappear {
@@ -228,10 +243,10 @@ struct InventoryGridView: View {
         }
     }
 
-    /// Hands the table selection to the window-wide inspector and the menu bar.
+    /// Hands the selection to the window-wide inspector and the menu bar.
     private func updateWindowState() {
-        let shownSelection = showsTable ? selectedItems : []
-        inspection?.isAvailable = showsTable
+        let shownSelection = showsInspector ? selectedItems : []
+        inspection?.isAvailable = showsInspector
         inspection?.selectedItems = shownSelection
         commands?.isInventoryVisible = true
         commands?.layoutMode = usesSidebar ? layoutMode : nil
@@ -247,7 +262,10 @@ struct InventoryGridView: View {
         case .editItem:
             itemToEdit = selectedItems.first
         case .duplicateItem:
-            selectedItems.first?.duplicate(in: modelContext)
+            // Selects the copy, as the Finder does.
+            if let copy = selectedItems.first?.duplicate(in: modelContext) {
+                selection = copy.id
+            }
         case .deleteItem:
             itemToDelete = selectedItems.first
         case .setLayout(let mode):

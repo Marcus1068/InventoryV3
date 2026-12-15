@@ -1557,6 +1557,16 @@
         }
       }
     },
+    "Print…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drucken …"
+          }
+        }
+      }
+    },
     "Privacy": {
       "localizations": {
         "de": {

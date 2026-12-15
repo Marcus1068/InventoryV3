@@ -27,6 +27,7 @@ struct AppSidebar: View {
 
     @Query(sort: \Room.name) private var rooms: [Room]
     @Query private var items: [InventoryItem]
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         List(selection: $selection) {
@@ -42,6 +43,10 @@ struct AppSidebar: View {
                     }
                     .badge(room.items?.count ?? 0)
                     .tag(SidebarDestination.room(room.persistentModelID))
+                    // Items dragged from the inventory move to this room.
+                    .dropDestination(for: InventoryItemsTransfer.self) { transfers, _ in
+                        InventoryItem.move(transfers.flatMap(\.itemIDs), to: room, in: modelContext)
+                    }
                 }
             }
 

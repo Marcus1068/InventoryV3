@@ -22,8 +22,12 @@ import SwiftUI
 
 /// The scrolling inventory: one pinned section per room, each with a grid of tiles.
 /// Columns widen with the text size; at accessibility sizes there is a single column of rows.
+/// Tapping a tile opens the item, or, with `selectsInPlace`, selects it for the inspector.
+/// Tiles can be dragged onto a room in the sidebar.
 struct InventoryGroupedGrid: View {
     let groups: [RoomGroup]
+    let selectsInPlace: Bool
+    @Binding var selection: InventoryItem.ID?
     let onEdit: (InventoryItem) -> Void
     let onDelete: (InventoryItem) -> Void
 
@@ -43,10 +47,21 @@ struct InventoryGroupedGrid: View {
                     Section {
                         LazyVGrid(columns: columns, spacing: 12) {
                             ForEach(group.items) { item in
-                                NavigationLink(value: item) {
-                                    InventoryGridItemView(item: item)
+                                Group {
+                                    if selectsInPlace {
+                                        InventorySelectableTile(
+                                            item: item,
+                                            isSelected: selection == item.id,
+                                            onSelect: { selection = item.id }
+                                        )
+                                    } else {
+                                        NavigationLink(value: item) {
+                                            InventoryGridItemView(item: item)
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
                                 }
-                                .buttonStyle(.plain)
+                                .draggable(InventoryItemsTransfer([item]))
                                 .contextMenu {
                                     InventoryItemContextMenu(item: item, onEdit: onEdit, onDelete: onDelete)
                                 }

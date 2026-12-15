@@ -22,11 +22,11 @@ import SwiftData
 import SwiftUI
 
 /// The inventory as a table with sortable columns, for regular width.
-/// On the Mac, double-click opens an item in its own window.
+/// On the Mac, double-click opens an item in its own window. The table selects one row:
+/// under Mac Catalyst and on iPad a SwiftUI table selects several only in edit mode, and even
+/// then it kept a single row on the Mac.
 struct InventoryTable: View {
     let items: [InventoryItem]
-    /// One selected row. Multiple selection comes with the Mac selection work; on iOS a set
-    /// selection only works in edit mode.
     @Binding var selection: InventoryItem.ID?
     let onEdit: (InventoryItem) -> Void
     let onDelete: (InventoryItem) -> Void
@@ -35,63 +35,23 @@ struct InventoryTable: View {
     @State private var sortOrder = [KeyPathComparator(\InventoryItem.name, comparator: .localizedStandard)]
 
     var body: some View {
-        Table(items.sorted(using: sortOrder), selection: $selection, sortOrder: $sortOrder) {
-            TableColumn("Name", value: \.name, comparator: .localizedStandard) { item in
-                InventoryTableNameCell(item: item)
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            .width(min: 160, ideal: 220)
-            TableColumn("Room", value: \.roomName, comparator: .localizedStandard) { item in
-                Text(verbatim: item.roomName)
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            TableColumn("Brand", value: \.brandName, comparator: .localizedStandard) { item in
-                Text(verbatim: item.brandName)
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            TableColumn("Category", value: \.categoryName, comparator: .localizedStandard) { item in
-                Text(verbatim: item.categoryName)
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            TableColumn("Owner", value: \.ownerName, comparator: .localizedStandard) { item in
-                Text(verbatim: item.ownerName)
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            TableColumn("Price", value: \.price) { item in
-                Text(item.price, format: .currency(code: InventoryItemPresentation.currencyCode))
-                    .monospacedDigit()
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            TableColumn("Added", value: \.dateAdded) { item in
-                Text(item.dateAdded, format: .dateTime.day().month().year())
-                    .opensItemWindowOnDoubleClick(item.id)
-            }
-            TableColumn("Warranty Until", value: \.warrantyEndSortKey) { item in
-                Group {
-                    if let warrantyEnd = item.warrantyEnd {
-                        Text(warrantyEnd, format: .dateTime.day().month().year())
-                    } else {
-                        Text(verbatim: "")
-                    }
-                }
-                .opensItemWindowOnDoubleClick(item.id)
+        Table(of: InventoryItem.self, selection: $selection, sortOrder: $sortOrder) {
+            InventoryTableColumns()
+        } rows: {
+            ForEach(items.sorted(using: sortOrder)) { item in
+                // Drag a row onto a room in the sidebar to move the item there.
+                TableRow(item)
+                    .draggable(InventoryItemsTransfer([item]))
             }
         }
-        .contextMenu(
-            forSelectionType: InventoryItem.ID.self,
-            menu: { ids in
-                if ids.count == 1, let item = item(for: ids.first) {
-                    Button("Open in New Window", systemImage: "macwindow") {
-                        openWindow(value: item.id)
-                    }
-                    Divider()
-                    InventoryItemContextMenu(item: item, onEdit: onEdit, onDelete: onDelete)
+        .contextMenu(forSelectionType: InventoryItem.ID.self) { ids in
+            if let item = items.first(where: { ids.contains($0.id) }) {
+                Button("Open in New Window", systemImage: "macwindow") {
+                    openWindow(value: item.id)
                 }
+                Divider()
+                InventoryItemContextMenu(item: item, onEdit: onEdit, onDelete: onDelete)
             }
-        )
-    }
-
-    private func item(for id: InventoryItem.ID?) -> InventoryItem? {
-        items.first { $0.id == id }
+        }
     }
 }

@@ -39,6 +39,8 @@ struct InventoryReportView: View {
             ScrollView {
                 // Page shadow wrapper so the white report looks like a document
                 InventoryReportContent(items: items, ownerName: ownerName, ownerAddress: ownerAddress)
+                    // The page is paper-white in dark mode too, so its text stays dark, as in the PDF.
+                    .environment(\.colorScheme, .light)
                     .frame(maxWidth: .infinity)
                     .clipShape(.rect(cornerRadius: 4))
                     .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
@@ -52,6 +54,10 @@ struct InventoryReportView: View {
                     if isGenerating {
                         ProgressView()
                     } else if let url = pdfURL {
+                        Button("Print…", systemImage: "printer") {
+                            DocumentPrinter.printPDF(at: url, jobName: String(localized: "Inventory Report"))
+                        }
+                        .keyboardShortcut("p")
                         ShareLink(
                             item: url,
                             preview: SharePreview(
