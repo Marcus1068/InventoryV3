@@ -35,10 +35,12 @@ stored in your own iCloud account.
 - **Sidebar.** Rooms, collections and reports in a sidebar, with item counts per room.
 - **Table and inspector.** A sortable table as an alternative to the cards. Choose its columns under
   View > Columns, and see the selected item in an inspector next to it.
-- **Menus and keyboard shortcuts.** Add, edit, duplicate and find items, import and export CSV,
-  switch views, show the inspector and open the report from the menu bar or the keyboard.
+- **Menus and keyboard shortcuts.** Add, edit, duplicate, print and find items, import and export CSV,
+  switch views, show the inspector and open the report from the menu bar or the keyboard. ⌘P prints
+  the selected item's data sheet, or opens the inventory report when nothing is selected.
 - **Windows.** Open any item in a window of its own; on the Mac, double-click it. Settings and About
-  open in windows of their own on the Mac, and each window remembers its size and position.
+  open in windows of their own on the Mac. Windows can be resized freely, the main window remembers
+  its size and position, and the sidebar keeps the width you drag it to.
 - **Drag and drop.** Drag an item onto a room in the sidebar to move it there.
 - **Status bar.** On the Mac, the item count and total value are shown at the bottom of the window.
 
@@ -48,9 +50,14 @@ stored in your own iCloud account.
 - **Inline creation.** Add new entries straight from the item form.
 
 ### Reports and data exchange
-- **PDF report.** A printable A4 inventory report with photos, prices, warranty status, and your name
+- **PDF report.** A printable inventory report with photos, prices, warranty status, and your name
   and address. Limit it to rooms, owners or categories, group it by room, category, owner or brand,
   and append the receipts. Share it or print it directly.
+- **Print an item.** Print a one-page data sheet with an item's photo and every detail, optionally
+  followed by its receipt, or print the stored receipt or photo on its own. From the item details,
+  the context menu or, on the Mac, the Item menu.
+- **Paper size.** Reports and data sheets print on US Letter in the US, Canada and other Letter
+  countries, and on A4 everywhere else.
 - **Warranty report.** Warranties that end soon, are still running or have ended.
 - **Statistics.** Total and average value, value by room, category, owner or brand, the most valuable
   items and purchases per year, with charts. Compares the inventory value with your sum insured and
@@ -106,7 +113,8 @@ stored in your own iCloud account.
   - Grouping: `RoomGroup`
   - Name matching: `NameMatching`
   - CSV: `CSVFormat`, `CSVRecordParser`
-  - PDF layout: `PDFPageLayout`
+  - PDF layout and paper size: `PDFPageLayout`
+  - Print choices: `ItemPrintJob`
   - Card text: `InventoryItemPresentation`
   - Themes: `ThemeManager`
   - Thumbnails: `ThumbnailCache`
@@ -120,6 +128,7 @@ InventoryV3/
 │   ├── Inventory/          Grid, cards, rows, filters, detail and edit views
 │   ├── Manage/             Rooms, Brands, Categories, Owners
 │   ├── Reports/            Inventory, warranty, statistics, completeness and damage claim reports
+│   ├── Printing/           Item data sheets and printing of receipts and photos
 │   ├── Export/             CSV import and export
 │   ├── Settings/           Settings tab, ThemeManager, themes and appearance
 │   ├── About/              About page (opened from Settings)
