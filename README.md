@@ -6,6 +6,8 @@ Everything is stored in your own iCloud account.
 
 **[Website](https://marcus1068.github.io/InventoryV3/)** ([Deutsch](https://marcus1068.github.io/InventoryV3/index-de.html)) · **[Privacy Policy](PRIVACY.md)** ([Deutsch](PRIVACY-de.md)) · **[License](LICENSE)**
 
+Current version: **[1.6.6](https://github.com/Marcus1068/InventoryV3/releases/tag/v1.6.6)**
+
 <p>
   <img src="docs/images/iphone-inventory-en.jpg" width="240" alt="Inventory grid grouped by room with photo cards and filters">
   <img src="docs/images/iphone-receipts-en.jpg" width="240" alt="Item details with the purchase receipt and more photos and documents">
