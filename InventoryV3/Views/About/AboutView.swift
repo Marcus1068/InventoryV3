@@ -193,56 +193,41 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
-                            icon: "square.stack.3d.up",
-                            title: "Quantity",
+                            icon: "waveform.circle",
+                            title: "Siri & Shortcuts",
                             description: """
-                                Store several identical pieces as one item. The price is per piece, totals count \
-                                them all.
+                                Ask Siri what your inventory is worth, what is in a room, which warranties end soon \
+                                or what you lent.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "photo.on.rectangle.angled",
-                            title: "More Photos & Documents",
+                            icon: "widget.small",
+                            title: "Widget",
                             description: """
-                                Add any number of photos and PDFs to an item – type plates, invoices, manuals.
+                                See the total value, warranties that end soon and lent items on your Home Screen \
+                                and Lock Screen.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "text.viewfinder",
-                            title: "Scan Serial Numbers",
+                            icon: "wand.and.sparkles",
+                            title: "Suggestions",
                             description: """
-                                Point the camera at the type plate and tap the serial number to fill it in.
+                                Apple Intelligence suggests the room, brand and category from the name – on your \
+                                device, where available.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "magnifyingglass",
-                            title: "Search Everything",
+                            icon: "arrow.uturn.backward",
+                            title: "Undo",
                             description: """
-                                Search finds items by serial number, remarks, brand, category, room and owner too.
+                                Deleted something by mistake? Tap Undo, shake your iPhone or press ⌘Z on the Mac.
                                 """
                         ),
                         WhatsNewFeature(
-                            icon: "externaldrive.badge.checkmark",
-                            title: "Full Backup",
+                            icon: "lightbulb",
+                            title: "Tips",
                             description: """
-                                Save everything, including photos and documents, to one file and restore it when \
-                                needed.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "faceid",
-                            title: "App Lock",
-                            description: """
-                                Keep your inventory private with Face ID, Touch ID or your passcode. Turn it on in \
-                                Settings.
-                                """
-                        ),
-                        WhatsNewFeature(
-                            icon: "paintpalette",
-                            title: "More Symbols and Colours",
-                            description: """
-                                Hundreds of symbols in groups, with search, and a colour of your choice for rooms, \
-                                brands and categories.
+                                Short tips show where to find the sample data, serial number scanning and reports.
                                 """
                         )
                     ]

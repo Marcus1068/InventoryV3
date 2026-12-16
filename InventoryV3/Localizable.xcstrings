@@ -805,6 +805,16 @@
         }
       }
     },
+    "Apple Intelligence suggests the room, brand and category from the name – on your device, where available.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence schlägt anhand des Namens Raum, Marke und Kategorie vor – auf deinem Gerät, wo verfügbar."
+          }
+        }
+      }
+    },
     "Apple Privacy Standards": {
       "localizations": {
         "de": {
@@ -821,6 +831,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frag Siri, was in einem Raum ist, welche Garantien bald enden oder was du verliehen hast – ohne die App zu öffnen."
+          }
+        }
+      }
+    },
+    "Ask Siri what your inventory is worth, what is in a room, which warranties end soon or what you lent.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frag Siri, was dein Inventar wert ist, was in einem Raum steht, welche Garantien bald enden oder was du verliehen hast."
           }
         }
       }
@@ -1373,6 +1393,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "„%@“ löschen"
+          }
+        }
+      }
+    },
+    "Deleted something by mistake? Tap Undo, shake your iPhone or press ⌘Z on the Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versehentlich etwas gelöscht? Tippe auf „Widerrufen“, schüttle dein iPhone oder drücke auf dem Mac ⌘Z."
           }
         }
       }
@@ -3843,6 +3873,16 @@
         }
       }
     },
+    "See the total value, warranties that end soon and lent items on your Home Screen and Lock Screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh den Gesamtwert, bald endende Garantien und Verliehenes auf dem Home-Bildschirm und dem Sperrbildschirm."
+          }
+        }
+      }
+    },
     "Select Brand": {
       "localizations": {
         "de": {
@@ -3949,6 +3989,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "PDF teilen"
+          }
+        }
+      }
+    },
+    "Short tips show where to find the sample data, serial number scanning and reports.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Tipps zeigen, wo du Beispieldaten, den Seriennummer-Scan und die Berichte findest."
           }
         }
       }
@@ -4119,6 +4169,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Raum, Marke und Kategorie vorschlagen"
+          }
+        }
+      }
+    },
+    "Suggestions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschläge"
           }
         }
       }
@@ -4451,6 +4511,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dadurch werden alle Gegenstände, Räume, Marken, Kategorien und Besitzer endgültig gelöscht. Das kann nicht widerrufen werden."
+          }
+        }
+      }
+    },
+    "Tips": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipps"
           }
         }
       }
@@ -4821,6 +4891,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neuheiten"
+          }
+        }
+      }
+    },
+    "Widget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget"
           }
         }
       }
