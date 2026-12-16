@@ -68,7 +68,9 @@ Everything is stored in your own iCloud account.
 ### Reports and data exchange
 - **PDF report.** A printable inventory report with photos, prices, warranty status, and your name
   and address. Limit it to rooms, owners or categories, group it by room, category, owner or brand,
-  and append the receipts. Share it or print it directly.
+  and append the receipts. Share it or print it directly. The report opens with a banner on the
+  first page; later pages get a slim header, section headings are a light accent band, and warranty
+  notes turn orange in the last 90 days and red once the warranty has ended.
 - **Print an item.** Print a one-page data sheet with an item's photo and every detail, optionally
   followed by its receipt, or print the stored receipt or photo on its own. From the item details,
   the context menu or, on the Mac, the Item menu.
@@ -82,7 +84,8 @@ Everything is stored in your own iCloud account.
 - **Damage claim.** Describe a loss, pick the affected items and get a PDF with a large photo and all
   details of each item, plus the receipts, for your insurance.
 - **CSV export and import.** Round-trips all fields, including quantity and multi-line remarks, and
-  matches existing rooms, brands, categories and owners case-insensitively.
+  matches existing rooms, brands, categories and owners case-insensitively. CSV holds no photos or
+  documents; the complete backup does.
 - **Complete backup.** One `.inventorybackup` file with every item, photo, receipt and attachment, and
   all rooms, brands, categories and owners. Restoring replaces the whole inventory after a warning,
   on all devices that share the iCloud account, and leaves it unchanged if anything fails.
@@ -103,6 +106,11 @@ Everything is stored in your own iCloud account.
   scales item photos to 800 pixels and extra photos to 1600 pixels, and stores scanned PDF documents
   at 150 dpi; documents with text stay as they are.
 - **Data tools.** Load sample data, or delete all data.
+- **Sample data.** A demo household: a family of four in a house with a garden, with 50 items in 10
+  rooms. It is created in German when the app runs in German and in English otherwise, and shows
+  every feature: quantities, lent, sold, disposed and given-away items, warranties that run, end soon
+  or have ended, colored symbols, and sample receipts and type plates. The receipts are marked as
+  samples.
 
 ### Platform
 - **iCloud sync.** CloudKit keeps all devices up to date.
@@ -165,7 +173,7 @@ InventoryV3/
 ├── Helpers/                Images, thumbnail cache, reminders, storage, sample data, camera, symbol picker
 └── Assets.xcassets/Themes  Theme colors (light, dark, increased contrast)
 InventoryV3Tests/           Swift Testing unit tests
-docs/                       GitHub Pages website
+docs/                       GitHub Pages website and support pages, in English and German
 ```
 
 ## Building and Testing
@@ -181,6 +189,18 @@ xcodebuild test -project InventoryV3.xcodeproj -scheme InventoryV3 \
 ```
 
 The project uses SwiftLint with default rules. `swiftlint lint` should report no issues.
+
+### Screenshot mode
+
+For App Store screenshots, launch a debug build with the argument `-ScreenshotMode`. The app then
+keeps its data in memory only, without iCloud, fills it with the sample household and skips the
+splash screen, Spotlight indexing and reminders. Your own data is not touched. Add
+`-AppleLanguages "(de)" -AppleLocale de_DE` for German. Release builds ignore the argument.
+
+```sh
+xcrun simctl launch booted de.marcus-deuss.InventoryV3 -ScreenshotMode \
+  -AppleLanguages "(en)" -AppleLocale en_US
+```
 
 ## Data Model
 
@@ -211,7 +231,8 @@ All relationships are optional, as CloudKit requires. Rooms, brands, categories 
 ## Privacy
 
 The app has no analytics, no tracking, no ads and no servers of its own. Your data stays on your
-devices and in your private iCloud database. See the [Privacy Policy](PRIVACY.md).
+devices and in your private iCloud database. See the [Privacy Policy](PRIVACY.md)
+([Deutsch](PRIVACY-de.md)).
 
 ## License
 
