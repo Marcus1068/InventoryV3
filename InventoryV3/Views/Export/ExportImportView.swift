@@ -88,8 +88,8 @@ private struct ExportSection: View {
             Label("Export", systemImage: "arrow.up.doc")
         } footer: {
             Text("""
-                Exports all ^[\(items.count) item](inflect: true) to a CSV file. Photos and attached documents are not \
-                included.
+                Creates a CSV file with ^[\(items.count) item](inflect: true), without photos and documents. For a \
+                complete copy, use Back Up Everything.
                 """)
         }
     }

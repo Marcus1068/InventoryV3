@@ -975,6 +975,28 @@
         }
       }
     },
+    "Creates a CSV file with ^[%lld item](inflect: true), without photos and documents. For a complete copy, use Back Up Everything.": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Erstellt eine CSV-Datei mit %lld Gegenstand, ohne Fotos und Dokumente. Für eine vollständige Kopie nutze „Alles sichern“."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Erstellt eine CSV-Datei mit %lld Gegenständen, ohne Fotos und Dokumente. Für eine vollständige Kopie nutze „Alles sichern“."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Creating Report…": {
       "localizations": {
         "de": {
@@ -1401,16 +1423,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Als CSV exportieren"
-          }
-        }
-      }
-    },
-    "Exports all ^[%lld item](inflect: true) to a CSV file. Photos and attached documents are not included.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportiert ^[%lld Gegenstand](inflect: true) in eine CSV-Datei. Fotos und angehängte Dokumente sind nicht enthalten."
           }
         }
       }
