@@ -20,7 +20,8 @@
 
 import SwiftUI
 
-/// The colored bar above a group of items in a report.
+/// The heading above a group of items in a report: a light accent band with an accent line
+/// on the left, readable on screen and economical to print.
 struct ReportSectionHeader: View {
     let title: String
     let symbolName: String
@@ -38,23 +39,27 @@ struct ReportSectionHeader: View {
                     .clipShape(.circle)
             } else {
                 Image(systemName: symbolName)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ReportStyle.accent)
                     .font(.footnote)
             }
             Text(title)
                 .bold()
-                .foregroundStyle(.white)
+                .foregroundStyle(ReportStyle.accent)
                 .font(.subheadline)
             Spacer()
             if let itemCount {
                 Text("^[\(itemCount) item](inflect: true)")
-                    .foregroundStyle(.white.opacity(0.80))
+                    .foregroundStyle(ReportStyle.secondaryText)
                     .font(.caption)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 7)
-        .background(ReportStyle.accent.opacity(0.82))
+        .background(ReportStyle.sectionBackground)
+        .overlay(alignment: .leading) {
+            ReportStyle.accent
+                .frame(width: 4)
+        }
         .keepsWithNext()
     }
 }

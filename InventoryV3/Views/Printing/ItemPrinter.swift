@@ -50,11 +50,12 @@ enum ItemPrinter {
         let ownerName = defaults.string(forKey: "ownerName") ?? ""
         let ownerAddress = defaults.string(forKey: "ownerAddress") ?? ""
         let attachments = includesReceipt ? [item.pdfData].compactMap(\.self) : []
-        return ReportPDFRenderer.makePDF(title: "Data Sheet", appending: attachments) { pageHeight in
+        return ReportPDFRenderer.makePDF(title: "Data Sheet", appending: attachments) { firstPageHeight, pageHeight in
             ReportPage(
                 title: "Data Sheet",
                 items: [item],
                 pageHeight: pageHeight,
+                firstPageHeight: firstPageHeight,
                 ownerName: ownerName,
                 ownerAddress: ownerAddress
             ) {

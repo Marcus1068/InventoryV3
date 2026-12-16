@@ -27,8 +27,20 @@ enum ReportStyle {
     static let footerText = Color(red: 0.30, green: 0.30, blue: 0.30)
     static let stripe = Color(red: 0.96, green: 0.96, blue: 1.00)
     static let footerBackground = Color(red: 0.95, green: 0.95, blue: 0.98)
-    /// Behind the report page in the preview.
-    static let desk = Color(red: 0.88, green: 0.89, blue: 0.92)
+    /// Behind a section heading: the accent at 12 % on white.
+    static let sectionBackground = Color(red: 0.914, green: 0.894, blue: 0.966)
+    /// Notes that need attention soon, such as a warranty that ends within weeks.
+    static let warning = Color(red: 0.68, green: 0.30, blue: 0.00)
+    /// Notes about something that has already happened, such as an ended warranty.
+    static let critical = Color(red: 0.75, green: 0.10, blue: 0.10)
+
+    /// Behind the report pages in the preview: light grey, or dark grey in dark mode, so the
+    /// title bar above it stays readable.
+    static func desk(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark
+            ? Color(red: 0.11, green: 0.11, blue: 0.12)
+            : Color(red: 0.88, green: 0.89, blue: 0.92)
+    }
 
     static let banner = LinearGradient(
         stops: [

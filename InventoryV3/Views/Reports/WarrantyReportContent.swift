@@ -31,7 +31,8 @@ struct WarrantyReportContent: View {
                 title: String(localized: "Ending within \(horizon.months) months"),
                 symbolName: "clock.badge.exclamationmark",
                 items: report.endingSoon,
-                note: { Self.note(for: $0) }
+                note: { Self.note(for: $0) },
+                noteTone: { ReportNoteTone.warranty(of: $0) }
             )
         }
         if !report.running.isEmpty {
@@ -39,7 +40,8 @@ struct WarrantyReportContent: View {
                 title: String(localized: "Still Covered"),
                 symbolName: "checkmark.shield",
                 items: report.running,
-                note: { Self.note(for: $0) }
+                note: { Self.note(for: $0) },
+                noteTone: { ReportNoteTone.warranty(of: $0) }
             )
         }
         if !report.ended.isEmpty {
@@ -47,7 +49,8 @@ struct WarrantyReportContent: View {
                 title: String(localized: "Ended"),
                 symbolName: "xmark.shield",
                 items: report.ended,
-                note: { Self.note(for: $0) }
+                note: { Self.note(for: $0) },
+                noteTone: { ReportNoteTone.warranty(of: $0) }
             )
         }
     }

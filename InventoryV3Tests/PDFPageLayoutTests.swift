@@ -25,7 +25,8 @@ import Testing
 
 @Suite("PDF page layout")
 struct PDFPageLayoutTests {
-    /// 600 pt high page: 40 header + 10 gap + 500 content + 10 gap + 40 footer.
+    /// 600 pt high page: 40 header + 10 gap + 500 content + 10 gap + 40 footer. The first page
+    /// has no header: 550 content + 10 gap + 40 footer.
     let layout = PDFPageLayout(pageSize: CGSize(width: 400, height: 600), headerHeight: 40, footerHeight: 40)
 
     @Test("Header, content and footer bands are stacked with gaps")
@@ -34,10 +35,13 @@ struct PDFPageLayoutTests {
         #expect(layout.headerRect == CGRect(x: 0, y: 0, width: 400, height: 40))
         #expect(layout.contentRect == CGRect(x: 0, y: 50, width: 400, height: 500))
         #expect(layout.footerRect == CGRect(x: 0, y: 560, width: 400, height: 40))
+        #expect(layout.firstContentRect == CGRect(x: 0, y: 0, width: 400, height: 550))
+        #expect(layout.contentRect(onPage: 0) == layout.firstContentRect)
+        #expect(layout.contentRect(onPage: 3) == layout.contentRect)
     }
 
     @Test("Page count rounds up to whole pages and is at least one", arguments: [
-        (0, 1), (1, 1), (499, 1), (500, 1), (500.5, 2), (1000, 2), (1001, 3)
+        (0, 1), (1, 1), (550, 1), (550.5, 2), (1050, 2), (1051, 3)
     ] as [(CGFloat, Int)])
     func pageCount(bodyHeight: CGFloat, expected: Int) {
         #expect(layout.pageCount(forBodyHeight: bodyHeight) == expected)
@@ -45,9 +49,9 @@ struct PDFPageLayoutTests {
 
     @Test("Each page shows the next slice of the body in the content band")
     func bodyOrigin() {
-        #expect(layout.bodyOrigin(onPage: 0) == CGPoint(x: 0, y: 50))
-        #expect(layout.bodyOrigin(onPage: 1) == CGPoint(x: 0, y: -450))
-        #expect(layout.bodyOrigin(onPage: 2) == CGPoint(x: 0, y: -950))
+        #expect(layout.bodyOrigin(onPage: 0) == CGPoint(x: 0, y: 0))
+        #expect(layout.bodyOrigin(onPage: 1) == CGPoint(x: 0, y: -500))
+        #expect(layout.bodyOrigin(onPage: 2) == CGPoint(x: 0, y: -1000))
     }
 
     @Test("Header and footer taller than the page leave no content band but still one page")

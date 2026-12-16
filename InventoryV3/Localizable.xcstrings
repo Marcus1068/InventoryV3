@@ -4133,6 +4133,16 @@
         }
       }
     },
+    "Warranty ended %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie endete am %@"
+          }
+        }
+      }
+    },
     "Warranty until %@": {
       "localizations": {
         "de": {

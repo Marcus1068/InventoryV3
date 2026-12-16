@@ -28,13 +28,15 @@ struct ReportPage<Content: View>: View {
     let items: [InventoryItem]
     /// The height of the content on one PDF page, so that no row is cut by a page break.
     var pageHeight: CGFloat = 0
+    /// The height of the content on the first page, which has no page header.
+    var firstPageHeight: CGFloat?
     var showsFooter = false
     var ownerName = ""
     var ownerAddress = ""
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        PageBreakingStack(pageHeight: pageHeight) {
+        PageBreakingStack(pageHeight: pageHeight, firstPageHeight: firstPageHeight) {
             ReportBanner(title: title, items: items)
             if !ownerName.isEmpty || !ownerAddress.isEmpty {
                 OwnerInfoStrip(name: ownerName, address: ownerAddress)

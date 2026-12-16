@@ -34,15 +34,19 @@ struct InventoryReportContent: View {
                 imageData: group.imageData,
                 items: group.items,
                 showsPhotos: showsPhotos,
-                note: { Self.warrantyNote(for: $0) }
+                note: { Self.warrantyNote(for: $0) },
+                noteTone: { ReportNoteTone.warranty(of: $0) }
             )
         }
     }
 
-    /// "Warranty until 15.01.2027", or nil for items without a warranty.
-    static func warrantyNote(for item: InventoryItem) -> String? {
+    /// "Warranty until 15.01.2027", "Warranty ended 15.01.2025", or nil for items without a warranty.
+    static func warrantyNote(for item: InventoryItem, now: Date = .now) -> String? {
         guard let warrantyEnd = item.warrantyEnd else { return nil }
-        return String(localized: "Warranty until \(warrantyEnd.formatted(date: .numeric, time: .omitted))")
+        let date = warrantyEnd.formatted(date: .numeric, time: .omitted)
+        return warrantyEnd > now
+            ? String(localized: "Warranty until \(date)")
+            : String(localized: "Warranty ended \(date)")
     }
 }
 

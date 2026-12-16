@@ -26,19 +26,21 @@ import SwiftUI
 struct PageBreakingStack: Layout {
     /// The height of the content on one page; zero or less turns page breaks off.
     let pageHeight: CGFloat
+    /// The height of the content on the first page, if it differs from the others.
+    var firstPageHeight: CGFloat?
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? PDFPageLayout.currentPageSize.width
         let heights = Self.heights(of: subviews, width: width)
         let offsets = Self.offsets(heights: heights, keepsWithNext: subviews.map { $0[KeepsWithNextKey.self] },
-                                   pageHeight: pageHeight)
+                                   pageHeight: pageHeight, firstPageHeight: firstPageHeight)
         return CGSize(width: width, height: zip(offsets, heights).map { $0 + $1 }.max() ?? 0)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let heights = Self.heights(of: subviews, width: bounds.width)
         let offsets = Self.offsets(heights: heights, keepsWithNext: subviews.map { $0[KeepsWithNextKey.self] },
-                                   pageHeight: pageHeight)
+                                   pageHeight: pageHeight, firstPageHeight: firstPageHeight)
         for (subview, offset) in zip(subviews, offsets) {
             subview.place(
                 at: CGPoint(x: bounds.minX, y: bounds.minY + offset),
@@ -54,7 +56,13 @@ struct PageBreakingStack: Layout {
     /// The top of each view, given the views' heights. A view, or a view kept with the next
     /// one together with it, that would cross a page break starts on the next page instead,
     /// unless it is taller than a page or already starts at the top of one.
-    static func offsets(heights: [CGFloat], keepsWithNext: [Bool], pageHeight: CGFloat) -> [CGFloat] {
+    static func offsets(
+        heights: [CGFloat],
+        keepsWithNext: [Bool],
+        pageHeight: CGFloat,
+        firstPageHeight: CGFloat? = nil
+    ) -> [CGFloat] {
+        let firstHeight = firstPageHeight ?? pageHeight
         var offsets: [CGFloat] = []
         var top: CGFloat = 0
         for (index, height) in heights.enumerated() {
@@ -65,15 +73,27 @@ struct PageBreakingStack: Layout {
                     next += 1
                     needed += heights[next]
                 }
-                let used = top.truncatingRemainder(dividingBy: pageHeight)
-                if used > 0.5, used + needed > pageHeight, needed <= pageHeight {
-                    top += pageHeight - used
+                let page = Self.page(containing: top, pageHeight: pageHeight, firstPageHeight: firstHeight)
+                let used = top - page.start
+                if used > 0.5, used + needed > page.height, needed <= pageHeight {
+                    top = page.start + page.height
                 }
             }
             offsets.append(top)
             top += height
         }
         return offsets
+    }
+
+    /// Where the page that `top` falls on starts, and how much content it holds.
+    private static func page(
+        containing top: CGFloat,
+        pageHeight: CGFloat,
+        firstPageHeight: CGFloat
+    ) -> (start: CGFloat, height: CGFloat) {
+        guard top >= firstPageHeight else { return (0, firstPageHeight) }
+        let index = ((top - firstPageHeight) / pageHeight).rounded(.down)
+        return (firstPageHeight + index * pageHeight, pageHeight)
     }
 }
 

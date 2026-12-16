@@ -30,6 +30,8 @@ struct ReportItemList: View {
     var showsPhotos = true
     /// The note under an item's price, if any.
     var note: (InventoryItem) -> String? = { _ in nil }
+    /// How an item's note is coloured.
+    var noteTone: (InventoryItem) -> ReportNoteTone = { _ in .standard }
 
     var body: some View {
         ReportSectionHeader(title: title, symbolName: symbolName, imageData: imageData, itemCount: items.count)
@@ -38,7 +40,8 @@ struct ReportItemList: View {
                 item: item,
                 isAlternate: index.isMultiple(of: 2),
                 showsPhoto: showsPhotos,
-                note: note(item)
+                note: note(item),
+                noteTone: noteTone(item)
             )
             .overlay(alignment: .bottom) {
                 if index < items.count - 1 {

@@ -23,7 +23,9 @@ import Foundation
 
 /// Geometry of a paginated PDF report: a header band at the top, a footer band at the bottom
 /// and the content band in between, with a gap on either side of the content.
-/// The report body is rendered as one tall image and shown on each page shifted up by one content band.
+/// The first page has no header, as the report's own banner starts it, so its content band
+/// reaches up to the top of the page. The report body is rendered as one tall image and shown
+/// on each page shifted up by the content shown on the pages before.
 struct PDFPageLayout {
     /// A4 in PostScript points.
     nonisolated static let a4Size = CGSize(width: 595, height: 842)
@@ -57,23 +59,38 @@ struct PDFPageLayout {
         CGRect(x: 0, y: pageSize.height - footerHeight, width: pageSize.width, height: footerHeight)
     }
 
-    /// The band the body is drawn into, clipped. Its height is never negative.
+    /// The band the body is drawn into on every page after the first, clipped. Its height is
+    /// never negative.
     var contentRect: CGRect {
         let top = headerHeight + gap
         let height = max(0, pageSize.height - top - gap - footerHeight)
         return CGRect(x: 0, y: top, width: pageSize.width, height: height)
     }
 
+    /// The band the body is drawn into on the first page, which has no header.
+    var firstContentRect: CGRect {
+        let height = max(0, pageSize.height - gap - footerHeight)
+        return CGRect(x: 0, y: 0, width: pageSize.width, height: height)
+    }
+
+    /// The content band of page `pageIndex` (zero-based).
+    func contentRect(onPage pageIndex: Int) -> CGRect {
+        pageIndex == 0 ? firstContentRect : contentRect
+    }
+
     /// The number of pages needed for a body of the given height; at least one.
     func pageCount(forBodyHeight bodyHeight: CGFloat) -> Int {
+        let firstHeight = firstContentRect.height
         let bandHeight = contentRect.height
-        guard bandHeight > 0, bodyHeight > 0 else { return 1 }
-        return max(1, Int((bodyHeight / bandHeight).rounded(.up)))
+        guard bandHeight > 0, bodyHeight > firstHeight else { return 1 }
+        return 1 + Int(((bodyHeight - firstHeight) / bandHeight).rounded(.up))
     }
 
     /// Where to draw the body image on page `pageIndex` (zero-based) so that the right slice
-    /// appears in the content band.
+    /// appears in that page's content band.
     func bodyOrigin(onPage pageIndex: Int) -> CGPoint {
-        CGPoint(x: 0, y: contentRect.minY - CGFloat(pageIndex) * contentRect.height)
+        guard pageIndex > 0 else { return CGPoint(x: 0, y: firstContentRect.minY) }
+        let shown = firstContentRect.height + CGFloat(pageIndex - 1) * contentRect.height
+        return CGPoint(x: 0, y: contentRect.minY - shown)
     }
 }

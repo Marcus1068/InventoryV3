@@ -33,8 +33,16 @@ struct ReportPDFRendererTests {
     }
 
     /// The offsets `PageBreakingStack` gives views of these heights.
-    private func breaks(_ heights: [CGFloat], _ keepsWithNext: [Bool], _ pageHeight: CGFloat) -> [CGFloat] {
-        PageBreakingStack.offsets(heights: heights, keepsWithNext: keepsWithNext, pageHeight: pageHeight)
+    private func breaks(
+        _ heights: [CGFloat],
+        _ keepsWithNext: [Bool],
+        _ pageHeight: CGFloat,
+        first firstPageHeight: CGFloat? = nil
+    ) -> [CGFloat] {
+        PageBreakingStack.offsets(
+            heights: heights, keepsWithNext: keepsWithNext,
+            pageHeight: pageHeight, firstPageHeight: firstPageHeight
+        )
     }
 
     @Test("Documents are appended after the report, unreadable ones are skipped")
@@ -46,7 +54,7 @@ struct ReportPDFRendererTests {
     @Test("A long report is split into pages of the region's paper size")
     func pages() throws {
         let pageSize = PDFPageLayout.currentPageSize
-        let data = try #require(ReportPDFRenderer.makePDF(title: "Test") { _ in
+        let data = try #require(ReportPDFRenderer.makePDF(title: "Test") { _, _ in
             Color.white.frame(height: pageSize.height * 2.5)
         })
         let document = try #require(PDFDocument(data: data))
@@ -70,5 +78,11 @@ struct ReportPDFRendererTests {
     func noMove() {
         #expect(breaks([50, 200], [false, false], 100) == [0, 50])
         #expect(breaks([90, 90], [false, false], 0) == [0, 90])
+    }
+
+    @Test("The first page, without a page header, holds more before the first break")
+    func tallerFirstPage() {
+        // First page 130, then 100 per page: 120 fits on the first page, the next 30 does not.
+        #expect(breaks([120, 30, 60, 50], [false, false, false, false], 100, first: 130) == [0, 130, 160, 230])
     }
 }

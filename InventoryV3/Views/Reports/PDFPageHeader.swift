@@ -20,35 +20,32 @@
 
 import SwiftUI
 
-/// The header on every page of a report PDF.
+/// The slim header on every page of a report PDF after the first: logo, title and date on the
+/// left, the page number on the right, above a thin accent line.
 struct PDFPageHeader: View {
     let title: LocalizedStringResource
     let pageIndex: Int
     let pageCount: Int
 
     var body: some View {
-        HStack(spacing: 12) {
-            AppLogoView(size: 32)
-
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .bold()
-                    .font(.subheadline)
-                    .foregroundStyle(.white)
-                Text(Date.now.formatted(date: .long, time: .omitted))
-                    .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.80))
-            }
-
-            Spacer()
-
-            Text("Page \(pageIndex + 1) of \(pageCount)")
+        HStack(spacing: 8) {
+            AppLogoView(size: 20)
+            Text(title)
                 .bold()
-                .font(.subheadline)
-                .foregroundStyle(.white)
+                .foregroundStyle(ReportStyle.accent)
+            Text(Date.now.formatted(date: .long, time: .omitted))
+                .foregroundStyle(ReportStyle.secondaryText)
+            Spacer()
+            Text("Page \(pageIndex + 1) of \(pageCount)")
+                .foregroundStyle(ReportStyle.footerText)
         }
+        .font(.caption)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(ReportStyle.banner)
+        .background(.white)
+        .overlay(alignment: .bottom) {
+            ReportStyle.accent
+                .frame(height: 1)
+        }
     }
 }

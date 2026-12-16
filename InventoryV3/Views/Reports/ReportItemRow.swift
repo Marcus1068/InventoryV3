@@ -27,6 +27,8 @@ struct ReportItemRow: View {
     let isAlternate: Bool
     var showsPhoto = true
     var note: String?
+    /// How the note is coloured: grey, or orange or red when it needs attention.
+    var noteTone: ReportNoteTone = .standard
 
     var body: some View {
         HStack(spacing: 10) {
@@ -58,7 +60,7 @@ struct ReportItemRow: View {
                 if let note {
                     Text(note)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(noteTone.color)
                 }
             }
         }

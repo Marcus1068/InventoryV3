@@ -22,28 +22,33 @@ import PDFKit
 import SwiftUI
 
 /// Turns a report into a PDF on the region's paper (A4 or US Letter): the body is rendered
-/// as one tall image and split across pages, each with a header and footer. PDF documents,
-/// such as receipts, can be appended.
+/// as one tall image and split across pages, each with a footer, and with a header from the
+/// second page on (the first page starts with the report's own banner). PDF documents, such as
+/// receipts, can be appended.
 enum ReportPDFRenderer {
     static var pageWidth: CGFloat { PDFPageLayout.currentPageSize.width }
 
-    /// The PDF of a report with `title` in every page header, followed by the pages of
-    /// `attachments`. `body` makes the report for the height of the content on one page.
+    /// The PDF of a report with `title` in the page headers, followed by the pages of
+    /// `attachments`. `body` makes the report for the height of the content on the first page
+    /// and on every page after it.
     static func makePDF<Body: View>(
         title: LocalizedStringResource,
         appending attachments: [Data] = [],
-        body: (CGFloat) -> Body
+        body: (_ firstPageHeight: CGFloat, _ pageHeight: CGFloat) -> Body
     ) -> Data? {
         let layout = PDFPageLayout(
             pageSize: PDFPageLayout.currentPageSize,
             headerHeight: measuredHeight(PDFPageHeader(title: title, pageIndex: 0, pageCount: 1)),
             footerHeight: measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
         )
-        guard let bodyImage = renderedImage(body(layout.contentRect.height), scale: 2) else { return nil }
+        let report = body(layout.firstContentRect.height, layout.contentRect.height)
+        guard let bodyImage = renderedImage(report, scale: 2) else { return nil }
         let pageCount = layout.pageCount(forBodyHeight: bodyImage.size.height)
 
         let headerImages = (0..<pageCount).map { pageIndex in
-            renderedImage(PDFPageHeader(title: title, pageIndex: pageIndex, pageCount: pageCount), scale: 2)
+            pageIndex == 0
+                ? nil
+                : renderedImage(PDFPageHeader(title: title, pageIndex: pageIndex, pageCount: pageCount), scale: 2)
         }
         let footerImages = (0..<pageCount).map { pageIndex in
             renderedImage(PDFPageFooter(pageIndex: pageIndex, pageCount: pageCount), scale: 2)
@@ -56,7 +61,7 @@ enum ReportPDFRenderer {
 
                 // This page's slice of the body, clipped to the content band.
                 context.cgContext.saveGState()
-                context.cgContext.clip(to: layout.contentRect)
+                context.cgContext.clip(to: layout.contentRect(onPage: pageIndex))
                 bodyImage.draw(at: layout.bodyOrigin(onPage: pageIndex))
                 context.cgContext.restoreGState()
 

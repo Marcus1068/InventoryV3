@@ -30,6 +30,7 @@ struct ReportDocumentView<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     @AppStorage("ownerName") private var ownerName = ""
     @AppStorage("ownerAddress") private var ownerAddress = ""
 
@@ -52,7 +53,7 @@ struct ReportDocumentView<Content: View>: View {
                         .padding(.bottom)
                 }
             }
-            .background(ReportStyle.desk)
+            .background(ReportStyle.desk(for: colorScheme))
             .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -84,11 +85,12 @@ struct ReportDocumentView<Content: View>: View {
     private func buildPDF() async {
         isGenerating = true
         defer { isGenerating = false }
-        let data = ReportPDFRenderer.makePDF(title: title, appending: attachments) { pageHeight in
+        let data = ReportPDFRenderer.makePDF(title: title, appending: attachments) { firstPageHeight, pageHeight in
             ReportPage(
                 title: title,
                 items: items,
                 pageHeight: pageHeight,
+                firstPageHeight: firstPageHeight,
                 ownerName: ownerName,
                 ownerAddress: ownerAddress,
                 content: content
