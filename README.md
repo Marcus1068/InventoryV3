@@ -7,9 +7,12 @@ Everything is stored in your own iCloud account.
 **[Website](https://marcus1068.github.io/InventoryV3/)** ([Deutsch](https://marcus1068.github.io/InventoryV3/index-de.html)) · **[Privacy Policy](PRIVACY.md)** · **[License](LICENSE)**
 
 <p>
-  <img src="docs/images/inventory-light.jpg" width="240" alt="Inventory grid in light mode">
-  <img src="docs/images/inventory-dark.jpg" width="240" alt="Inventory grid in dark mode">
-  <img src="docs/images/accessibility.jpg" width="240" alt="Inventory at the largest accessibility text size">
+  <img src="docs/images/iphone-inventory-en.jpg" width="240" alt="Inventory grid grouped by room with photo cards and filters">
+  <img src="docs/images/iphone-receipts-en.jpg" width="240" alt="Item details with the purchase receipt and more photos and documents">
+  <img src="docs/images/iphone-lent-en.jpg" width="240" alt="A lent cordless drill with the borrower and an overdue return date">
+</p>
+<p>
+  <img src="docs/images/mac-inventory-en.png" width="740" alt="Inventory on the Mac with sidebar, photo grid and item details">
 </p>
 
 ## Features

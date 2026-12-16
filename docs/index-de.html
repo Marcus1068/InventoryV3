@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Inventory App — Wissen, was du hast">
   <meta property="og:description" content="Eine private Inventar-App für iPhone, iPad und Mac, synchronisiert über deine eigene iCloud.">
-  <meta property="og:image" content="https://marcus1068.github.io/InventoryV3/images/inventory-light.jpg">
+  <meta property="og:image" content="https://marcus1068.github.io/InventoryV3/images/iphone-inventory-de.jpg">
   <link rel="icon" href="images/app-icon.png">
   <link rel="alternate" hreflang="en" href="index.html">
   <style>
@@ -89,6 +89,15 @@
     .phone img { display: block; width: 100%; height: auto; border-radius: 29px; }
     .phone.raised { transform: translateY(-1.5rem); }
     @media (max-width: 860px) { .phone.raised { transform: none; } }
+    .devices { display: flex; justify-content: center; align-items: flex-end; gap: 2rem; padding: 0 0 4rem; flex-wrap: wrap; }
+    .devices h2 { flex-basis: 100%; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.015em; text-align: center; margin: 0 0 0.5rem; }
+    .tablet {
+      width: min(300px, 80vw); border-radius: 30px; padding: 12px;
+      background: #1d1d1f; box-shadow: var(--shadow);
+    }
+    .tablet img { display: block; width: 100%; height: auto; border-radius: 19px; }
+    .mac { width: min(640px, 90vw); }
+    .mac img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.25)); }
     figure { margin: 0; text-align: center; }
     figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
 
@@ -165,16 +174,28 @@
 
     <div class="shots wrap" aria-label="Bildschirmfotos">
       <figure>
-        <div class="phone"><img src="images/inventory-light.jpg" alt="Inventar mit Fotokarten nach Räumen gruppiert, Suchfeld und Filtern für Raum und Besitzer" loading="lazy" width="600" height="1305"></div>
+        <div class="phone"><img src="images/iphone-inventory-de.jpg" alt="Inventar des Wohnzimmers mit Fotokarten und Filtern für Raum und Besitzer" loading="lazy" width="600" height="1304"></div>
         <figcaption>Alles, Raum für Raum</figcaption>
       </figure>
       <figure>
-        <div class="phone raised"><img src="images/inventory-dark.jpg" alt="Inventar im dunklen Modus mit fixierter Raum-Überschrift" loading="lazy" width="600" height="1305"></div>
-        <figcaption>Schön in Hell und Dunkel</figcaption>
+        <div class="phone raised"><img src="images/iphone-receipts-de.jpg" alt="Gegenstand mit dem Kaufbeleg als PDF sowie weiteren Fotos und Dokumenten" loading="lazy" width="600" height="1304"></div>
+        <figcaption>Belege und Fotos immer dabei</figcaption>
       </figure>
       <figure>
-        <div class="phone"><img src="images/accessibility.jpg" alt="Inventar in der größten Textgröße der Bedienungshilfen, mit Zeilen über die volle Breite und einem Filtermenü" loading="lazy" width="600" height="1305"></div>
-        <figcaption>Für jede Textgröße gemacht</figcaption>
+        <div class="phone"><img src="images/iphone-lent-de.jpg" alt="Ein verliehener Akkuschrauber mit Name, Verleihdatum und überfälliger Rückgabe" loading="lazy" width="600" height="1304"></div>
+        <figcaption>Wer hat was geliehen?</figcaption>
+      </figure>
+    </div>
+
+    <div class="devices wrap">
+      <h2>Auch auf iPad und Mac</h2>
+      <figure>
+        <div class="tablet"><img src="images/ipad-warranty-de.jpg" alt="Garantiebericht auf dem iPad mit bald ablaufenden Garantien, neben der Seitenleiste" loading="lazy" width="750" height="1000"></div>
+        <figcaption>Garantiebericht auf dem iPad</figcaption>
+      </figure>
+      <figure>
+        <div class="mac"><img src="images/mac-inventory-de.png" alt="Inventar auf dem Mac mit Seitenleiste, Fotoraster und Details zum Gegenstand" loading="lazy" width="1400" height="932"></div>
+        <figcaption>Inventar auf dem Mac</figcaption>
       </figure>
     </div>
 
