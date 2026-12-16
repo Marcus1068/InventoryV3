@@ -3,6 +3,8 @@
 **Inventory App (InventoryV3)**
 Effective date: December 16, 2026
 
+[Deutsche Fassung](PRIVACY-de.md)
+
 Inventory App helps you keep a record of the things you own. This policy explains what data the app
 handles, where it is stored, and who can access it. In short: **your data is yours.** The developer
 does not collect, receive or see any of it.

@@ -4,7 +4,7 @@ A personal home inventory app for iPhone, iPad and Mac, built with SwiftUI, Swif
 Record what you own, room by room, with photos, prices, warranties, receipts and any other documents.
 Everything is stored in your own iCloud account.
 
-**[Website](https://marcus1068.github.io/InventoryV3/)** ([Deutsch](https://marcus1068.github.io/InventoryV3/index-de.html)) · **[Privacy Policy](PRIVACY.md)** · **[License](LICENSE)**
+**[Website](https://marcus1068.github.io/InventoryV3/)** ([Deutsch](https://marcus1068.github.io/InventoryV3/index-de.html)) · **[Privacy Policy](PRIVACY.md)** ([Deutsch](PRIVACY-de.md)) · **[License](LICENSE)**
 
 <p>
   <img src="docs/images/iphone-inventory-en.jpg" width="240" alt="Inventory grid grouped by room with photo cards and filters">
