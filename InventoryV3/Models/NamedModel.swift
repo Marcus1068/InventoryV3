@@ -23,6 +23,9 @@ import SwiftData
 /// A model identified to the user by its name (rooms, brands, categories, owners).
 protocol NamedModel: PersistentModel {
     var name: String { get set }
+
+    /// An empty model, to be named and inserted.
+    init()
 }
 
 extension Room: NamedModel {}

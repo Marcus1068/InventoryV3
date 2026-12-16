@@ -21,47 +21,57 @@
 import SwiftData
 import SwiftUI
 
-/// Inserts a set of demo rooms, brands, categories, owners, and inventory items.
-/// Skips any entity whose name already exists (case-insensitive) to prevent duplicates.
+/// Inserts the demo household of `SampleDataCatalog`: rooms, brands, categories, owners and
+/// items, in the language the app is shown in. Skips any entity whose name already exists
+/// (case-insensitive) to prevent duplicates.
 enum SampleDataGenerator {
 
     @discardableResult
-    static func generate(in context: ModelContext) -> SampleDataResult {
-        let rooms = resolve(SampleDataCatalog.rooms, existing: fetchAll(in: context), in: context) {
-            makeRoom($0)
+    static func generate(
+        in context: ModelContext,
+        language: SampleLanguage = .current,
+        now: Date = .now
+    ) -> SampleDataResult {
+        let rooms = resolve(SampleDataCatalog.rooms, language: language, in: context) { (room: Room, entry) in
+            room.sfSymbol = entry.symbol
+            room.symbolColor = entry.color?.rawValue
         }
-        let brands = resolve(SampleDataCatalog.brands, existing: fetchAll(in: context), in: context) {
-            makeBrand($0)
+        let brands = resolve(SampleDataCatalog.brands, language: language, in: context) { (brand: Brand, entry) in
+            brand.sfSymbol = entry.symbol
+            brand.symbolColor = entry.color?.rawValue
         }
-        let categories = resolve(SampleDataCatalog.categories, existing: fetchAll(in: context), in: context) {
-            makeCategory($0)
+        let categories: (byKey: [String: ItemCategory], inserted: Int) = resolve(
+            SampleDataCatalog.categories, language: language, in: context
+        ) { category, entry in
+            category.sfSymbol = entry.symbol
+            category.symbolColor = entry.color?.rawValue
         }
-        let owners = resolve(SampleDataCatalog.owners.map { ($0, "") }, existing: fetchAll(in: context), in: context) {
-            makeOwner($0)
-        }
+        let owners = resolve(SampleDataCatalog.owners, language: language, in: context) { (_: Owner, _) in }
 
         let existingItemNames = Set(fetchAll(InventoryItem.self, in: context).map { NameMatching.key(for: $0.name) })
         var itemsInserted = 0
         var itemsSkipped = 0
 
         for spec in SampleDataCatalog.items {
-            guard !existingItemNames.contains(NameMatching.key(for: spec.name)) else {
+            guard !existingItemNames.contains(NameMatching.key(for: spec.name.text(in: language))) else {
                 itemsSkipped += 1
                 continue
             }
-            guard let room = rooms.byName[spec.room],
-                  let brand = brands.byName[spec.brand],
-                  let category = categories.byName[spec.category],
-                  let owner = owners.byName[spec.owner] else {
-                assertionFailure("Sample item \(spec.name) references an entity missing from SampleDataCatalog")
+            guard let room = rooms.byKey[spec.room],
+                  let category = categories.byKey[spec.category],
+                  let owner = owners.byKey[spec.owner] else {
+                assertionFailure("Sample item \(spec.name.english) references an entity missing from the catalog")
                 continue
             }
-            let item = makeItem(spec)
+            let item = makeItem(spec, language: language, now: now)
+            context.insert(item)
             item.room = room
-            item.brand = brand
             item.category = category
             item.owner = owner
-            context.insert(item)
+            item.brand = spec.brand.flatMap { brands.byKey[$0] }
+            if spec.hasTypePlate {
+                addTypePlate(to: item, spec: spec, language: language, in: context)
+            }
             itemsInserted += 1
         }
 
@@ -81,75 +91,99 @@ enum SampleDataGenerator {
         (try? context.fetch(FetchDescriptor<Model>())) ?? []
     }
 
-    /// Finds each catalog entry among the existing models by name (case-insensitive),
-    /// or creates and inserts a new model for it.
-    private static func resolve<Model: NamedModel>(
-        _ entries: [SampleDataCatalog.Entry],
-        existing: [Model],
+    /// Finds each catalog entry among the existing models by name (case-insensitive), or creates,
+    /// sets up and inserts a new model for it. The result is keyed by the entry's `key`.
+    private static func resolve<Model: NamedModel & PersistentModel>(
+        _ entries: [SampleEntry],
+        language: SampleLanguage,
         in context: ModelContext,
-        make: (SampleDataCatalog.Entry) -> Model
-    ) -> (byName: [String: Model], inserted: Int) {
-        var byName: [String: Model] = [:]
+        setUp: (Model, SampleEntry) -> Void
+    ) -> (byKey: [String: Model], inserted: Int) {
+        let existing: [Model] = fetchAll(in: context)
+        var byKey: [String: Model] = [:]
         var inserted = 0
         for entry in entries {
-            let key = NameMatching.key(for: entry.name)
+            let name = entry.name.text(in: language)
+            let key = NameMatching.key(for: name)
             if let match = existing.first(where: { NameMatching.key(for: $0.name) == key }) {
-                byName[entry.name] = match
+                byKey[entry.key] = match
             } else {
-                let model = make(entry)
+                let model = Model()
+                model.name = name
+                setUp(model, entry)
                 context.insert(model)
-                byName[entry.name] = model
+                byKey[entry.key] = model
                 inserted += 1
             }
         }
-        return (byName, inserted)
+        return (byKey, inserted)
     }
 
-    private static func makeRoom(_ entry: SampleDataCatalog.Entry) -> Room {
-        let room = Room()
-        room.name = entry.name
-        room.sfSymbol = entry.symbol
-        return room
-    }
-
-    private static func makeBrand(_ entry: SampleDataCatalog.Entry) -> Brand {
-        let brand = Brand()
-        brand.name = entry.name
-        brand.sfSymbol = entry.symbol
-        return brand
-    }
-
-    private static func makeCategory(_ entry: SampleDataCatalog.Entry) -> ItemCategory {
-        let category = ItemCategory()
-        category.name = entry.name
-        category.sfSymbol = entry.symbol
-        return category
-    }
-
-    private static func makeOwner(_ entry: SampleDataCatalog.Entry) -> Owner {
-        let owner = Owner()
-        owner.name = entry.name
-        return owner
-    }
-
-    private static func makeItem(_ spec: SampleItemSpec) -> InventoryItem {
+    private static func makeItem(_ spec: SampleItemSpec, language: SampleLanguage, now: Date) -> InventoryItem {
         let item = InventoryItem()
-        item.name = spec.name
+        item.name = spec.name.text(in: language)
         item.price = spec.price
+        item.quantity = spec.quantity
         item.serialNumber = spec.serial
         item.warrantyMonths = spec.warrantyMonths
-        item.remark = spec.remark
-        item.dateAdded = Calendar.current.date(byAdding: .day, value: -spec.daysAgo, to: .now) ?? .now
-        item.purchaseDate = item.dateAdded
-        item.imageData = renderedSymbolImage(named: spec.symbol, color: spec.color)
+        item.remark = spec.remark?.text(in: language) ?? ""
+        item.purchaseDate = spec.purchasedDaysAgo.map { daysBefore(now, $0) }
+        // Entered into the app some time after the purchase, at most eight months ago.
+        item.dateAdded = daysBefore(now, min(spec.purchasedDaysAgo ?? 180, 240))
+        if spec.hasPhoto {
+            let tile = SampleSymbolTile(symbolName: spec.symbol, color: spec.color.color)
+            item.imageData = SampleDocumentRenderer.jpeg(tile)
+        }
+        if spec.hasReceipt {
+            let purchaseDate = item.purchaseDate ?? item.dateAdded
+            let receipt = SampleReceipt(spec: spec, purchaseDate: purchaseDate, language: language)
+            item.pdfData = SampleDocumentRenderer.pdf(receipt, size: SampleReceipt.size)
+        }
+        apply(spec.status, to: item, language: language, now: now)
         return item
     }
 
-    /// Renders an SF Symbol tile (see `SampleSymbolTile`) at 2× scale and returns it as JPEG data.
-    private static func renderedSymbolImage(named symbolName: String, color: Color) -> Data? {
-        let renderer = ImageRenderer(content: SampleSymbolTile(symbolName: symbolName, color: color))
-        renderer.scale = 2
-        renderer.isOpaque = true
-        return renderer.uiImage?.jpegData(compressionQuality: 0.8)
+    private static func apply(
+        _ status: SampleItemStatus,
+        to item: InventoryItem,
+        language: SampleLanguage,
+        now: Date
+    ) {
+        switch status {
+        case .inStock:
+            break
+        case let .lent(person, daysAgo, dueInDays):
+            item.lentTo = person.text(in: language)
+            item.lentDate = daysBefore(now, daysAgo)
+            item.returnDate = daysBefore(now, -dueInDays)
+        case let .sold(daysAgo, price):
+            item.disposal = .sold
+            item.disposalDate = daysBefore(now, daysAgo)
+            item.salePrice = price
+        case let .disposed(daysAgo):
+            item.disposal = .disposed
+            item.disposalDate = daysBefore(now, daysAgo)
+        case let .givenAway(daysAgo):
+            item.disposal = .givenAway
+            item.disposalDate = daysBefore(now, daysAgo)
+        }
+    }
+
+    private static func addTypePlate(
+        to item: InventoryItem,
+        spec: SampleItemSpec,
+        language: SampleLanguage,
+        in context: ModelContext
+    ) {
+        let attachment = ItemAttachment()
+        attachment.kind = AttachmentKind.photo.rawValue
+        attachment.title = SampleText("Type plate", "Typenschild").text(in: language)
+        attachment.data = SampleDocumentRenderer.jpeg(SampleTypePlate(spec: spec, language: language))
+        context.insert(attachment)
+        attachment.item = item
+    }
+
+    private static func daysBefore(_ date: Date, _ days: Int) -> Date {
+        Calendar.current.date(byAdding: .day, value: -days, to: date) ?? date
     }
 }

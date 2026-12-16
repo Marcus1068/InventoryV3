@@ -18,6 +18,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import PDFKit
 import SwiftData
 import Testing
 import UIKit
@@ -33,7 +34,7 @@ struct SampleDataGeneratorTests {
 
     @Test("Generating into an empty store inserts the whole catalog")
     func generateIntoEmptyStore() throws {
-        let result = SampleDataGenerator.generate(in: store.context)
+        let result = SampleDataGenerator.generate(in: store.context, language: .english)
 
         let supportingCount = SampleDataCatalog.rooms.count + SampleDataCatalog.brands.count
             + SampleDataCatalog.categories.count + SampleDataCatalog.owners.count
@@ -41,13 +42,13 @@ struct SampleDataGeneratorTests {
         #expect(result.itemsSkipped == 0)
         #expect(result.supportingInserted == supportingCount)
         #expect(try store.items().count == SampleDataCatalog.items.count)
-        #expect(try store.items().allSatisfy { $0.room != nil && $0.brand != nil && $0.owner != nil })
+        #expect(try store.items().allSatisfy { $0.room != nil && $0.category != nil && $0.owner != nil })
     }
 
     @Test("Generating twice adds nothing the second time")
     func generateTwice() throws {
-        SampleDataGenerator.generate(in: store.context)
-        let second = SampleDataGenerator.generate(in: store.context)
+        SampleDataGenerator.generate(in: store.context, language: .english)
+        let second = SampleDataGenerator.generate(in: store.context, language: .english)
 
         #expect(second.nothingAdded)
         #expect(second.itemsSkipped == SampleDataCatalog.items.count)
@@ -57,29 +58,34 @@ struct SampleDataGeneratorTests {
 
     @Test("Existing entities are reused, matched ignoring case")
     func reusesExistingEntities() throws {
-        let office = store.room("office")
-        store.item("MACBOOK PRO")
+        let study = store.room("study")
+        store.item("MACBOOK PRO 14\"")
 
-        let result = SampleDataGenerator.generate(in: store.context)
+        let result = SampleDataGenerator.generate(in: store.context, language: .english)
 
         #expect(result.itemsSkipped == 1)
         #expect(try store.fetchAll(Room.self).count == SampleDataCatalog.rooms.count)
-        #expect(try store.items().contains { $0.room === office })
+        #expect(try store.items().contains { $0.room === study })
     }
 
     @Test("Every catalog item references entities that exist in the catalog")
     func catalogIsConsistent() {
-        let rooms = Set(SampleDataCatalog.rooms.map(\.name))
-        let brands = Set(SampleDataCatalog.brands.map(\.name))
-        let categories = Set(SampleDataCatalog.categories.map(\.name))
-        let owners = Set(SampleDataCatalog.owners)
+        let rooms = Set(SampleDataCatalog.rooms.map(\.key))
+        let brands = Set(SampleDataCatalog.brands.map(\.key))
+        let categories = Set(SampleDataCatalog.categories.map(\.key))
+        let owners = Set(SampleDataCatalog.owners.map(\.key))
         for item in SampleDataCatalog.items {
-            #expect(rooms.contains(item.room), "\(item.name): unknown room \(item.room)")
-            #expect(brands.contains(item.brand), "\(item.name): unknown brand \(item.brand)")
-            #expect(categories.contains(item.category), "\(item.name): unknown category \(item.category)")
-            #expect(owners.contains(item.owner), "\(item.name): unknown owner \(item.owner)")
+            let name = item.name.english
+            #expect(rooms.contains(item.room), "\(name): unknown room \(item.room)")
+            #expect(item.brand.map(brands.contains) ?? true, "\(name): unknown brand \(item.brand ?? "")")
+            #expect(categories.contains(item.category), "\(name): unknown category \(item.category)")
+            #expect(owners.contains(item.owner), "\(name): unknown owner \(item.owner)")
         }
-        #expect(Set(SampleDataCatalog.items.map(\.name)).count == SampleDataCatalog.items.count)
+        // Names must be unique in both languages, as loading skips names that already exist.
+        #expect(Set(SampleDataCatalog.items.map(\.name.english)).count == SampleDataCatalog.items.count)
+        #expect(Set(SampleDataCatalog.items.map(\.name.german)).count == SampleDataCatalog.items.count)
+        #expect(Set(SampleDataCatalog.rooms.map(\.name.german)).count == SampleDataCatalog.rooms.count)
+        #expect(Set(SampleDataCatalog.categories.map(\.name.german)).count == SampleDataCatalog.categories.count)
     }
 
     @Test("Every SF Symbol used by the catalog exists")
@@ -91,10 +97,60 @@ struct SampleDataGeneratorTests {
         }
     }
 
+    @Test("In German, rooms, categories, items and remarks are German; brands stay the same")
+    func german() throws {
+        SampleDataGenerator.generate(in: store.context, language: .german)
+        let rooms = Set(try store.fetchAll(Room.self).map(\.name))
+        #expect(rooms.contains("Wohnzimmer") && rooms.contains("Keller"))
+        #expect(!rooms.contains("Living Room"))
+        #expect(try store.fetchAll(ItemCategory.self).contains { $0.name == "Haushaltsgeräte" })
+        #expect(try store.fetchAll(Brand.self).contains { $0.name == "Miele" })
+        let machine = try #require(try store.items().first { $0.name == "Waschmaschine" })
+        #expect(machine.room?.name == "Keller")
+        #expect(machine.attachments?.first?.title == "Typenschild")
+    }
+
+    @Test("The household shows every state: quantities, lent, gone, receipts, type plates and gaps")
+    func variety() throws {
+        SampleDataGenerator.generate(in: store.context, language: .english)
+        let items = try store.items()
+        #expect(items.contains { $0.quantity > 1 })
+        #expect(items.contains { $0.isLent && $0.isReturnOverdue() })
+        #expect(items.contains { $0.isLent && !$0.isReturnOverdue() })
+        #expect(Set(items.compactMap(\.disposal)) == Set(ItemDisposal.allCases))
+        #expect(items.contains { $0.brand == nil })
+        #expect(items.contains { $0.imageData == nil })
+        #expect(items.contains { $0.purchaseDate == nil })
+        let now = Date.now
+        let ends = items.filter(\.isInStock).compactMap(\.warrantyEnd)
+        #expect(ends.contains { $0 < now })
+        #expect(ends.contains { $0 > now && $0 < now.addingTimeInterval(90 * 24 * 60 * 60) })
+        #expect(ends.contains { $0 > now.addingTimeInterval(365 * 24 * 60 * 60) })
+        #expect(try store.fetchAll(Room.self).allSatisfy { $0.symbolColor != nil })
+    }
+
+    @Test("Receipts are one-page PDFs that say they are samples, type plates are JPEG photos")
+    func documents() throws {
+        SampleDataGenerator.generate(in: store.context, language: .english)
+        let items = try store.items()
+        let withReceipt = items.filter { $0.pdfData != nil }
+        #expect(withReceipt.count == SampleDataCatalog.items.filter(\.hasReceipt).count)
+        let receiptData = try #require(withReceipt.first?.pdfData)
+        let receipt = try #require(PDFDocument(data: receiptData))
+        #expect(receipt.pageCount == 1)
+        // The note wraps onto two lines, so compare the words, not the line breaks.
+        let text = (receipt.string ?? "").split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        #expect(text.contains("not a real purchase"), "Receipt text: \(text)")
+
+        let plates = items.flatMap(\.sortedAttachments)
+        #expect(plates.count == SampleDataCatalog.items.filter(\.hasTypePlate).count)
+        #expect(plates.allSatisfy { $0.attachmentKind == .photo && $0.data?.starts(with: [0xFF, 0xD8]) == true })
+    }
+
     @Test("Items get a 400 × 400 JPEG rendered from their symbol")
     func renderedImages() throws {
         SampleDataGenerator.generate(in: store.context)
-        let item = try #require(try store.items().first)
+        let item = try #require(try store.items().first { $0.imageData != nil })
         let data = try #require(item.imageData)
         let image = try #require(UIImage(data: data))
 
@@ -106,7 +162,7 @@ struct SampleDataGeneratorTests {
     @Test("Rendered images are square-cornered: the corner has the same colour as the top edge")
     func squareCorners() throws {
         SampleDataGenerator.generate(in: store.context)
-        let data = try #require(try store.items().first?.imageData)
+        let data = try #require(try store.items().first { $0.imageData != nil }?.imageData)
         let cgImage = try #require(UIImage(data: data)?.cgImage)
 
         let corner = try pixel(of: cgImage, column: 0, row: 0)

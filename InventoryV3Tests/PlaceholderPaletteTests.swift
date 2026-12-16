@@ -42,7 +42,7 @@ struct PlaceholderPaletteTests {
 
     @Test("The sample categories are spread over different colours")
     func sampleCategoriesDiffer() {
-        let indices = SampleDataCatalog.categories.compactMap { PlaceholderPalette.index(for: $0.name) }
+        let indices = SampleDataCatalog.categories.compactMap { PlaceholderPalette.index(for: $0.key) }
         #expect(indices.count == SampleDataCatalog.categories.count)
         #expect(Set(indices).count >= SampleDataCatalog.categories.count - 1)
     }

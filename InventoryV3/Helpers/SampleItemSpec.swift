@@ -18,21 +18,31 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import SwiftUI
+import Foundation
 
-/// Describes one demo inventory item. Room, brand, category and owner are referenced by name
+/// Describes one demo inventory item. Room, category, owner and brand are referenced by key
 /// and must match an entry in `SampleDataCatalog`.
-struct SampleItemSpec {
-    let name: String
-    let price: Double
-    let serial: String
-    let warrantyMonths: Int
-    let daysAgo: Int
-    let remark: String
+nonisolated struct SampleItemSpec: Sendable {
+    let name: SampleText
+    /// The SF Symbol drawn on the item's sample photo.
     let symbol: String
-    let color: Color
+    let color: SymbolColor
     let room: String
-    let brand: String
     let category: String
     let owner: String
+    /// The price of one piece.
+    let price: Double
+    var brand: String?
+    var quantity = 1
+    var serial = ""
+    var warrantyMonths = 0
+    /// Days since the purchase; nil when the purchase date is unknown.
+    var purchasedDaysAgo: Int?
+    var remark: SampleText?
+    var hasPhoto = true
+    /// Whether a sample receipt is attached as the item's PDF document.
+    var hasReceipt = false
+    /// Whether a picture of the type plate is added as a further photo.
+    var hasTypePlate = false
+    var status: SampleItemStatus = .inStock
 }

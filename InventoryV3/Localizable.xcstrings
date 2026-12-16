@@ -3855,12 +3855,12 @@
         }
       }
     },
-    "This will add sample rooms, brands, categories, owners, and 50 inventory items to your existing data.": {
+    "This will add sample rooms, brands, categories, owners, and ^[%lld inventory item](inflect: true) to your existing data.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dadurch werden Beispiel-Räume, -Marken, -Kategorien, -Besitzer und 50 Gegenstände zu deinen vorhandenen Daten hinzugefügt."
+            "value": "Dadurch werden Beispiel-Räume, -Marken, -Kategorien, -Besitzer und ^[%lld Gegenstand](inflect: true) zu deinen vorhandenen Daten hinzugefügt."
           }
         }
       }

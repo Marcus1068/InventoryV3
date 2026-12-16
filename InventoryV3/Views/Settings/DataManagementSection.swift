@@ -51,8 +51,8 @@ struct DataManagementSection: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("""
-                    This will add sample rooms, brands, categories, owners, and 50 inventory items to your \
-                    existing data.
+                    This will add sample rooms, brands, categories, owners, and \
+                    ^[\(SampleDataCatalog.items.count) inventory item](inflect: true) to your existing data.
                     """)
             }
 
