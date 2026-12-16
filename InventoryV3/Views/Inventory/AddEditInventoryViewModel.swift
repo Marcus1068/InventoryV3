@@ -112,6 +112,7 @@ final class AddEditInventoryViewModel {
             context.insert(target)
         }
         target.applyAttachments(attachments, in: context)
+        context.nameUndoAction(item == nil ? "Add “\(name)”" : "Edit “\(name)”")
         // Saved now, not on the next autosave, so it survives a quit and reminders update at once.
         try? context.save()
     }

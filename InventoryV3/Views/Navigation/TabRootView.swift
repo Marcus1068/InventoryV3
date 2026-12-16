@@ -27,9 +27,11 @@ struct TabRootView: View {
         TabView {
             Tab("Inventory", systemImage: "list.bullet.rectangle") {
                 InventoryGridView()
+                    .undoNoticeOverlay()
             }
             Tab("Manage", systemImage: "folder") {
                 ManageView()
+                    .undoNoticeOverlay()
             }
             Tab("Reports", systemImage: "chart.bar") {
                 ReportsView()

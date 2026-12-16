@@ -29,6 +29,7 @@ struct ManagedCollectionDetailView<Model: ManagedCollection, Editor: View>: View
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(UndoNotice.self) private var undoNotice: UndoNotice?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .body) private var minimumCardWidth: CGFloat = 160
 
@@ -117,10 +118,10 @@ struct ManagedCollectionDetailView<Model: ManagedCollection, Editor: View>: View
             presenting: itemToDelete
         ) { item in
             Button("Delete \(item.name)", role: .destructive) {
-                modelContext.delete(item)
+                modelContext.deleteUndoably(item, named: item.name, notice: undoNotice)
             }
         } message: { _ in
-            Text("This item, its photo and its document will be deleted. This cannot be undone.")
+            Text("This item, its photos and its documents will be deleted. You can undo this right afterwards.")
         }
     }
 }

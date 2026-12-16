@@ -29,44 +29,12 @@ struct InventoryV3App: App {
     @State private var appLock = AppLock()
     @Environment(\.scenePhase) private var scenePhase
 
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            InventoryItem.self,
-            Room.self,
-            Brand.self,
-            ItemCategory.self,
-            Owner.self,
-            ItemAttachment.self
-        ])
-        if ScreenshotMode.isOn {
-            return InventoryV3App.screenshotContainer(for: schema)
-        }
-        let configuration = ModelConfiguration(
-            schema: schema,
-            cloudKitDatabase: .automatic
-        )
-        do {
-            return try ModelContainer(for: schema, configurations: [configuration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
-    /// An in-memory container without iCloud, filled with the sample household.
-    private static func screenshotContainer(for schema: Schema) -> ModelContainer {
-        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-        do {
-            let container = try ModelContainer(for: schema, configurations: [configuration])
-            SampleDataGenerator.generate(in: container.mainContext)
-            return container
-        } catch {
-            fatalError("Could not create the screenshot ModelContainer: \(error)")
-        }
-    }
+    private var sharedModelContainer: ModelContainer { AppModelContainer.shared }
 
     init() {
         // Opens the item of a tapped reminder; set before the app finishes launching.
         UNUserNotificationCenter.current().delegate = ReminderResponder.shared
+        AppTips.configure()
     }
 
     var body: some Scene {
@@ -85,6 +53,7 @@ struct InventoryV3App: App {
                 }
                 #endif
             }
+            .supportsUndo()
             .themed(by: themeManager)
             .appLockCover(appLock)
             .environment(appLock)
@@ -98,6 +67,10 @@ struct InventoryV3App: App {
             .task {
                 guard !ScreenshotMode.isOn else { return }
                 await ReminderScheduler.shared.keepScheduled(container: sharedModelContainer)
+            }
+            .task {
+                guard !ScreenshotMode.isOn else { return }
+                await SystemSurfacesUpdater.shared.keepUpdated(container: sharedModelContainer)
             }
         }
         #if targetEnvironment(macCatalyst)
@@ -121,6 +94,7 @@ struct InventoryV3App: App {
         // Settings and About in windows of their own, as Mac apps have them.
         WindowGroup(for: AuxiliaryWindow.self) { $window in
             AuxiliaryWindowView(window: window)
+                .supportsUndo()
                 .themed(by: themeManager)
                 .appLockCover(appLock)
                 .environment(appLock)
@@ -133,6 +107,7 @@ struct InventoryV3App: App {
         // One item in a window of its own, opened from the inventory table.
         WindowGroup("Item", for: InventoryItem.ID.self) { $itemID in
             InventoryItemWindow(itemID: itemID)
+                .supportsUndo()
                 .themed(by: themeManager)
                 .appLockCover(appLock)
                 .environment(appLock)

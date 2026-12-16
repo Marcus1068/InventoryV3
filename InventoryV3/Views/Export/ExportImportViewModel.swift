@@ -85,6 +85,7 @@ final class ExportImportViewModel {
         }
 
         importResult = parseAndInsert(csv: content, into: context)
+        context.discardUndoHistory()
     }
 
     /// Parses `csv` and inserts every new item (plus any missing rooms, brands, categories and owners).

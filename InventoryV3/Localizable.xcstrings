@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
+    "%@ (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "%@ (%lld)": {
       "localizations": {
         "de": {
@@ -23,6 +43,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ Kopie"
+          }
+        }
+      }
+    },
+    "%@ and %lld more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ und %#@more@"
+          },
+          "substitutions": {
+            "more": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weiterer"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg weitere"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %#@more@"
+          },
+          "substitutions": {
+            "more": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg more"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg more"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ is worth %@ (%lld items).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ist %2$@ wert (%#@items@)."
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg Gegenstand"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg Gegenstände"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is worth %2$@ (%#@items@)."
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg item"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg items"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -162,6 +302,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld Stück"
+          }
+        }
+      }
+    },
+    "%lld rooms": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Raum"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Räume"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld room"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rooms"
+                }
+              }
+            }
           }
         }
       }
@@ -365,6 +545,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Füge einem Gegenstand beliebig viele Fotos und PDFs hinzu – Typenschilder, Rechnungen, Anleitungen."
+          }
+        }
+      }
+    },
+    "Add “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ hinzufügen"
           }
         }
       }
@@ -621,6 +811,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple-Datenschutzstandards"
+          }
+        }
+      }
+    },
+    "Ask Siri what is in a room, which warranties end soon or what you lent, without opening the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frag Siri, was in einem Raum ist, welche Garantien bald enden oder was du verliehen hast – ohne die App zu öffnen."
           }
         }
       }
@@ -975,6 +1175,16 @@
         }
       }
     },
+    "Create a PDF of your inventory, check your coverage or prepare a damage claim with photos and receipts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle ein PDF deines Inventars, prüfe deinen Versicherungsschutz oder bereite eine Schadensmeldung mit Fotos und Belegen vor."
+          }
+        }
+      }
+    },
     "Creates a CSV file with ^[%lld item](inflect: true), without photos and documents. For a complete copy, use Back Up Everything.": {
       "localizations": {
         "de": {
@@ -1087,6 +1297,16 @@
         }
       }
     },
+    "Days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage"
+          }
+        }
+      }
+    },
     "Delete": {
       "localizations": {
         "de": {
@@ -1143,6 +1363,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gegenstand löschen …"
+          }
+        }
+      }
+    },
+    "Delete “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ löschen"
           }
         }
       }
@@ -1297,6 +1527,16 @@
         }
       }
     },
+    "Edit “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ bearbeiten"
+          }
+        }
+      }
+    },
     "Electronics": {
       "localizations": {
         "de": {
@@ -1387,6 +1627,16 @@
         }
       }
     },
+    "Expiring Warranties": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablaufende Garantien"
+          }
+        }
+      }
+    },
     "Export": {
       "localizations": {
         "de": {
@@ -1453,6 +1703,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Datei ist leer."
+          }
+        }
+      }
+    },
+    "Filled in by Apple Intelligence on this device. Check it before saving.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von Apple Intelligence auf diesem Gerät ausgefüllt. Prüf die Angaben vor dem Sichern."
           }
         }
       }
@@ -1757,6 +2017,16 @@
         }
       }
     },
+    "In %@: %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@."
+          }
+        }
+      }
+    },
     "Incident": {
       "localizations": {
         "de": {
@@ -1877,6 +2147,16 @@
         }
       }
     },
+    "Inventory Value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventarwert"
+          }
+        }
+      }
+    },
     "Item": {
       "localizations": {
         "de": {
@@ -1923,6 +2203,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zugeordnete Gegenstände bleiben in deinem Inventar."
+          }
+        }
+      }
+    },
+    "Items in ${room}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände in ${room}"
+          }
+        }
+      }
+    },
+    "Items in Room": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände im Raum"
           }
         }
       }
@@ -1997,6 +2297,16 @@
         }
       }
     },
+    "Lamp deleted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lampe gelöscht"
+          }
+        }
+      }
+    },
     "Layout": {
       "localizations": {
         "de": {
@@ -2007,12 +2317,32 @@
         }
       }
     },
+    "Leave empty for the whole inventory.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lassen für das ganze Inventar."
+          }
+        }
+      }
+    },
     "Legal": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Rechtliches"
+          }
+        }
+      }
+    },
+    "Lent Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehene Gegenstände"
           }
         }
       }
@@ -2047,6 +2377,16 @@
         }
       }
     },
+    "Lent: %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehen: %@."
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "de": {
@@ -2067,12 +2407,52 @@
         }
       }
     },
+    "Lists the items kept in a room.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listet die Gegenstände in einem Raum auf."
+          }
+        }
+      }
+    },
+    "Lists the items whose warranty ends within the next days.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listet die Gegenstände auf, deren Garantie in den nächsten Tagen endet."
+          }
+        }
+      }
+    },
+    "Lists the items you lent to someone, and to whom.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listet auf, was du verliehen hast und an wen."
+          }
+        }
+      }
+    },
     "Load Sample Data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Beispieldaten laden"
+          }
+        }
+      }
+    },
+    "Load a sample household under Settings › Data. Delete All Data removes it again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade unter Einstellungen › Daten einen Beispielhaushalt. „Alle Daten löschen“ entfernt ihn wieder."
           }
         }
       }
@@ -2457,6 +2837,76 @@
         }
       }
     },
+    "No suggestion right now. Try again later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade ist kein Vorschlag möglich. Versuch es später noch einmal."
+          }
+        }
+      }
+    },
+    "No warranty ends within the next %lld days.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Garantie endet innerhalb von %#@days@."
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg Tag"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg Tagen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No warranty ends within the next %#@days@."
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "de": {
@@ -2483,6 +2933,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nichts fehlt"
+          }
+        }
+      }
+    },
+    "Nothing fitting found. Pick it yourself or add a new one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts Passendes gefunden. Wähle selbst aus oder lege einen neuen Eintrag an."
+          }
+        }
+      }
+    },
+    "Nothing is lent right now.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade ist nichts verliehen."
+          }
+        }
+      }
+    },
+    "Number of Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzahl der Gegenstände"
           }
         }
       }
@@ -2537,12 +3017,32 @@
         }
       }
     },
+    "Open Item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstand öffnen"
+          }
+        }
+      }
+    },
     "Open in New Window": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "In neuem Fenster öffnen"
+          }
+        }
+      }
+    },
+    "Opens the app to add a new item to your inventory.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die App, um einen neuen Gegenstand zu deinem Inventar hinzuzufügen."
           }
         }
       }
@@ -2783,6 +3283,16 @@
         }
       }
     },
+    "Point the camera at the type plate instead of typing the number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richte die Kamera auf das Typenschild, statt die Nummer abzutippen."
+          }
+        }
+      }
+    },
     "Point the camera at the type plate, then tap the serial number.": {
       "localizations": {
         "de": {
@@ -2929,6 +3439,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menge"
+          }
+        }
+      }
+    },
+    "Ready for Your Insurance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit für deine Versicherung"
           }
         }
       }
@@ -3273,6 +3793,16 @@
         }
       }
     },
+    "Scan the Serial Number": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seriennummer scannen"
+          }
+        }
+      }
+    },
     "Search Everything": {
       "localizations": {
         "de": {
@@ -3443,12 +3973,32 @@
         }
       }
     },
+    "Shows an item of your inventory in the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt einen Gegenstand deines Inventars in der App."
+          }
+        }
+      }
+    },
     "Since": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Seit"
+          }
+        }
+      }
+    },
+    "Siri & Shortcuts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri & Kurzbefehle"
           }
         }
       }
@@ -3559,6 +4109,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sturm oder Hagel"
+          }
+        }
+      }
+    },
+    "Suggest Room, Brand and Category": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raum, Marke und Kategorie vorschlagen"
           }
         }
       }
@@ -3703,6 +4263,16 @@
         }
       }
     },
+    "Tells the total value of your inventory: purchase price times quantity of every item.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nennt den Gesamtwert deines Inventars: Kaufpreis mal Menge aller Gegenstände."
+          }
+        }
+      }
+    },
     "The backup could not be made.": {
       "localizations": {
         "de": {
@@ -3805,6 +4375,16 @@
         }
       }
     },
+    "There is nothing in %@ yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In „%@“ ist noch nichts."
+          }
+        }
+      }
+    },
     "These items have every detail.": {
       "localizations": {
         "de": {
@@ -3845,12 +4425,12 @@
         }
       }
     },
-    "This item, its photo and its document will be deleted. This cannot be undone.": {
+    "This item, its photos and its documents will be deleted. You can undo this right afterwards.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Gegenstand, sein Foto und sein Dokument werden gelöscht. Das kann nicht widerrufen werden."
+            "value": "Der Gegenstand wird mit seinen Fotos und Dokumenten gelöscht. Du kannst das direkt danach widerrufen."
           }
         }
       }
@@ -3925,6 +4505,16 @@
         }
       }
     },
+    "Try It with Sample Data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Beispieldaten ausprobieren"
+          }
+        }
+      }
+    },
     "Type of Loss": {
       "localizations": {
         "de": {
@@ -3961,6 +4551,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garantie aktiv"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerrufen"
           }
         }
       }
@@ -4035,6 +4635,16 @@
         }
       }
     },
+    "Value of ${room}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert von ${room}"
+          }
+        }
+      }
+    },
     "Vehicles": {
       "localizations": {
         "de": {
@@ -4081,6 +4691,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bald ablaufende, laufende und abgelaufene Garantien"
+          }
+        }
+      }
+    },
+    "Warranties ending within ${days} days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantien, die innerhalb von ${days} Tagen enden"
           }
         }
       }
@@ -4151,6 +4771,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garantie endete am %@"
+          }
+        }
+      }
+    },
+    "Warranty ending soon: %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie endet bald: %@."
           }
         }
       }
@@ -4241,6 +4871,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deine Daten, deine Kontrolle"
+          }
+        }
+      }
+    },
+    "Your inventory is worth %@ (%lld items).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Inventar ist %1$@ wert (%#@items@)."
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg Gegenstand"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg Gegenstände"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your inventory is worth %1$@ (%#@items@)."
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg item"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg items"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4465,6 +5155,16 @@
     },
     "·": {
       "shouldTranslate": false
+    },
+    "“%@” deleted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ gelöscht"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

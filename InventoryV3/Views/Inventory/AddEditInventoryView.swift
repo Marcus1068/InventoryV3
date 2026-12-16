@@ -19,6 +19,7 @@
 // limitations under the License.
 
 import SwiftUI
+import TipKit
 import SwiftData
 import PhotosUI
 import UniformTypeIdentifiers
@@ -47,10 +48,12 @@ private struct DetailsSection: View {
                 #if !targetEnvironment(macCatalyst)
                 if SerialNumberScanner.isAvailable {
                     Button("Scan Serial Number", systemImage: "text.viewfinder") {
+                        SerialNumberScanTip().invalidate(reason: .actionPerformed)
                         showingScanner = true
                     }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.borderless)
+                    .popoverTip(SerialNumberScanTip())
                 }
                 #endif
             }
@@ -190,6 +193,9 @@ private struct ClassifySection: View {
 
     var body: some View {
         Section("Classify") {
+            if ItemSuggester.isAvailable {
+                ItemSuggestionRow(viewModel: viewModel, rooms: rooms, brands: brands, categories: categories)
+            }
             Picker("Room", selection: $viewModel.selectedRoom) {
                 Text("Select Room").tag(Optional<Room>.none)
                 ForEach(rooms) { room in

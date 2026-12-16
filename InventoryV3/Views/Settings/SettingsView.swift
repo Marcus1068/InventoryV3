@@ -83,6 +83,8 @@ struct SettingsView: View {
 
                 StorageSection()
 
+                SiriSettingsSection()
+
                 DataManagementSection()
 
                 Section {

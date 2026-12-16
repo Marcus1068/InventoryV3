@@ -61,3 +61,7 @@ final class InventoryItem {
 
     init() {}
 }
+
+/// Stated outright: when App Intents are in the module, the compiler does not always find
+/// the conformance that `@Model` implies, e.g. for `TableColumnCustomization<InventoryItem>`.
+extension InventoryItem: Identifiable {}

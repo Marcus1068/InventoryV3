@@ -37,6 +37,7 @@ struct InventoryGridView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.theme) private var theme
+    @Environment(UndoNotice.self) private var undoNotice: UndoNotice?
 
     /// The window-wide inspector; only present next to the app sidebar.
     @Environment(InventoryInspection.self) private var inspection: InventoryInspection?
@@ -142,13 +143,7 @@ struct InventoryGridView: View {
         NavigationStack {
             Group {
                 if filteredItems.isEmpty {
-                    ContentUnavailableView(
-                        filter.isActive ? "No Results" : "No Items",
-                        systemImage: "list.bullet.rectangle",
-                        description: Text(filter.isActive
-                            ? "No items match the current filters."
-                            : "Tap + to add your first inventory item.")
-                    )
+                    InventoryEmptyState(isFiltering: filter.isActive)
                 } else if showsTable {
                     InventoryTable(
                         items: filteredItems,
@@ -259,10 +254,10 @@ struct InventoryGridView: View {
                     if selection == item.id {
                         selection = nil
                     }
-                    modelContext.delete(item)
+                    modelContext.deleteUndoably(item, named: item.name, notice: undoNotice)
                 }
             } message: { _ in
-                Text("This item, its photo and its document will be deleted. This cannot be undone.")
+                Text("This item, its photos and its documents will be deleted. You can undo this right afterwards.")
             }
         }
         .onAppear {

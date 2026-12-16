@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2CF23F8530D33EFD0094C15E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CF23F8430D33EFD0094C15E /* WidgetKit.framework */; };
+		2CF23F8730D33EFD0094C15E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CF23F8630D33EFD0094C15E /* SwiftUI.framework */; };
+		2CF23F9230D33EFD0094C15E /* InventoryWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2CF23F8230D33EFD0094C15E /* InventoryWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		2C041E0030D0967D00418A83 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -14,11 +20,36 @@
 			remoteGlobalIDString = 2C4AA57F2F5F05D700F1BDCC;
 			remoteInfo = InventoryV3;
 		};
+		2CF23F9030D33EFD0094C15E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2C4AA5782F5F05D700F1BDCC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2CF23F8130D33EFD0094C15E;
+			remoteInfo = InventoryWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2CF23F9730D33EFD0094C15E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2CF23F9230D33EFD0094C15E /* InventoryWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2C041DF730D0967D00418A83 /* InventoryV3Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InventoryV3Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2C4AA5802F5F05D700F1BDCC /* InventoryV3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InventoryV3.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CF23F8230D33EFD0094C15E /* InventoryWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = InventoryWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CF23F8430D33EFD0094C15E /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		2CF23F8630D33EFD0094C15E /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		2CF23F9830D33F390094C15E /* InventoryWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = InventoryWidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -29,6 +60,13 @@
 				Info.plist,
 			);
 			target = 2C4AA57F2F5F05D700F1BDCC /* InventoryV3 */;
+		};
+		2CF23F9630D33EFD0094C15E /* Exceptions for "InventoryWidget" folder in "InventoryWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2CF23F8130D33EFD0094C15E /* InventoryWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -44,6 +82,19 @@
 				2C4AA58D2F5F05D700F1BDCC /* Exceptions for "InventoryV3" folder in "InventoryV3" target */,
 			);
 			path = InventoryV3;
+			sourceTree = "<group>";
+		};
+		2CA1B2C3D4E5F60718293A4B /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		2CF23F8830D33EFD0094C15E /* InventoryWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2CF23F9630D33EFD0094C15E /* Exceptions for "InventoryWidget" folder in "InventoryWidgetExtension" target */,
+			);
+			path = InventoryWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -63,14 +114,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2CF23F7F30D33EFD0094C15E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CF23F8730D33EFD0094C15E /* SwiftUI.framework in Frameworks */,
+				2CF23F8530D33EFD0094C15E /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		2C4AA5772F5F05D700F1BDCC = {
 			isa = PBXGroup;
 			children = (
+				2CF23F9830D33F390094C15E /* InventoryWidgetExtension.entitlements */,
 				2C4AA5822F5F05D700F1BDCC /* InventoryV3 */,
 				2C041DF830D0967D00418A83 /* InventoryV3Tests */,
+				2CF23F8830D33EFD0094C15E /* InventoryWidget */,
+				2CA1B2C3D4E5F60718293A4B /* Shared */,
+				2CF23F8330D33EFD0094C15E /* Frameworks */,
 				2C4AA5812F5F05D700F1BDCC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -80,8 +144,18 @@
 			children = (
 				2C4AA5802F5F05D700F1BDCC /* InventoryV3.app */,
 				2C041DF730D0967D00418A83 /* InventoryV3Tests.xctest */,
+				2CF23F8230D33EFD0094C15E /* InventoryWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		2CF23F8330D33EFD0094C15E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2CF23F8430D33EFD0094C15E /* WidgetKit.framework */,
+				2CF23F8630D33EFD0094C15E /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -118,13 +192,16 @@
 				2C4AA57D2F5F05D700F1BDCC /* Frameworks */,
 				2C4AA57E2F5F05D700F1BDCC /* Resources */,
 				2C4AA5A02F5F05D700F1BDCC /* Inject Mac App Icon */,
+				2CF23F9730D33EFD0094C15E /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				2CF23F9130D33EFD0094C15E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2C4AA5822F5F05D700F1BDCC /* InventoryV3 */,
+				2CA1B2C3D4E5F60718293A4B /* Shared */,
 			);
 			name = InventoryV3;
 			packageProductDependencies = (
@@ -133,6 +210,29 @@
 			productReference = 2C4AA5802F5F05D700F1BDCC /* InventoryV3.app */;
 			productType = "com.apple.product-type.application";
 		};
+		2CF23F8130D33EFD0094C15E /* InventoryWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2CF23F9330D33EFD0094C15E /* Build configuration list for PBXNativeTarget "InventoryWidgetExtension" */;
+			buildPhases = (
+				2CF23F7E30D33EFD0094C15E /* Sources */,
+				2CF23F7F30D33EFD0094C15E /* Frameworks */,
+				2CF23F8030D33EFD0094C15E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2CA1B2C3D4E5F60718293A4B /* Shared */,
+				2CF23F8830D33EFD0094C15E /* InventoryWidget */,
+			);
+			name = InventoryWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = InventoryWidgetExtension;
+			productReference = 2CF23F8230D33EFD0094C15E /* InventoryWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -140,7 +240,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2720;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					2C041DF630D0967D00418A83 = {
@@ -149,6 +249,9 @@
 					};
 					2C4AA57F2F5F05D700F1BDCC = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					2CF23F8130D33EFD0094C15E = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -169,6 +272,7 @@
 			targets = (
 				2C4AA57F2F5F05D700F1BDCC /* InventoryV3 */,
 				2C041DF630D0967D00418A83 /* InventoryV3Tests */,
+				2CF23F8130D33EFD0094C15E /* InventoryWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -182,6 +286,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		2C4AA57E2F5F05D700F1BDCC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2CF23F8030D33EFD0094C15E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -228,6 +339,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2CF23F7E30D33EFD0094C15E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -235,6 +353,11 @@
 			isa = PBXTargetDependency;
 			target = 2C4AA57F2F5F05D700F1BDCC /* InventoryV3 */;
 			targetProxy = 2C041E0030D0967D00418A83 /* PBXContainerItemProxy */;
+		};
+		2CF23F9130D33EFD0094C15E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2CF23F8130D33EFD0094C15E /* InventoryWidgetExtension */;
+			targetProxy = 2CF23F9030D33EFD0094C15E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -258,7 +381,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InventoryV3.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/InventoryV3";
 				XROS_DEPLOYMENT_TARGET = 27.2;
@@ -284,7 +407,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InventoryV3.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/InventoryV3";
 				XROS_DEPLOYMENT_TARGET = 27.2;
@@ -320,13 +443,14 @@
 				MARKETING_VERSION = 1.6.6;
 				PRODUCT_BUNDLE_IDENTIFIER = "de.marcus-deuss.InventoryV3";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Debug;
@@ -360,13 +484,14 @@
 				MARKETING_VERSION = 1.6.6;
 				PRODUCT_BUNDLE_IDENTIFIER = "de.marcus-deuss.InventoryV3";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Release;
@@ -494,6 +619,90 @@
 			};
 			name = Release;
 		};
+		2CF23F9430D33EFD0094C15E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = InventoryWidget/InventoryWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 27;
+				DEVELOPMENT_TEAM = WS7XMU4939;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = InventoryWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Inventory App";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.6.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.marcus-deuss.InventoryV3.InventoryWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Debug;
+		};
+		2CF23F9530D33EFD0094C15E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = InventoryWidget/InventoryWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 27;
+				DEVELOPMENT_TEAM = WS7XMU4939;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = InventoryWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Inventory App";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.6.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.marcus-deuss.InventoryV3.InventoryWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -520,6 +729,15 @@
 			buildConfigurations = (
 				2C4AA58F2F5F05D700F1BDCC /* Debug */,
 				2C4AA5902F5F05D700F1BDCC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2CF23F9330D33EFD0094C15E /* Build configuration list for PBXNativeTarget "InventoryWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2CF23F9430D33EFD0094C15E /* Debug */,
+				2CF23F9530D33EFD0094C15E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

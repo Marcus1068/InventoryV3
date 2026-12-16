@@ -1,0 +1,146 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Add an item to ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge einen Gegenstand zu ${applicationName} hinzu"
+          }
+        }
+      }
+    },
+    "Expiring warranties in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablaufende Garantien in ${applicationName}"
+          }
+        }
+      }
+    },
+    "How much is my ${applicationName} worth": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viel ist mein ${applicationName} wert"
+          }
+        }
+      }
+    },
+    "Inventory value in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventarwert in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Items in a room in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenstände in einem Raum in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Lent items in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehene Gegenstände in ${applicationName}"
+          }
+        }
+      }
+    },
+    "New item in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Gegenstand in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open ${target} in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne ${target} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Show ${room} in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeige ${room} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Show an item in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeige einen Gegenstand in ${applicationName}"
+          }
+        }
+      }
+    },
+    "What have I lent in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was habe ich in ${applicationName} verliehen"
+          }
+        }
+      }
+    },
+    "What is in the ${room} in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist in ${room} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "What is my ${applicationName} worth": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist mein ${applicationName} wert"
+          }
+        }
+      }
+    },
+    "Which warranties end soon in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welche Garantien enden bald in ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

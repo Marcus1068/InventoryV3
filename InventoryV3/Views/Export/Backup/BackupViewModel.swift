@@ -76,8 +76,10 @@ final class BackupViewModel {
         do {
             try backup.restore(into: context)
             restoredItemCount = backup.items.count
+            context.discardUndoHistory()
         } catch {
             context.rollback()
+            context.discardUndoHistory()
             errorMessage = String(localized: "The backup could not be restored. Your inventory was not changed.")
         }
     }

@@ -30,6 +30,8 @@ struct ContentView: View {
     @Environment(\.openWindow) private var openWindow
     /// The item picked in Spotlight or a reminder, shown in a sheet on iPhone and iPad.
     @State private var spotlightItemID: InventoryItem.ID?
+    /// Whether Siri or Shortcuts asked to add an item.
+    @State private var showingAddItem = false
 
     var body: some View {
         Group {
@@ -44,6 +46,12 @@ struct ContentView: View {
         .onContinueUserActivity(CSSearchableItemActionType, perform: openSpotlightResult)
         .onAppear(perform: openRemindedItem)
         .onChange(of: ReminderResponder.shared.pendingItemID) { openRemindedItem() }
+        .onAppear(perform: handleIntentRequest)
+        .onChange(of: IntentRouter.shared.pendingRequest) { handleIntentRequest() }
+        .sheet(isPresented: $showingAddItem) {
+            AddEditInventoryView(item: nil)
+                .presentationSizing(.page)
+        }
         .sheet(isPresented: isShowingSpotlightItem) {
             InventoryItemWindow(itemID: spotlightItemID, onDone: { spotlightItemID = nil })
         }
@@ -68,6 +76,15 @@ struct ContentView: View {
     private func openRemindedItem() {
         guard let itemID = ReminderResponder.shared.takePendingItemID() else { return }
         open(itemID)
+    }
+
+    /// Carries out what Siri or Shortcuts asked for: opening an item or adding one.
+    private func handleIntentRequest() {
+        switch IntentRouter.shared.takePendingRequest() {
+        case .openItem(let itemID): open(itemID)
+        case .addItem: showingAddItem = true
+        case nil: break
+        }
     }
 
     /// Opens an item in a window of its own on the Mac, in a sheet on iPhone and iPad.

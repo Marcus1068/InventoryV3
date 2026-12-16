@@ -23,7 +23,7 @@ import SwiftUI
 /// The sortable columns of the inventory table. Double-clicking any cell opens the item
 /// in its own window on the Mac. Columns are hidden from View > Columns; each has a stable
 /// customization id, as the saved layout refers to it.
-struct InventoryTableColumns: TableColumnContent {
+struct InventoryTableColumns: @MainActor TableColumnContent {
     typealias TableRowValue = InventoryItem
     typealias TableColumnSortComparator = KeyPathComparator<InventoryItem>
 

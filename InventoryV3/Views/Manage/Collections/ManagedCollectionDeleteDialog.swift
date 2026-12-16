@@ -28,6 +28,7 @@ private struct ManagedCollectionDeleteDialog<Model: ManagedCollection>: ViewModi
     let onDeleted: () -> Void
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(UndoNotice.self) private var undoNotice: UndoNotice?
 
     func body(content: Content) -> some View {
         let isPresented = Binding(
@@ -43,7 +44,7 @@ private struct ManagedCollectionDeleteDialog<Model: ManagedCollection>: ViewModi
             ) { model in
                 Button("Delete", role: .destructive) {
                     onDeleted()
-                    modelContext.delete(model)
+                    modelContext.deleteUndoably(model, named: model.name, notice: undoNotice)
                 }
             } message: { _ in
                 Text("Items assigned to it stay in your inventory.")

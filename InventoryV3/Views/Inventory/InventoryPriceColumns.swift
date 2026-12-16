@@ -22,7 +22,7 @@ import SwiftUI
 
 /// The price, quantity and value columns of the inventory table, kept apart because a column
 /// builder takes at most ten columns.
-struct InventoryPriceColumns: TableColumnContent {
+struct InventoryPriceColumns: @MainActor TableColumnContent {
     typealias TableRowValue = InventoryItem
     typealias TableColumnSortComparator = KeyPathComparator<InventoryItem>
 

@@ -1,0 +1,116 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Inventory": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventar"
+          }
+        }
+      }
+    },
+    "Inventory Overview": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventarübersicht"
+          }
+        }
+      }
+    },
+    "Lent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliehen"
+          }
+        }
+      }
+    },
+    "None in the next weeks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine in den nächsten Wochen"
+          }
+        }
+      }
+    },
+    "Nothing is lent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts verliehen"
+          }
+        }
+      }
+    },
+    "Open the app to show your inventory here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne die App, um dein Inventar hier zu sehen."
+          }
+        }
+      }
+    },
+    "Shows the value of your inventory, warranties that end soon and what you lent.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt den Wert deines Inventars, bald endende Garantien und was du verliehen hast."
+          }
+        }
+      }
+    },
+    "Warranty Ends": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie endet"
+          }
+        }
+      }
+    },
+    "^[%lld item](inflect: true)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%lld Gegenstand](inflect: true)"
+          }
+        }
+      }
+    },
+    "^[%lld item](inflect: true) · ^[%lld room](inflect: true)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "^[%1$lld Gegenstand](inflect: true) · ^[%2$lld Raum](inflect: true)"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

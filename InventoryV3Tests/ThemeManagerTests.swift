@@ -100,7 +100,7 @@ struct ThemeManagerTests {
 /// colours for a given appearance and contrast.
 @Suite("Theme colour contrast")
 struct ThemeContrastTests {
-    static let assetPrefixes = ["Ocean", "Forest", "Sunset", "Graphite"]
+    nonisolated static let assetPrefixes = ["Ocean", "Forest", "Sunset", "Graphite"]
 
     struct Variant: CustomTestStringConvertible, Sendable {
         let style: UIUserInterfaceStyle
@@ -109,7 +109,7 @@ struct ThemeContrastTests {
         var testDescription: String { "\(style == .dark ? "dark" : "light"), \(contrast == .high ? "high" : "normal")" }
     }
 
-    static let variants = [
+    nonisolated static let variants = [
         Variant(style: .light, contrast: .normal), Variant(style: .dark, contrast: .normal),
         Variant(style: .light, contrast: .high), Variant(style: .dark, contrast: .high)
     ]

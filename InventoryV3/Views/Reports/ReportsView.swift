@@ -20,6 +20,7 @@
 
 import SwiftData
 import SwiftUI
+import TipKit
 
 /// The list of reports. Each opens on a page of its own.
 struct ReportsView: View {
@@ -30,6 +31,9 @@ struct ReportsView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
+                TipView(ReportsTip())
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 Section {
                     ForEach(ReportKind.allCases) { kind in
                         NavigationLink(value: kind) {

@@ -20,6 +20,7 @@
 
 import SwiftData
 import SwiftUI
+import TipKit
 
 /// Loading sample data and deleting all data, with their confirmations and results.
 struct DataManagementSection: View {
@@ -41,6 +42,8 @@ struct DataManagementSection: View {
             ) {
                 Button("Load Sample Data") {
                     let result = SampleDataGenerator.generate(in: modelContext)
+                    modelContext.discardUndoHistory()
+                    SampleDataTip().invalidate(reason: .actionPerformed)
                     sampleDataResult = result
                     if result.nothingAdded {
                         showNothingAdded = true
@@ -70,6 +73,7 @@ struct DataManagementSection: View {
                     try? modelContext.delete(model: Brand.self)
                     try? modelContext.delete(model: ItemCategory.self)
                     try? modelContext.delete(model: Owner.self)
+                    modelContext.discardUndoHistory()
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {

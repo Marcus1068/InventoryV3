@@ -23,7 +23,7 @@ import UniformTypeIdentifiers
 
 extension UTType {
     /// Inventory items dragged within the app, declared in Info.plist.
-    static let inventoryItems = UTType(exportedAs: "de.marcus-deuss.InventoryV3.items")
+    nonisolated static let inventoryItems = UTType(exportedAs: "de.marcus-deuss.InventoryV3.items")
 }
 
 /// One or more inventory items being dragged: onto a room in the sidebar to move them there,

@@ -46,6 +46,7 @@ struct SidebarRootView: View {
                 .inspectorColumnWidth(min: 260, ideal: 320, max: 480)
         }
         .environment(inspection)
+        .undoNoticeOverlay()
         .onAppear {
             if let restored = SidebarDestination(storageData: storedSelection) {
                 selection = restored
