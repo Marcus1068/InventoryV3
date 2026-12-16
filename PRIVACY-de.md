@@ -53,6 +53,24 @@ Geräts auf. Dieser Index bleibt auf dem Gerät und wird bei jeder Änderung am 
 gelöschte Gegenstände werden daraus entfernt. Du kannst das unter Einstellungen → Siri (iPhone und
 iPad) oder Systemeinstellungen → Spotlight (Mac) ausschalten.
 
+### Widget
+
+Für das Widget „Inventarübersicht“ legt die App eine kleine Zusammenfassung in einem App-Group-Container
+auf dem Gerät ab: Gesamtwert und Währung, die Zahl der Gegenstände und Räume sowie Namen und Daten von bis zu fünf Gegenständen, deren Garantie bald endet, und von bis zu fünf verliehenen
+Gegenständen mit dem Namen der Person, die sie geliehen hat. Sie wird nach jeder Änderung aktualisiert
+und nur vom Widget der App gelesen. Sie wird nicht synchronisiert und beim Löschen der App entfernt.
+Widgets auf dem Sperrbildschirm sind ohne Entsperren sichtbar; möchtest du das nicht, füge das Widget
+nicht zum Sperrbildschirm hinzu.
+
+### Siri und Kurzbefehle
+
+Wenn du Siri fragst oder einen Kurzbefehl ausführst, antwortet die App auf deinem Gerät aus deinem
+Inventar, zum Beispiel mit dem Gesamtwert oder den Namen der Gegenstände in einem Raum. Siri
+verarbeitet deine Anfrage so, wie es in [Apples Datenschutzhinweisen zu Siri](https://www.apple.com/de/legal/privacy/data/de/ask-siri-dictation/)
+beschrieben ist. Die App selbst schickt nichts an den Entwickler oder an andere. Die Namen deiner
+Räume werden Siri und der Kurzbefehle-App angeboten, damit du sie aussprechen kannst; sie bleiben auf
+dem Gerät.
+
 ### Einstellungen, die nur auf dem Gerät gespeichert werden
 
 Diese Einstellungen liegen in den lokalen Einstellungen der App auf jedem Gerät und werden nicht
@@ -65,6 +83,7 @@ synchronisiert:
 - Deine Auswahl für **Erinnerungen**.
 - Deine Auswahl für die **App-Sperre**.
 - Deine Auswahl für **Theme** und **Darstellung**.
+- Welche **Tipps** du schon gesehen hast.
 
 ## Kamera und Fotos
 
@@ -75,6 +94,14 @@ synchronisiert:
   Fotos, die du auswählst, und hat keinen Zugriff auf den Rest deiner Mediathek.
 - Fotos werden verkleinert und wie oben beschrieben mit dem Gegenstand gespeichert. Sie werden
   nirgendwo anders hochgeladen.
+
+## Vorschläge (Apple Intelligence)
+
+Auf Geräten, die Apple Intelligence unterstützen, kann die App Raum, Marke und Kategorie vorschlagen,
+wenn du auf die Vorschlagstaste tippst. Dafür gibt sie Name und Bemerkungen des Gegenstands sowie die
+Namen deiner Räume, Marken und Kategorien an das Sprachmodell auf dem Gerät aus Apples Foundation
+Models Framework. Das Modell läuft auf deinem Gerät; nichts wird an einen Server, den Entwickler oder
+Apple geschickt. Vorschläge entstehen nur, wenn du auf die Taste tippst.
 
 ## App-Sperre (Face ID, Touch ID oder Code)
 

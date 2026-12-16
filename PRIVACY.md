@@ -48,6 +48,23 @@ device. This index stays on the device and is updated whenever the inventory cha
 items are removed from it. You can turn this off under Settings → Siri (iPhone and iPad) or
 System Settings → Spotlight (Mac).
 
+### Widget
+
+For the Inventory Overview widget, the app keeps a small summary in an app group container on the
+device: the total value and currency, the number of items and rooms, and the names and dates of up to
+five items whose warranty ends soon and up to five lent items, with the borrower's name. It
+is updated after each change and read only by the app's own widget. It is not synced and is removed
+when you uninstall the app. Widgets on the Lock Screen can be seen without unlocking the device; if
+you don't want that, don't add the widget to the Lock Screen.
+
+### Siri and Shortcuts
+
+When you ask Siri or run a shortcut, the app answers on your device from your inventory, for example
+with the total value or the names of items in a room. Siri processes your request as described in
+[Apple's privacy information on Siri](https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/).
+The app itself sends nothing to the developer or anyone else. The names of your rooms are offered to
+Siri and the Shortcuts app so you can say them; they stay on the device.
+
 ### Settings stored on the device only
 
 These settings are kept in the app's local settings on each device and are not synced:
@@ -59,6 +76,7 @@ These settings are kept in the app's local settings on each device and are not s
 - Your **reminder** choices.
 - Your **app lock** choice.
 - Your **theme** and **appearance** choice.
+- Which **tips** you have already seen.
 
 ## Camera and Photos
 
@@ -69,6 +87,14 @@ These settings are kept in the app's local settings on each device and are not s
   you select and has no access to the rest of your library.
 - Photos are downscaled and stored with the item as described above. They are never uploaded
   anywhere else.
+
+## Suggestions (Apple Intelligence)
+
+On devices that support Apple Intelligence, the app can suggest a room, brand and category when you
+tap the suggestion button. For this it gives the item's name and remarks and the names of your
+rooms, brands and categories to the on-device language model of Apple's Foundation Models framework.
+The model runs on your device; nothing is sent to a server, the developer or Apple. Suggestions are
+made only when you tap the button.
 
 ## App Lock (Face ID, Touch ID or Passcode)
 
