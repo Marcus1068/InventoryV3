@@ -24,7 +24,7 @@ import UserNotifications
 
 @main
 struct InventoryV3App: App {
-    @State private var showSplash = true
+    @State private var showSplash = !ScreenshotMode.isOn
     @State private var themeManager = ThemeManager()
     @State private var appLock = AppLock()
     @Environment(\.scenePhase) private var scenePhase
@@ -38,6 +38,9 @@ struct InventoryV3App: App {
             Owner.self,
             ItemAttachment.self
         ])
+        if ScreenshotMode.isOn {
+            return InventoryV3App.screenshotContainer(for: schema)
+        }
         let configuration = ModelConfiguration(
             schema: schema,
             cloudKitDatabase: .automatic
@@ -48,6 +51,18 @@ struct InventoryV3App: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+
+    /// An in-memory container without iCloud, filled with the sample household.
+    private static func screenshotContainer(for schema: Schema) -> ModelContainer {
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        do {
+            let container = try ModelContainer(for: schema, configurations: [configuration])
+            SampleDataGenerator.generate(in: container.mainContext)
+            return container
+        } catch {
+            fatalError("Could not create the screenshot ModelContainer: \(error)")
+        }
+    }
 
     init() {
         // Opens the item of a tapped reminder; set before the app finishes launching.
@@ -77,9 +92,11 @@ struct InventoryV3App: App {
             .managesMacWindowFrame()
             #endif
             .task {
+                guard !ScreenshotMode.isOn else { return }
                 await SpotlightIndexer.shared.keepIndexed(container: sharedModelContainer)
             }
             .task {
+                guard !ScreenshotMode.isOn else { return }
                 await ReminderScheduler.shared.keepScheduled(container: sharedModelContainer)
             }
         }

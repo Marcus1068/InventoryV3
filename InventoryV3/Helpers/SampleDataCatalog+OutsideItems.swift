@@ -55,7 +55,7 @@ nonisolated extension SampleDataCatalog {
 
     private static let garageItems: [SampleItemSpec] = [
         SampleItemSpec(
-            name: SampleText("E-bike"), symbol: "bicycle", color: .teal,
+            name: SampleText("E-bike", "E-Bike"), symbol: "bicycle", color: .teal,
             room: "Garage", category: "Sports & Leisure", owner: "Anna", price: 3499,
             brand: "Cube", serial: "WCU2304187", warrantyMonths: 24, purchasedDaysAgo: 400,
             remark: SampleText("Frame number under the bottom bracket", "Rahmennummer unter dem Tretlager"),
