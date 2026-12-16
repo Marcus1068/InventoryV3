@@ -100,6 +100,13 @@
     .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
     .faq details p, .faq details ul { color: var(--muted); margin: 0.75rem 0 0; }
     .faq details ul { padding-left: 1.25rem; }
+    .faq figure { margin: 1rem 0 0.25rem; text-align: center; }
+    .faq .phone {
+      display: inline-block; width: min(220px, 70vw); border-radius: 32px; padding: 8px;
+      background: #1d1d1f; box-shadow: var(--shadow);
+    }
+    .faq .phone img { display: block; width: 100%; height: auto; border-radius: 25px; }
+    .faq figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; }
     .contact { max-width: 46rem; margin: 0 auto; }
     .contact ul { color: var(--muted); padding-left: 1.25rem; }
     .note { color: var(--muted); font-size: 0.9rem; }
@@ -162,10 +169,18 @@
           <details>
             <summary>Wie drucke ich einen Gegenstand, seinen Beleg oder sein Foto?</summary>
             <p>Öffne den Gegenstand und tippe auf <strong>Drucken</strong>, oder halte einen Gegenstand gedrückt (auf dem Mac: Rechtsklick) und wähle <strong>Drucken</strong>. Du kannst ein Datenblatt mit Foto und allen Angaben drucken, das Datenblatt mit dem Beleg dahinter, oder nur den Beleg bzw. das Foto. Auf dem Mac druckt ⌘P das Datenblatt des ausgewählten Gegenstands.</p>
+            <figure>
+              <div class="phone"><img src="images/iphone-detail-de.jpg" alt="Detailansicht eines OLED-Fernsehers mit den Knöpfen Drucken und Bearbeiten oben rechts" loading="lazy" width="600" height="1304"></div>
+              <figcaption>Der Drucken-Knopf oben im Gegenstand</figcaption>
+            </figure>
           </details>
           <details>
             <summary>Wie erstelle ich einen Bericht für meine Versicherung?</summary>
             <p>Öffne den Tab <strong>Berichte</strong>. Der Inventarbericht listet deine Gegenstände mit Fotos und Preisen auf. Die Schadensmeldung beschreibt einen Schaden und fügt die betroffenen Gegenstände mit ihren Belegen hinzu. Jeden Bericht kannst du drucken oder als PDF teilen. Deinen Namen und deine Adresse für die Berichte sowie deine Versicherungssumme trägst du in den <strong>Einstellungen</strong> unter Profil ein.</p>
+            <figure>
+              <div class="phone"><img src="images/iphone-report-de.jpg" alt="Vorschau des Inventarberichts mit Gegenständen nach Räumen, Preisen und Garantien" loading="lazy" width="600" height="1304"></div>
+              <figcaption>Der Inventarbericht, fertig zum Drucken oder Teilen</figcaption>
+            </figure>
           </details>
           <details>
             <summary>Warum werden meine Berichte auf A4 oder auf US Letter gedruckt?</summary>

@@ -100,6 +100,13 @@
     .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
     .faq details p, .faq details ul { color: var(--muted); margin: 0.75rem 0 0; }
     .faq details ul { padding-left: 1.25rem; }
+    .faq figure { margin: 1rem 0 0.25rem; text-align: center; }
+    .faq .phone {
+      display: inline-block; width: min(220px, 70vw); border-radius: 32px; padding: 8px;
+      background: #1d1d1f; box-shadow: var(--shadow);
+    }
+    .faq .phone img { display: block; width: 100%; height: auto; border-radius: 25px; }
+    .faq figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; }
     .contact { max-width: 46rem; margin: 0 auto; }
     .contact ul { color: var(--muted); padding-left: 1.25rem; }
     .note { color: var(--muted); font-size: 0.9rem; }
@@ -163,10 +170,18 @@
           <details>
             <summary>How do I print an item, its receipt or its photo?</summary>
             <p>Open the item and use the <strong>Print</strong> button, or long-press an item (right-click on the Mac) and choose <strong>Print</strong>. You can print a data sheet with the item's photo and every detail, the data sheet followed by the receipt, or just the receipt or photo. On the Mac, ⌘P prints the selected item's data sheet.</p>
+            <figure>
+              <div class="phone"><img src="images/iphone-detail-en.jpg" alt="Item details of an OLED TV with the Print and Edit buttons at the top right" loading="lazy" width="600" height="1304"></div>
+              <figcaption>The Print button at the top of an item</figcaption>
+            </figure>
           </details>
           <details>
             <summary>How do I create a report for my insurance?</summary>
             <p>Open the <strong>Reports</strong> tab. The inventory report lists your items with photos and prices; the damage claim describes a loss and adds the affected items with their receipts. Every report can be printed or shared as a PDF. Your name and address for the reports, and your sum insured, are set in <strong>Settings</strong> under Profile.</p>
+            <figure>
+              <div class="phone"><img src="images/iphone-report-en.jpg" alt="Preview of the inventory report with items grouped by room, prices and warranties" loading="lazy" width="600" height="1304"></div>
+              <figcaption>The inventory report, ready to print or share</figcaption>
+            </figure>
           </details>
           <details>
             <summary>Why do my reports print on A4 or on US Letter?</summary>
