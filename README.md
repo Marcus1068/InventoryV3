@@ -6,7 +6,7 @@ Everything is stored in your own iCloud account.
 
 **[Website](https://marcus1068.github.io/InventoryV3/)** ([Deutsch](https://marcus1068.github.io/InventoryV3/index-de.html)) · **[Privacy Policy](PRIVACY.md)** ([Deutsch](PRIVACY-de.md)) · **[License](LICENSE)**
 
-Current version: **[1.6.6](https://github.com/Marcus1068/InventoryV3/releases/tag/v1.6.6)**
+Current version: **[1.7](https://github.com/Marcus1068/InventoryV3/releases/tag/v1.7)**
 
 <p>
   <img src="docs/images/iphone-inventory-en.jpg" width="240" alt="Inventory grid grouped by room with photo cards and filters">
@@ -35,6 +35,11 @@ Current version: **[1.6.6](https://github.com/Marcus1068/InventoryV3/releases/ta
 - **Lent out.** Note who borrowed an item, since when and when it is due back. Lent items get a badge
   and their own filter.
 - **Context menu.** Edit, duplicate or delete an item. Deleting asks for confirmation first.
+- **Undo.** Deleting and editing can be undone with Edit > Undo or ⌘Z on the Mac, or by shaking the
+  iPhone. After a deletion, a note with an Undo button appears at the bottom.
+- **Suggestions.** Where Apple Intelligence is available, the on-device Foundation Models framework
+  suggests the room, brand and category from the item's name. It fills only empty fields and picks
+  only existing rooms, brands and categories.
 - **Item details.** Name, price, quantity, serial number, purchase date, warranty, remarks, photo and a
   PDF document such as a receipt, with a preview of its first page.
 - **More photos and documents.** Any number of extra photos and PDFs per item, such as the type
@@ -117,6 +122,13 @@ Current version: **[1.6.6](https://github.com/Marcus1068/InventoryV3/releases/ta
 ### Platform
 - **iCloud sync.** CloudKit keeps all devices up to date.
 - **Spotlight.** Items can be found from the system search and open in the app.
+- **Siri and Shortcuts.** App Intents for the inventory value (in total or per room), the items in a
+  room, warranties that end soon, lent items, adding an item and opening an item, with phrases in
+  English and German. Settings has a Siri & Shortcuts section.
+- **Widget.** The Inventory Overview widget shows the total value, item and room counts, warranties
+  that end soon and lent items, in small, medium and large sizes and on the Lock Screen. The app
+  writes a small summary to a shared app group after each change; the widget reads only that.
+- **Tips.** TipKit points to the sample data, serial number scanning and the reports.
 - **Adaptive layout.** Built for iPhone, iPad, Mac (Catalyst), resizable windows and foldable
   iPhones. Column count follows the available width.
 - **Accessibility.** Full Dynamic Type support. At accessibility text sizes cards become full-width
@@ -139,7 +151,7 @@ Current version: **[1.6.6](https://github.com/Marcus1068/InventoryV3/releases/ta
 - **SwiftData + CloudKit.** `ModelConfiguration(cloudKitDatabase: .automatic)`, with a
   CloudKit-compatible schema: every property has a default, every relationship is optional, and there
   are no unique constraints.
-- **Swift 6 concurrency.** Strict checking with `MainActor` default isolation. Image decoding runs
+- **Swift 6.** Swift 6 language mode with `MainActor` default isolation. Image decoding runs
   `@concurrent` off the main actor.
 - **Testable logic outside views.**
   - Filtering and search: `InventoryFilter`
@@ -156,6 +168,9 @@ Current version: **[1.6.6](https://github.com/Marcus1068/InventoryV3/releases/ta
   - Card text: `InventoryItemPresentation`
   - Themes: `ThemeManager`
   - Thumbnails: `ThumbnailCache`
+  - Widget summary: `WidgetSnapshot`, `WidgetSnapshotStore`
+  - Suggestions: `ItemSuggester`
+  - Siri answers: `IntentListText`
 
 ## Project Structure
 
@@ -172,8 +187,12 @@ InventoryV3/
 │   ├── AppLock/            Face ID / Touch ID lock
 │   ├── About/              About page (opened from Settings)
 │   └── Launch/             Animated splash screen
-├── Helpers/                Images, thumbnail cache, reminders, storage, sample data, camera, symbol picker
+├── Intents/                App Intents, entities and App Shortcuts for Siri and Shortcuts
+├── Helpers/                Images, thumbnail cache, reminders, storage, sample data, camera, symbol picker,
+│                           undo, widget updates
 └── Assets.xcassets/Themes  Theme colors (light, dark, increased contrast)
+InventoryWidget/            Widget extension (WidgetKit)
+Shared/                     Widget summary shared by the app and the widget
 InventoryV3Tests/           Swift Testing unit tests
 docs/                       GitHub Pages website and support pages, in English and German
 ```
