@@ -34,9 +34,10 @@ struct ReportBanner: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.title2).bold()
+                    .foregroundStyle(ReportStyle.accent)
                 Text(Date.now.formatted(date: .long, time: .omitted))
                     .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(ReportStyle.secondaryText)
             }
             .frame(maxHeight: .infinity)
 
@@ -51,16 +52,20 @@ struct ReportBanner: View {
                     if !ownerAddress.isEmpty {
                         Text(ownerAddress)
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.8))
+                            .foregroundStyle(ReportStyle.secondaryText)
                             .multilineTextAlignment(.trailing)
                             .lineLimit(4)
                     }
                 }
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(ReportStyle.ink)
         .fixedSize(horizontal: false, vertical: true)
         .padding(20)
         .background(ReportStyle.banner, in: .rect(cornerRadius: 14))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14)
+                .strokeBorder(ReportStyle.hairline)
+        }
     }
 }

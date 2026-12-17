@@ -45,12 +45,15 @@ enum ReportStyle {
             : Color(red: 0.88, green: 0.89, blue: 0.92)
     }
 
+    /// Behind the title card: a light accent tint that fades to white. Printed in black and
+    /// white it is a soft grey that fades out, uses little toner and keeps dark text readable.
     static let banner = LinearGradient(
         stops: [
-            .init(color: Color(red: 0.22, green: 0.10, blue: 0.60), location: 0),
-            .init(color: Color(red: 0.05, green: 0.32, blue: 0.78), location: 1)
+            .init(color: Color(red: 0.86, green: 0.83, blue: 0.96), location: 0),
+            .init(color: Color(red: 0.94, green: 0.93, blue: 0.99), location: 0.55),
+            .init(color: .white, location: 1)
         ],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
+        startPoint: .leading,
+        endPoint: .trailing
     )
 }
