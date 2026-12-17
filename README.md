@@ -57,7 +57,8 @@ Current version: **[1.7.1](https://github.com/Marcus1068/InventoryV3/releases/ta
   View > Columns, and see the selected item in an inspector next to it.
 - **Menus and keyboard shortcuts.** Add, edit, duplicate, print and find items, import and export CSV,
   switch views, show the inspector and open the report from the menu bar or the keyboard. ⌘P prints
-  the selected item's data sheet, or opens the inventory report when nothing is selected.
+  the report on screen; otherwise it prints the selected item's data sheet, or opens the inventory
+  report when nothing is selected. When ⌘P is taken, the inventory report moves to ⇧⌘P.
 - **Windows.** Open any item in a window of its own; on the Mac, double-click it. Settings and About
   open in windows of their own on the Mac. Windows can be resized freely, the main window remembers
   its size and position, and the sidebar keeps the width you drag it to.
@@ -75,9 +76,14 @@ Current version: **[1.7.1](https://github.com/Marcus1068/InventoryV3/releases/ta
 ### Reports and data exchange
 - **PDF report.** A printable inventory report with photos, prices, warranty status, and your name
   and address. Limit it to rooms, owners or categories, group it by room, category, owner or brand,
-  and append the receipts. Share it or print it directly. The report opens with a banner on the
-  first page; later pages get a slim header, section headings are a light accent band, and warranty
-  notes turn orange in the last 90 days and red once the warranty has ended.
+  and append the receipts. Share it or print it directly. Pages have a white margin. The first page
+  opens with a rounded title card with your name and address, followed by four key figures: items,
+  total value, rooms and active warranties. Later pages get a slim header. Each section heading
+  shows its item count and subtotal above an accent line, items are separated by hairlines, and a
+  summary at the end lists every group with its total. Warranty notes turn orange in the last
+  90 days and red once the warranty has ended.
+- **Print reports.** Every report has a print button on its page and in the PDF preview, and can be
+  shared or saved as a PDF. On the Mac, ⌘P prints the report on screen.
 - **Print an item.** Print a one-page data sheet with an item's photo and every detail, optionally
   followed by its receipt, or print the stored receipt or photo on its own. From the item details,
   the context menu or, on the Mac, the Item menu.
@@ -87,7 +93,8 @@ Current version: **[1.7.1](https://github.com/Marcus1068/InventoryV3/releases/ta
 - **Statistics.** Total and average value, value by room, category, owner or brand, the most valuable
   items and purchases per year, with charts. Compares the inventory value with your sum insured and
   warns when you are close to it or underinsured.
-- **Completeness.** Items that still miss a photo, price, serial number, purchase date or receipt.
+- **Completeness.** Items that still miss a photo, price, serial number, purchase date or receipt,
+  also as a PDF to print or share.
 - **Damage claim.** Describe a loss, pick the affected items and get a PDF with a large photo and all
   details of each item, plus the receipts, for your insurance.
 - **CSV export and import.** Round-trips all fields, including quantity and multi-line remarks, and
@@ -164,7 +171,8 @@ Current version: **[1.7.1](https://github.com/Marcus1068/InventoryV3/releases/ta
   - Name matching: `NameMatching`
   - CSV: `CSVFormat`, `CSVRecordParser`
   - PDF layout and paper size: `PDFPageLayout`
-  - Print choices: `ItemPrintJob`
+  - Print choices: `ItemPrintJob`, `PrintShortcut`
+  - Report key figures: `ReportSummary`
   - Card text: `InventoryItemPresentation`
   - Themes: `ThemeManager`
   - Thumbnails: `ThumbnailCache`
