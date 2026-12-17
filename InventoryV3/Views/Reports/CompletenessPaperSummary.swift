@@ -49,7 +49,6 @@ struct CompletenessPaperSummary: View {
             .font(.caption)
             .foregroundStyle(ReportStyle.secondaryText)
         }
-        .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
     }

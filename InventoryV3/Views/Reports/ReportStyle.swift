@@ -23,10 +23,13 @@ import SwiftUI
 /// Colors of the printed reports. Reports are paper-white in dark mode too, so these are fixed.
 enum ReportStyle {
     static let accent = Color(red: 0.28, green: 0.12, blue: 0.72)
+    /// Body text: a very dark blue-grey, softer than black.
+    static let ink = Color(red: 0.10, green: 0.10, blue: 0.18)
+    /// Thin lines between rows and around tiles.
+    static let hairline = Color(red: 0.82, green: 0.82, blue: 0.87)
     static let secondaryText = Color(red: 0.35, green: 0.35, blue: 0.35)
     static let footerText = Color(red: 0.30, green: 0.30, blue: 0.30)
     static let stripe = Color(red: 0.96, green: 0.96, blue: 1.00)
-    static let footerBackground = Color(red: 0.95, green: 0.95, blue: 0.98)
     /// Behind a section heading: the accent at 12 % on white.
     static let sectionBackground = Color(red: 0.914, green: 0.894, blue: 0.966)
     /// Notes that need attention soon, such as a warranty that ends within weeks.

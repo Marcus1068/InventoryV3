@@ -42,7 +42,6 @@ struct ItemDataSheetStatus: View {
                 )
             }
         }
-        .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
     }

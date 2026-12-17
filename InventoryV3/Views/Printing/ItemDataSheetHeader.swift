@@ -51,6 +51,6 @@ struct ItemDataSheetHeader: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(20)
+        .padding(.vertical, 20)
     }
 }

@@ -24,7 +24,6 @@ import SwiftUI
 /// such as the end of its warranty.
 struct ReportItemRow: View {
     let item: InventoryItem
-    let isAlternate: Bool
     var showsPhoto = true
     var note: String?
     /// How the note is coloured: grey, or orange or red when it needs attention.
@@ -39,7 +38,7 @@ struct ReportItemRow: View {
                 Text(item.name.isEmpty ? String(localized: "Unnamed") : item.name)
                     .bold()
                     .font(.subheadline)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(ReportStyle.ink)
                 HStack(spacing: 4) {
                     if let category = item.category {
                         Label(category.name, systemImage: category.displaySymbolName)
@@ -57,6 +56,8 @@ struct ReportItemRow: View {
                 Text(verbatim: ItemPriceText.valueLabel(for: item))
                     .bold()
                     .font(.subheadline)
+                    .monospacedDigit()
+                    .foregroundStyle(ReportStyle.ink)
                 if let note {
                     Text(note)
                         .font(.caption)
@@ -64,9 +65,7 @@ struct ReportItemRow: View {
                 }
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
-        .background(isAlternate ? ReportStyle.stripe : .white)
+        .padding(.vertical, 8)
     }
 }
 

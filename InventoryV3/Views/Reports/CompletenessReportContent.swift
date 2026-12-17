@@ -51,7 +51,7 @@ struct CompletenessReportContent: View {
         ReportPage(title: "Completeness", items: report.entries.map(\.item), showsFooter: true) {
             CompletenessReportContent(report: report, filter: nil)
         }
-        .frame(width: PDFPageLayout.currentPageSize.width)
+        .frame(width: ReportPDFRenderer.contentWidth)
     }
     .modelContainer(container)
 }

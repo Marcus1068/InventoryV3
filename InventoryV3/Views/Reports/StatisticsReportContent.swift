@@ -31,14 +31,14 @@ struct StatisticsReportContent: View {
         if let coverage {
             ReportSectionHeader(title: String(localized: "Insurance"), symbolName: "checkmark.shield")
             InsuranceCoverageView(coverage: coverage, tint: ReportStyle.accent)
-                .padding()
+                .padding(.vertical)
         }
         ReportSectionHeader(
             title: String(localized: "Value by \(String(localized: grouping.title))"),
             symbolName: "chart.bar"
         )
         GroupValueChart(groups: statistics.groups(by: grouping), barStyle: ReportStyle.accent)
-            .padding()
+            .padding(.vertical)
         ReportItemList(
             title: String(localized: "Most Valuable"),
             symbolName: "star",
@@ -47,6 +47,6 @@ struct StatisticsReportContent: View {
         )
         ReportSectionHeader(title: String(localized: "Purchases per Year"), symbolName: "calendar")
         PurchasesPerYearChart(years: statistics.purchasesPerYear, barStyle: ReportStyle.accent)
-            .padding()
+            .padding(.vertical)
     }
 }

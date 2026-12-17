@@ -30,9 +30,13 @@ struct ReportFooter: View {
             Text(Date.now.formatted(date: .abbreviated, time: .shortened))
                 .foregroundStyle(ReportStyle.footerText)
         }
-        .font(.caption)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(ReportStyle.footerBackground)
+        .font(.caption2)
+        .padding(.top, 16)
+        .padding(.bottom, 4)
+        .overlay(alignment: .top) {
+            ReportStyle.hairline
+                .frame(height: 0.5)
+                .padding(.top, 8)
+        }
     }
 }

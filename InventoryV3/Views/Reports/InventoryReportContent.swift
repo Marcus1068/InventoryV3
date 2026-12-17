@@ -21,7 +21,8 @@
 import SwiftData
 import SwiftUI
 
-/// The body of the inventory report: the items grouped by room, category, owner or brand.
+/// The body of the inventory report: the items grouped by room, category, owner or brand,
+/// then the value of each group and the total.
 struct InventoryReportContent: View {
     let groups: [ReportGroup]
     var showsPhotos = true
@@ -37,6 +38,9 @@ struct InventoryReportContent: View {
                 note: { Self.warrantyNote(for: $0) },
                 noteTone: { ReportNoteTone.warranty(of: $0) }
             )
+        }
+        if !groups.isEmpty {
+            ReportTotalsList(groups: groups)
         }
     }
 
@@ -57,7 +61,7 @@ struct InventoryReportContent: View {
         ReportPage(title: "Inventory Report", items: items, showsFooter: true) {
             InventoryReportContent(groups: ReportGroup.grouping(items, by: .room))
         }
-        .frame(width: PDFPageLayout.currentPageSize.width)
+        .frame(width: ReportPDFRenderer.contentWidth)
     }
     .modelContainer(container)
 }

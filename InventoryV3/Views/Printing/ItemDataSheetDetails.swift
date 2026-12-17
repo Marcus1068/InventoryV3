@@ -57,7 +57,6 @@ struct ItemDataSheetDetails: View {
             DamageClaimDetailRow(label: "Added", value: item.dateAdded.formatted(date: .numeric, time: .omitted))
             DamageClaimDetailRow(label: "Receipt", value: receipt)
         }
-        .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
     }

@@ -20,8 +20,8 @@
 
 import SwiftUI
 
-/// A report as one white page: the title banner, the name and address from the profile, the
-/// content and, optionally, a closing footer. The PDF splits it into pages, which have footers
+/// A report as one white page: the title card with the name and address from the profile,
+/// the key figures, the content and, optionally, a closing footer. The PDF splits it into pages, which have footers
 /// of their own.
 struct ReportPage<Content: View>: View {
     let title: LocalizedStringResource
@@ -33,13 +33,17 @@ struct ReportPage<Content: View>: View {
     var showsFooter = false
     var ownerName = ""
     var ownerAddress = ""
+    /// Whether the tiles with the number, value, rooms and warranties of the items are shown.
+    var showsSummary = true
     @ViewBuilder let content: () -> Content
 
     var body: some View {
         PageBreakingStack(pageHeight: pageHeight, firstPageHeight: firstPageHeight) {
-            ReportBanner(title: title, items: items)
-            if !ownerName.isEmpty || !ownerAddress.isEmpty {
-                OwnerInfoStrip(name: ownerName, address: ownerAddress)
+            ReportBanner(title: title, ownerName: ownerName, ownerAddress: ownerAddress)
+                .padding(.bottom, showsSummary ? 10 : 4)
+            if showsSummary {
+                ReportSummaryTiles(summary: ReportSummary(items: items))
+                    .padding(.bottom, 4)
             }
             content()
             if showsFooter {

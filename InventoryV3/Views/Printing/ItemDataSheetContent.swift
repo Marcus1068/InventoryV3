@@ -43,7 +43,6 @@ struct ItemDataSheetContent: View {
             Text(item.remark)
                 .font(.caption)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 20)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

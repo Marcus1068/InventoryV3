@@ -20,36 +20,47 @@
 
 import SwiftUI
 
-/// The title band at the top of a report: logo, title, date, and the number and value of its items.
+/// The title card at the top of a report: logo, title and date on the left, the name and
+/// address from Settings > Profile on the right.
 struct ReportBanner: View {
     let title: LocalizedStringResource
-    let items: [InventoryItem]
+    var ownerName = ""
+    var ownerAddress = ""
 
     var body: some View {
-        HStack(spacing: 16) {
-            AppLogoView(size: 56)
+        HStack(alignment: .top, spacing: 16) {
+            AppLogoView(size: 52)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.title2).bold()
-                    .foregroundStyle(.white)
                 Text(Date.now.formatted(date: .long, time: .omitted))
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.75))
             }
+            .frame(maxHeight: .infinity)
 
             Spacer()
 
-            VStack(alignment: .trailing, spacing: 2) {
-                Text("\(items.count) items")
-                    .font(.title3).bold()
-                    .foregroundStyle(.white)
-                Text(items.totalPrice, format: .currency(code: InventoryItemPresentation.currencyCode))
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.75))
+            if !ownerName.isEmpty || !ownerAddress.isEmpty {
+                VStack(alignment: .trailing, spacing: 2) {
+                    if !ownerName.isEmpty {
+                        Text(ownerName)
+                            .font(.subheadline).bold()
+                    }
+                    if !ownerAddress.isEmpty {
+                        Text(ownerAddress)
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.8))
+                            .multilineTextAlignment(.trailing)
+                            .lineLimit(4)
+                    }
+                }
             }
         }
+        .foregroundStyle(.white)
+        .fixedSize(horizontal: false, vertical: true)
         .padding(20)
-        .background(ReportStyle.banner)
+        .background(ReportStyle.banner, in: .rect(cornerRadius: 14))
     }
 }

@@ -23,7 +23,6 @@ import SwiftUI
 /// One affected item in the damage claim: a large photo and every detail an insurer asks for.
 struct DamageClaimItemDetails: View {
     let item: InventoryItem
-    let isAlternate: Bool
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -61,7 +60,6 @@ struct DamageClaimItemDetails: View {
                 }
             }
         }
-        .padding(14)
-        .background(isAlternate ? ReportStyle.stripe : .white)
+        .padding(.vertical, 14)
     }
 }

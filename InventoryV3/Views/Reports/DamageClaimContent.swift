@@ -34,9 +34,12 @@ struct DamageClaimContent: View {
             itemCount: items.count
         )
         ForEach(items.enumerated(), id: \.element.id) { index, item in
-            DamageClaimItemDetails(item: item, isAlternate: index.isMultiple(of: 2))
+            DamageClaimItemDetails(item: item)
                 .overlay(alignment: .bottom) {
-                    Divider()
+                    if index < items.count - 1 {
+                        ReportStyle.hairline
+                            .frame(height: 0.5)
+                    }
                 }
         }
     }

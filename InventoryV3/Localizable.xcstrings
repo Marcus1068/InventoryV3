@@ -439,6 +439,16 @@
         }
       }
     },
+    "Active Warranties": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Garantie"
+          }
+        }
+      }
+    },
     "Add Brand": {
       "localizations": {
         "de": {
@@ -4233,6 +4243,16 @@
         }
       }
     },
+    "Summary": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammenfassung"
+          }
+        }
+      }
+    },
     "Sunset": {
       "localizations": {
         "de": {
@@ -4581,6 +4601,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Werkzeug & Garten"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamt"
           }
         }
       }

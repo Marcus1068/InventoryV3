@@ -40,8 +40,7 @@ struct PDFPageHeader: View {
                 .foregroundStyle(ReportStyle.footerText)
         }
         .font(.caption)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.vertical, 8)
         .background(.white)
         .overlay(alignment: .bottom) {
             ReportStyle.accent

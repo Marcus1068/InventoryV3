@@ -57,7 +57,8 @@ enum ItemPrinter {
                 pageHeight: pageHeight,
                 firstPageHeight: firstPageHeight,
                 ownerName: ownerName,
-                ownerAddress: ownerAddress
+                ownerAddress: ownerAddress,
+                showsSummary: false
             ) {
                 ItemDataSheetContent(item: item, includesReceipt: includesReceipt)
             }

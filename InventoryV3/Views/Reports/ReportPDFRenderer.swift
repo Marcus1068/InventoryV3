@@ -26,7 +26,11 @@ import SwiftUI
 /// second page on (the first page starts with the report's own banner). PDF documents, such as
 /// receipts, can be appended.
 enum ReportPDFRenderer {
-    static var pageWidth: CGFloat { PDFPageLayout.currentPageSize.width }
+    /// The white border around each page, about 1 cm.
+    nonisolated static let pageMargin: CGFloat = 28
+
+    /// The width reports are laid out at: the paper without its margins.
+    nonisolated static var contentWidth: CGFloat { PDFPageLayout.currentPageSize.width - 2 * pageMargin }
 
     /// The PDF of a report with `title` in the page headers, followed by the pages of
     /// `attachments`. `body` makes the report for the height of the content on the first page
@@ -39,7 +43,8 @@ enum ReportPDFRenderer {
         let layout = PDFPageLayout(
             pageSize: PDFPageLayout.currentPageSize,
             headerHeight: measuredHeight(PDFPageHeader(title: title, pageIndex: 0, pageCount: 1)),
-            footerHeight: measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1))
+            footerHeight: measuredHeight(PDFPageFooter(pageIndex: 0, pageCount: 1)),
+            margin: pageMargin
         )
         let report = body(layout.firstContentRect.height, layout.contentRect.height)
         guard let bodyImage = renderedImage(report, scale: 2) else { return nil }
@@ -100,15 +105,15 @@ enum ReportPDFRenderer {
         return document.dataRepresentation() ?? data
     }
 
-    /// Renders a view at page width with its natural height.
+    /// Renders a view at content width with its natural height.
     private static func renderedImage<V: View>(_ view: V, scale: CGFloat) -> UIImage? {
-        let renderer = ImageRenderer(content: view.frame(width: pageWidth))
-        renderer.proposedSize = ProposedViewSize(width: pageWidth, height: nil)
+        let renderer = ImageRenderer(content: view.frame(width: contentWidth))
+        renderer.proposedSize = ProposedViewSize(width: contentWidth, height: nil)
         renderer.scale = scale
         return renderer.uiImage
     }
 
-    /// The natural height of a view at page width.
+    /// The natural height of a view at content width.
     private static func measuredHeight<V: View>(_ view: V) -> CGFloat {
         renderedImage(view, scale: 1)?.size.height ?? 56
     }

@@ -34,18 +34,25 @@ struct ReportItemList: View {
     var noteTone: (InventoryItem) -> ReportNoteTone = { _ in .standard }
 
     var body: some View {
-        ReportSectionHeader(title: title, symbolName: symbolName, imageData: imageData, itemCount: items.count)
+        ReportSectionHeader(
+            title: title,
+            symbolName: symbolName,
+            imageData: imageData,
+            itemCount: items.count,
+            total: items.totalPrice
+        )
         ForEach(items.enumerated(), id: \.element.id) { index, item in
             ReportItemRow(
                 item: item,
-                isAlternate: index.isMultiple(of: 2),
                 showsPhoto: showsPhotos,
                 note: note(item),
                 noteTone: noteTone(item)
             )
             .overlay(alignment: .bottom) {
                 if index < items.count - 1 {
-                    Divider().padding(.leading, showsPhotos ? 58 : 14)
+                    ReportStyle.hairline
+                        .frame(height: 0.5)
+                        .padding(.leading, showsPhotos ? 44 : 0)
                 }
             }
         }

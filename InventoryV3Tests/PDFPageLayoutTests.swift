@@ -40,6 +40,20 @@ struct PDFPageLayoutTests {
         #expect(layout.contentRect(onPage: 3) == layout.contentRect)
     }
 
+    @Test("Margins move every band inwards and shorten the content bands")
+    func margins() {
+        let framed = PDFPageLayout(
+            pageSize: CGSize(width: 400, height: 600), headerHeight: 40, footerHeight: 40, margin: 20
+        )
+        #expect(framed.contentWidth == 360)
+        #expect(framed.headerRect == CGRect(x: 20, y: 20, width: 360, height: 40))
+        #expect(framed.footerRect == CGRect(x: 20, y: 540, width: 360, height: 40))
+        #expect(framed.contentRect == CGRect(x: 20, y: 70, width: 360, height: 460))
+        #expect(framed.firstContentRect == CGRect(x: 20, y: 20, width: 360, height: 510))
+        #expect(framed.bodyOrigin(onPage: 0) == CGPoint(x: 20, y: 20))
+        #expect(framed.bodyOrigin(onPage: 1) == CGPoint(x: 20, y: -440))
+    }
+
     @Test("Page count rounds up to whole pages and is at least one", arguments: [
         (0, 1), (1, 1), (550, 1), (550.5, 2), (1050, 2), (1051, 3)
     ] as [(CGFloat, Int)])
