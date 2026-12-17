@@ -28,10 +28,14 @@ struct CompletenessReportView: View {
     /// Only items lacking this detail; nil shows every incomplete item.
     @State private var filter: MissingDetail?
     @State private var itemToEdit: InventoryItem?
+    @State private var showingPDF = false
 
     var body: some View {
         let report = CompletenessReport(items: items)
         let entries = report.entries(missing: filter)
+        let document = ReportDocument(title: "Completeness", items: entries.map(\.item)) {
+            CompletenessReportContent(report: report, filter: filter)
+        }
         List {
             Section {
                 CompletenessSummary(report: report)
@@ -70,6 +74,19 @@ struct CompletenessReportView: View {
         }
         .navigationTitle("Completeness")
         .themedBackground()
+        .toolbar {
+            ReportPrintButton(document: document)
+                .disabled(entries.isEmpty)
+            Button("Create PDF", systemImage: "doc.richtext") {
+                showingPDF = true
+            }
+            .disabled(entries.isEmpty)
+        }
+        .reportPrintCommand(document, isEnabled: !entries.isEmpty && !showingPDF && itemToEdit == nil)
+        .sheet(isPresented: $showingPDF) {
+            ReportDocumentView(document: document)
+                .presentationSizing(.page)
+        }
         .sheet(item: $itemToEdit) { item in
             AddEditInventoryView(item: item)
                 .presentationSizing(.page)

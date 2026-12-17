@@ -25,12 +25,16 @@ import SwiftUI
 /// window, such as an item window, is in front.
 struct InventoryCommands: Commands {
     @FocusedValue(\.windowCommands) private var commands
+    @FocusedValue(\.reportPrint) private var reportPrint
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openURL) private var openURL
 
     private var canNavigate: Bool { commands?.canNavigate ?? false }
     private var canActOnItem: Bool { commands?.canActOnItem ?? false }
     private var canSwitchLayout: Bool { commands?.canSwitchLayout ?? false }
+    private var printShortcut: PrintShortcut {
+        .target(hasReport: reportPrint != nil, hasSelectedItem: commands?.selectedItem != nil)
+    }
 
     var body: some Commands {
         // The app's own About page, with What's New, in a window of its own on the Mac.
@@ -85,20 +89,27 @@ struct InventoryCommands: Commands {
             .disabled(!canNavigate)
         }
 
-        // ⌘P prints what is in front: the selected item's data sheet, otherwise the
-        // inventory report, which then moves to ⇧⌘P.
+        // ⌘P prints what is in front: the report on screen, otherwise the selected item's
+        // data sheet, otherwise it opens the inventory report, which then moves to ⇧⌘P.
         CommandGroup(replacing: .printItem) {
+            if let reportPrint {
+                Button("Print Report…") {
+                    reportPrint.perform()
+                }
+                .keyboardShortcut("p")
+            }
+
             if let item = commands?.selectedItem {
                 Button("Print Data Sheet…") {
                     ItemPrinter.perform(.dataSheet, for: item)
                 }
-                .keyboardShortcut("p")
+                .keyboardShortcut(printShortcut == .dataSheet ? KeyboardShortcut("p") : nil)
             }
 
             Button("Inventory Report…") {
                 commands?.send(.showReport)
             }
-            .keyboardShortcut("p", modifiers: canActOnItem ? [.command, .shift] : .command)
+            .keyboardShortcut("p", modifiers: printShortcut == .inventoryReport ? .command : [.command, .shift])
             .disabled(!canNavigate)
         }
 

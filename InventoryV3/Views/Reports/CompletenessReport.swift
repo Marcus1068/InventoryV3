@@ -55,6 +55,17 @@ struct CompletenessReport {
         return entries.filter { $0.missing.contains(detail) }
     }
 
+    /// The entries lacking `detail`, or all entries, as their items grouped by room, for the
+    /// printed report.
+    func roomGroups(missing detail: MissingDetail?) -> [ReportGroup] {
+        ReportGroup.grouping(entries(missing: detail).map(\.item), by: .room)
+    }
+
+    /// What `item` lacks; empty for a complete item.
+    func missingDetails(of item: InventoryItem) -> [MissingDetail] {
+        entries.first { $0.item.id == item.id }?.missing ?? []
+    }
+
     /// The number of items lacking `detail`.
     func count(missing detail: MissingDetail) -> Int {
         entries.count { $0.missing.contains(detail) }

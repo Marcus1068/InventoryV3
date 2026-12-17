@@ -29,6 +29,9 @@ struct WarrantyReportView: View {
 
     var body: some View {
         let report = WarrantyReport(items: items, horizon: horizon)
+        let document = ReportDocument(title: "Warranty Report", items: report.items) {
+            WarrantyReportContent(report: report, horizon: horizon)
+        }
         List {
             Section {
                 Picker("Ending Within", selection: $horizon) {
@@ -54,16 +57,17 @@ struct WarrantyReportView: View {
         .navigationTitle("Warranty Report")
         .themedBackground()
         .toolbar {
+            ReportPrintButton(document: document)
+                .disabled(report.items.isEmpty)
             Button("Create PDF", systemImage: "doc.richtext") {
                 showingPDF = true
             }
             .disabled(report.items.isEmpty)
         }
+        .reportPrintCommand(document, isEnabled: !report.items.isEmpty && !showingPDF)
         .sheet(isPresented: $showingPDF) {
-            ReportDocumentView(title: "Warranty Report", items: report.items) {
-                WarrantyReportContent(report: report, horizon: horizon)
-            }
-            .presentationSizing(.page)
+            ReportDocumentView(document: document)
+                .presentationSizing(.page)
         }
     }
 }

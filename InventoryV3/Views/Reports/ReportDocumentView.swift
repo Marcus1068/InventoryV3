@@ -22,12 +22,7 @@ import SwiftUI
 
 /// A report as a PDF: its pages, with Print and Share.
 struct ReportDocumentView<Content: View>: View {
-    let title: LocalizedStringResource
-    /// The items in the report, counted and totalled in its banner.
-    let items: [InventoryItem]
-    /// PDF documents appended to the report, such as receipts.
-    var attachments: [Data] = []
-    @ViewBuilder let content: () -> Content
+    let document: ReportDocument<Content>
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
@@ -46,34 +41,44 @@ struct ReportDocumentView<Content: View>: View {
                     ProgressView("Creating Report…")
                         .padding(.top, 80)
                 }
-                if !attachments.isEmpty {
-                    Label("^[\(attachments.count) document](inflect: true) appended", systemImage: "paperclip")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .padding(.bottom)
+                if !document.attachments.isEmpty {
+                    Label(
+                        "^[\(document.attachments.count) document](inflect: true) appended",
+                        systemImage: "paperclip"
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom)
                 }
             }
             .background(ReportStyle.desk(for: colorScheme))
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(document.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if isGenerating {
                         ProgressView()
                     } else if let pdfURL {
-                        Button("Print…", systemImage: "printer") {
-                            DocumentPrinter.printPDF(at: pdfURL, jobName: String(localized: title))
-                        }
-                        .keyboardShortcut("p")
                         ShareLink(
                             item: pdfURL,
-                            preview: SharePreview(Text(title), image: Image(systemName: "doc.richtext.fill"))
+                            preview: SharePreview(Text(document.title), image: Image(systemName: "doc.richtext.fill"))
                         ) {
                             Label("Share PDF", systemImage: "square.and.arrow.up")
                                 .labelStyle(.iconOnly)
                         }
                     }
                     Button("Done") { dismiss() }
+                }
+                if let pdfURL, !isGenerating {
+                    // The main action of the preview, labelled so it is easy to find.
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Print…", systemImage: "printer") {
+                            DocumentPrinter.printPDF(at: pdfURL, jobName: String(localized: document.title))
+                        }
+                        .labelStyle(.titleAndIcon)
+                        .buttonStyle(.glassProminent)
+                        .keyboardShortcut("p")
+                    }
                 }
             }
             .task {
@@ -85,18 +90,6 @@ struct ReportDocumentView<Content: View>: View {
     private func buildPDF() async {
         isGenerating = true
         defer { isGenerating = false }
-        let data = ReportPDFRenderer.makePDF(title: title, appending: attachments) { firstPageHeight, pageHeight in
-            ReportPage(
-                title: title,
-                items: items,
-                pageHeight: pageHeight,
-                firstPageHeight: firstPageHeight,
-                ownerName: ownerName,
-                ownerAddress: ownerAddress,
-                content: content
-            )
-        }
-        guard let data else { return }
-        pdfURL = ReportPDFRenderer.write(data, title: title)
+        pdfURL = document.makePDF(ownerName: ownerName, ownerAddress: ownerAddress)
     }
 }

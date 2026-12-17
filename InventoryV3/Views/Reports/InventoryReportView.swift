@@ -28,8 +28,15 @@ struct InventoryReportView: View {
     @Query(sort: \InventoryItem.name) private var allItems: [InventoryItem]
 
     var body: some View {
-        let items = options.items(from: allItems)
-        ReportDocumentView(
+        ReportDocumentView(document: Self.document(for: options.items(from: allItems), options: options))
+    }
+
+    /// The inventory report of `items`, already chosen by `options`.
+    static func document(
+        for items: [InventoryItem],
+        options: InventoryReportOptions
+    ) -> ReportDocument<InventoryReportContent> {
+        ReportDocument(
             title: "Inventory Report",
             items: items,
             attachments: options.attachesDocuments ? items.compactMap(\.pdfData) : []

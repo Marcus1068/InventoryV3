@@ -183,6 +183,16 @@
         }
       }
     },
+    "%@: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %lld"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -3047,6 +3057,16 @@
         }
       }
     },
+    "Only items without: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Gegenstände ohne: %@"
+          }
+        }
+      }
+    },
     "Open Item": {
       "localizations": {
         "de": {
@@ -3359,6 +3379,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datenblatt drucken …"
+          }
+        }
+      }
+    },
+    "Print Report…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht drucken…"
+          }
+        }
+      }
+    },
+    "Print the report without a preview": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht ohne Vorschau drucken"
           }
         }
       }

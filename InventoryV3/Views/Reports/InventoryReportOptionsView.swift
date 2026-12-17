@@ -33,6 +33,7 @@ struct InventoryReportOptionsView: View {
 
     var body: some View {
         let included = options.items(from: items)
+        let document = InventoryReportView.document(for: included, options: options)
         Form {
             Section {
                 ReportFilterLink(title: "Rooms", models: rooms, selection: $options.roomIDs)
@@ -66,10 +67,13 @@ struct InventoryReportOptionsView: View {
                     showingReport = true
                 }
                 .disabled(included.isEmpty)
+                ReportPrintButton(document: document)
+                    .disabled(included.isEmpty)
             }
         }
         .navigationTitle("Inventory Report")
         .themedBackground()
+        .reportPrintCommand(document, isEnabled: !included.isEmpty && !showingReport)
         .sheet(isPresented: $showingReport) {
             InventoryReportView(options: options)
                 .presentationSizing(.page)

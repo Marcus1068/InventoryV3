@@ -66,4 +66,31 @@ struct CompletenessReportTests {
         #expect(report.entries(missing: .photo).map(\.item.name) == ["Bare"])
         #expect(report.entries(missing: nil).count == 2)
     }
+
+    @Test("The printed report groups the incomplete items by room and keeps what each lacks")
+    func roomGroups() throws {
+        let kitchen = store.room("Kitchen")
+        let office = store.room("Office")
+        completeItem("Full").room = kitchen
+        let kettle = store.item("Kettle", price: 30, room: kitchen)
+        let lamp = store.item("Lamp", price: 40, room: office)
+        lamp.imageData = Data([1])
+        let report = CompletenessReport(items: try store.items())
+
+        let groups = report.roomGroups(missing: nil)
+        #expect(groups.map(\.title) == ["Kitchen", "Office"])
+        #expect(groups.map { $0.items.map(\.name) } == [["Kettle"], ["Lamp"]])
+        #expect(report.missingDetails(of: kettle).contains(.photo))
+        #expect(!report.missingDetails(of: lamp).contains(.photo))
+
+        let withoutPhoto = report.roomGroups(missing: .photo)
+        #expect(withoutPhoto.map(\.title) == ["Kitchen"])
+    }
+
+    @Test("A complete item lacks no details in the printed report")
+    func missingDetailsOfCompleteItem() throws {
+        let full = completeItem("Full")
+        let report = CompletenessReport(items: try store.items())
+        #expect(report.missingDetails(of: full).isEmpty)
+    }
 }

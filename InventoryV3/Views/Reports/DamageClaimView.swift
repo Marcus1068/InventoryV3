@@ -31,6 +31,13 @@ struct DamageClaimView: View {
 
     var body: some View {
         let items = claim.items(from: allItems)
+        let document = ReportDocument(
+            title: "Damage Claim",
+            items: items,
+            attachments: attachesDocuments ? items.compactMap(\.pdfData) : []
+        ) {
+            DamageClaimContent(claim: claim, items: items)
+        }
         Form {
             Section("Incident") {
                 Picker("Type of Loss", selection: $claim.incident) {
@@ -78,21 +85,18 @@ struct DamageClaimView: View {
                     showingClaim = true
                 }
                 .disabled(items.isEmpty)
+                ReportPrintButton(document: document)
+                    .disabled(items.isEmpty)
             } footer: {
                 Text("The claim lists each item with its photo, serial number, purchase date and price.")
             }
         }
         .navigationTitle("Damage Claim")
         .themedBackground()
+        .reportPrintCommand(document, isEnabled: !items.isEmpty && !showingClaim)
         .sheet(isPresented: $showingClaim) {
-            ReportDocumentView(
-                title: "Damage Claim",
-                items: items,
-                attachments: attachesDocuments ? items.compactMap(\.pdfData) : []
-            ) {
-                DamageClaimContent(claim: claim, items: items)
-            }
-            .presentationSizing(.page)
+            ReportDocumentView(document: document)
+                .presentationSizing(.page)
         }
     }
 }

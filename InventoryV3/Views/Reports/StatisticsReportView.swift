@@ -33,6 +33,9 @@ struct StatisticsReportView: View {
         let statistics = InventoryStatistics(items: items)
         let groups = statistics.groups(by: grouping)
         let coverage = InsuranceCoverage(insuredSum: insuredSum, inventoryValue: statistics.totalValue)
+        let document = ReportDocument(title: "Statistics", items: statistics.items) {
+            StatisticsReportContent(statistics: statistics, grouping: grouping, coverage: coverage)
+        }
         List {
             if statistics.items.isEmpty {
                 ContentUnavailableView(
@@ -108,16 +111,17 @@ struct StatisticsReportView: View {
         .navigationTitle("Statistics")
         .themedBackground()
         .toolbar {
+            ReportPrintButton(document: document)
+                .disabled(statistics.items.isEmpty)
             Button("Create PDF", systemImage: "doc.richtext") {
                 showingPDF = true
             }
             .disabled(statistics.items.isEmpty)
         }
+        .reportPrintCommand(document, isEnabled: !statistics.items.isEmpty && !showingPDF)
         .sheet(isPresented: $showingPDF) {
-            ReportDocumentView(title: "Statistics", items: statistics.items) {
-                StatisticsReportContent(statistics: statistics, grouping: grouping, coverage: coverage)
-            }
-            .presentationSizing(.page)
+            ReportDocumentView(document: document)
+                .presentationSizing(.page)
         }
     }
 }
