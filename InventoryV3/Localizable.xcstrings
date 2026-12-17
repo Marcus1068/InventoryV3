@@ -2677,6 +2677,16 @@
         }
       }
     },
+    "New Report Design": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Berichtsdesign"
+          }
+        }
+      }
+    },
     "New Room": {
       "localizations": {
         "de": {
@@ -3393,12 +3403,32 @@
         }
       }
     },
+    "Print Reports": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichte drucken"
+          }
+        }
+      }
+    },
     "Print Report…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Bericht drucken…"
+          }
+        }
+      }
+    },
+    "Print any report right from its page or from the preview – on the Mac also with ⌘P.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drucke jeden Bericht direkt von seiner Seite oder aus der Vorschau – auf dem Mac auch mit ⌘P."
           }
         }
       }
@@ -3679,6 +3709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Berichte"
+          }
+        }
+      }
+    },
+    "Reports show key figures, subtotals for each room and a summary at the end. The completeness report is now a PDF too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichte zeigen Kennzahlen, Zwischensummen für jeden Raum und eine Zusammenfassung am Ende. Auch den Vollständigkeitsbericht gibt es jetzt als PDF."
           }
         }
       }

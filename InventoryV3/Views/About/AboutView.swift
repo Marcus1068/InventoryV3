@@ -193,6 +193,21 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
+                            icon: "printer",
+                            title: "Print Reports",
+                            description: """
+                                Print any report right from its page or from the preview – on the Mac also with ⌘P.
+                                """
+                        ),
+                        WhatsNewFeature(
+                            icon: "doc.richtext",
+                            title: "New Report Design",
+                            description: """
+                                Reports show key figures, subtotals for each room and a summary at the end. The \
+                                completeness report is now a PDF too.
+                                """
+                        ),
+                        WhatsNewFeature(
                             icon: "waveform.circle",
                             title: "Siri & Shortcuts",
                             description: """
