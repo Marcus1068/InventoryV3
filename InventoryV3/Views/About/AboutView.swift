@@ -193,6 +193,13 @@ struct AboutView: View {
                     version: Bundle.main.appVersion,
                     features: [
                         WhatsNewFeature(
+                            icon: "drop.halffull",
+                            title: "Print-Friendly Reports",
+                            description: """
+                                The report title is now light: it looks good in black and white too and saves toner.
+                                """
+                        ),
+                        WhatsNewFeature(
                             icon: "printer",
                             title: "Print Reports",
                             description: """

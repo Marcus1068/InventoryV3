@@ -3443,6 +3443,16 @@
         }
       }
     },
+    "Print-Friendly Reports": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druckfreundliche Berichte"
+          }
+        }
+      }
+    },
     "Print…": {
       "localizations": {
         "de": {
@@ -4495,6 +4505,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Gegenstand wurde möglicherweise gelöscht."
+          }
+        }
+      }
+    },
+    "The report title is now light: it looks good in black and white too and saves toner.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Berichtskopf ist jetzt hell: Er sieht auch schwarz-weiß gedruckt gut aus und spart Toner."
           }
         }
       }
